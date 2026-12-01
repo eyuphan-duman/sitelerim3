@@ -9,7 +9,6 @@ import Footer from "@/components/Footer";
 import QuickContact from "@/components/QuickContact";
 import AppToaster from "@/components/AppToaster";
 import Script from "next/script";
-import CookieConsent from "@/components/CookieConsent";
 import SwipeBackNavigation from "@/components/SwipeBackNavigation";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import SiteIntroLoader from "@/components/SiteIntroLoader";
@@ -171,27 +170,6 @@ export default function RootLayout({
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
 
-            // Kullanıcının daha önce çerez onayını kaydedip kaydetmediğini kontrol et
-            var savedConsent = null;
-            try { savedConsent = localStorage.getItem('cookie-consent'); } catch(e){}
-
-            if (savedConsent === 'false') {
-              gtag('consent', 'default', {
-                'analytics_storage': 'denied',
-                'ad_storage': 'denied',
-                'ad_user_data': 'denied',
-                'ad_personalization': 'denied'
-              });
-            } else {
-              // İstatistiklerin doğru toplanabilmesi için analitik depolamaya varsayılan olarak izin verilir
-              gtag('consent', 'default', {
-                'analytics_storage': 'granted',
-                'ad_storage': savedConsent === 'true' ? 'granted' : 'denied',
-                'ad_user_data': savedConsent === 'true' ? 'granted' : 'denied',
-                'ad_personalization': savedConsent === 'true' ? 'granted' : 'denied'
-              });
-            }
-
             gtag('js', new Date());
             gtag('config', 'G-T1ZW5FQ031', {
               page_path: window.location.pathname,
@@ -212,7 +190,6 @@ export default function RootLayout({
             <main>{children}</main>
             <Footer />
             <QuickContact />
-            <CookieConsent />
           </SearchProvider>
         </AuthProvider>
 
