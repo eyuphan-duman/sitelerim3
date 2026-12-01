@@ -8,7 +8,7 @@ const chapters = [
     id: 'giris',
     num: '01',
     roman: 'I',
-    eyebrow: 'Biyografi & Perspektif',
+    eyebrow: 'Biyografi ve Perspektif',
     title: 'Giriş',
     paragraphs: [
       'Ben Psikolog Furkan Manav. Varoluşçu-Psikanalitik yönelimli bir yaklaşımla, yetişkinlere yönelik bireysel psikolojik danışmanlık hizmeti sunmaktayım.',
@@ -34,7 +34,7 @@ const chapters = [
     id: 'egitim',
     num: '03',
     roman: 'III',
-    eyebrow: 'Akademik & Klinik Geçmiş',
+    eyebrow: 'Akademik ve Klinik Geçmiş',
     title: 'Eğitim ve Deneyim',
     paragraphs: [
       'Lisans eğitimimi Bülent Ecevit Üniversitesi Psikoloji Bölümü’nde onur derecesiyle tamamladım. Akademik temelimi, insanın derindeki anlam arayışına ve ruhsal yapısına temas eden Varoluşçu-Psikanalitik Psikoterapi alanındaki uzmanlaşma eğitimleriyle derinleştirdim.',
@@ -67,7 +67,7 @@ const sessionSpecs = [
   },
   {
     no: '03',
-    label: 'Çerçeve & Gizlilik',
+    label: 'Çerçeve ve Gizlilik',
     title: 'Etik İlkeler',
     val: 'Tüm görüşmeler (Çankaya, Polatlı ve Online) tam gizlilik esasına ve mesleki etik ilkelere bağlı kalarak yürütülür.',
   },
@@ -95,7 +95,7 @@ export default function BenKimimClient() {
             </div>
             <div className="ed-hero-actions">
               <Link href="/iletisim" className="hx-btn">
-                <span>Seans & İletişim</span>
+                <span>Seans ve İletişim</span>
                 <ArrowRight size={15} strokeWidth={1.6} />
               </Link>
               <Link href="/yazilarim" className="hx-link">
@@ -125,7 +125,7 @@ export default function BenKimimClient() {
               <div className="bk-card-body">
                 <div className="bk-card-head">
                   <h2>Furkan Manav</h2>
-                  <span>Psikolog · Ankara & Online</span>
+                  <span>Psikolog · Ankara ve Online</span>
                 </div>
 
                 <dl className="bk-credentials">
@@ -143,11 +143,11 @@ export default function BenKimimClient() {
                   </div>
                   <div>
                     <dt><MapPin size={14} /> Çalışma Biçimi</dt>
-                    <dd>Çankaya, Polatlı & Online Görüşme</dd>
+                    <dd>Çankaya, Polatlı ve Online Görüşme</dd>
                   </div>
                   <div>
                     <dt><Shield size={14} /> İlkeler</dt>
-                    <dd>Mesleki Etik, Gizlilik & Düzenli Süpervizyon</dd>
+                    <dd>Mesleki Etik, Gizlilik ve Düzenli Süpervizyon</dd>
                   </div>
                 </dl>
 

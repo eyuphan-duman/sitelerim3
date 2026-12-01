@@ -263,7 +263,7 @@ export default function YazilarimPage() {
 
                   <div className="hm-article-body">
                     <div className="hm-article-meta">
-                      <span className="hm-article-cat">{a.category || 'Psikoloji & Psikanaliz'}</span>
+                      <span className="hm-article-cat">{a.category || 'Psikoloji ve Psikanaliz'}</span>
                       {formattedDate && <time className="hm-article-date">{formattedDate}</time>}
                     </div>
 

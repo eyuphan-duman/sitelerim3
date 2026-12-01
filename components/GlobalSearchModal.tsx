@@ -136,7 +136,7 @@ export default function GlobalSearchModal() {
     {
       id: 'page-ben-kimim',
       type: 'page' as const,
-      title: 'Hakkımda & Biyografi',
+      title: 'Hakkımda ve Biyografi',
       category: 'Psikolog',
       excerpt: 'Psikolog Furkan Manav kimdir? Eğitim geçmişi, klinik çalışma alanları ve varoluşçu psikoterapi yaklaşımı.',
       href: '/ben-kimim',
@@ -144,7 +144,7 @@ export default function GlobalSearchModal() {
     {
       id: 'page-iletisim',
       type: 'page' as const,
-      title: 'İletişim & Randevu',
+      title: 'İletişim ve Randevu',
       category: 'Randevu',
       excerpt: 'Yüz yüze (Ankara) veya Online psikoterapi seansı için randevu oluşturun ve iletişime geçin.',
       href: '/iletisim',
@@ -861,8 +861,8 @@ export default function GlobalSearchModal() {
                     { label: 'Yazılarım', href: '/yazilarim', desc: 'Psikanaliz ve Denemeler', icon: BookOpen },
                     { label: 'Videolarım', href: '/videolarim', desc: 'Psikoloji Video Serileri', icon: Film },
                     { label: 'Psikoloji Forumu', href: '/forum', desc: 'Topluluk Tartışmaları', icon: MessageCircle },
-                    { label: 'Hakkımda', href: '/ben-kimim', desc: 'Özgeçmiş & Çalışma Alanları', icon: User },
-                    { label: 'İletişim & Randevu', href: '/iletisim', desc: 'Seans Bilgisi & İletişim', icon: ArrowRight },
+                    { label: 'Hakkımda', href: '/ben-kimim', desc: 'Özgeçmiş ve Çalışma Alanları', icon: User },
+                    { label: 'İletişim ve Randevu', href: '/iletisim', desc: 'Seans Bilgisi ve İletişim', icon: ArrowRight },
                   ].map(item => {
                     const IconComp = item.icon;
                     return (

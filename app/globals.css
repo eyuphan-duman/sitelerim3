@@ -691,6 +691,298 @@ body {
   color: var(--gold-light);
 }
 
+/* ─── SADE RANDEVU ODAKLI KAPAK (VİDEO + RANDEVU BİLGİLERİ) ─── */
+.hx-simple-inner {
+  justify-content: center;
+  padding-top: 108px;
+  padding-bottom: 48px;
+}
+
+.hx-simple-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 340px);
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "identity media"
+    "appt media";
+  column-gap: clamp(36px, 6vw, 88px);
+  row-gap: 24px;
+  align-items: center;
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.hx-id-area {
+  grid-area: identity;
+  align-self: end;
+}
+
+.hx-appt-area {
+  grid-area: appt;
+  align-self: start;
+}
+
+.hx-media-area {
+  grid-area: media;
+  justify-self: end;
+  width: 100%;
+}
+
+/* Psikolog kimlik şeridi */
+.hx-psych-strip {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  background: rgba(15, 29, 54, 0.58);
+  border: 1px solid rgba(158, 192, 230, 0.22);
+  border-radius: 4px;
+}
+
+.hx-psych-avatar {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid rgba(158, 192, 230, 0.45);
+  background: #101c30;
+}
+
+.hx-psych-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.hx-psych-heading {
+  font-family: var(--font-playfair), serif;
+  font-size: clamp(1.55rem, 2.4vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1.12;
+  color: #f8fafd;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.hx-psych-role {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: rgba(244, 247, 251, 0.7);
+  margin: 0;
+}
+
+.hx-psych-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 11px;
+  flex-shrink: 0;
+  border: 1px solid rgba(158, 192, 230, 0.28);
+  border-radius: 2px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #c7dcf3;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.hx-psych-link:hover {
+  background: rgba(158, 192, 230, 0.14);
+  border-color: #9ec0e6;
+  color: #ffffff;
+}
+
+/* 15 Dakikalık Ücretsiz Ön Görüşme Kutusu */
+.hx-consult-box {
+  padding: 18px 20px;
+  margin-bottom: 18px;
+  background: linear-gradient(135deg, rgba(28, 53, 92, 0.56), rgba(14, 27, 48, 0.8));
+  border: 1px solid rgba(158, 192, 230, 0.34);
+  border-left: 3px solid #9ec0e6;
+  border-radius: 4px;
+}
+
+.hx-consult-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.hx-consult-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #dbeafe;
+}
+
+.hx-consult-free-tag {
+  padding: 3px 9px;
+  border-radius: 2px;
+  background: rgba(158, 192, 230, 0.2);
+  border: 1px solid rgba(158, 192, 230, 0.48);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #f8fafd;
+}
+
+.hx-consult-text {
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(244, 247, 251, 0.84);
+}
+
+/* Online / Yüz Yüze Randevu Seçenekleri */
+.hx-modes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.hx-mode-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 15px 16px;
+  background: rgba(15, 29, 54, 0.52);
+  border: 1px solid rgba(158, 192, 230, 0.2);
+  border-radius: 4px;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.hx-mode-card:hover {
+  background: rgba(28, 53, 92, 0.56);
+  border-color: rgba(158, 192, 230, 0.48);
+}
+
+.hx-mode-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #f8fafd;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.hx-mode-head svg:first-child {
+  color: #9ec0e6;
+  flex-shrink: 0;
+}
+
+.hx-mode-arrow {
+  margin-left: auto;
+  color: rgba(244, 247, 251, 0.48);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.hx-mode-card:hover .hx-mode-arrow {
+  color: #ffffff;
+  transform: translate(2px, -2px);
+}
+
+.hx-mode-card p {
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: rgba(244, 247, 251, 0.68);
+}
+
+.hx-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 20px;
+  border-radius: 2px;
+  border: 1px solid rgba(158, 192, 230, 0.42);
+  background: rgba(244, 247, 251, 0.04);
+  color: #f4f7fb;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.hx-btn-ghost:hover {
+  background: rgba(158, 192, 230, 0.15);
+  border-color: #9ec0e6;
+  color: #ffffff;
+}
+
+/* Otomatik Oynayan Yerel Video */
+.hx-local-video-shell {
+  position: relative;
+  width: 100%;
+  max-width: 330px;
+  margin-left: auto;
+  aspect-ratio: 9 / 16;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #060d1a;
+  border: 1px solid rgba(158, 192, 230, 0.3);
+  box-shadow: 0 24px 60px rgba(3, 8, 18, 0.55);
+}
+
+.hx-local-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hx-sound-btn {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 247, 251, 0.34);
+  background: rgba(9, 18, 33, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #f8fafd;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.hx-sound-btn:hover {
+  background: rgba(9, 18, 33, 0.94);
+  border-color: #9ec0e6;
+  transform: scale(1.03);
+}
+
 .hx-rise {
   opacity: 0;
   transform: translateY(12px);
@@ -721,10 +1013,40 @@ body {
   }
 }
 
+@media (max-width: 900px) {
+  .hx-simple-inner {
+    min-height: 0;
+    padding: 96px 20px 36px;
+  }
+
+  .hx-simple-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+      "identity"
+      "media"
+      "appt";
+    row-gap: 20px;
+  }
+
+  .hx-media-area {
+    justify-self: center;
+  }
+
+  .hx-local-video-shell {
+    margin: 0 auto;
+    max-width: 290px;
+  }
+}
+
 @media (max-width: 960px) {
   .hx-inner {
     min-height: 0;
     padding: 108px 24px 0;
+  }
+
+  .hx-simple-inner {
+    padding: 96px 20px 36px;
   }
 
   .hx-masthead-rule,
@@ -740,8 +1062,8 @@ body {
 
   .hx-grid {
     grid-template-columns: 1fr;
-    gap: 40px;
-    padding: 32px 0 44px;
+    gap: 36px;
+    padding: 28px 0 38px;
   }
 
   .hx-portrait,
@@ -777,9 +1099,34 @@ body {
   }
 }
 
+@media (max-width: 640px) {
+  .hx-modes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hx-psych-strip {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 14px;
+  }
+
+  .hx-psych-avatar {
+    width: 48px;
+    height: 48px;
+  }
+
+  .hx-psych-link {
+    margin-left: auto;
+  }
+
+  .hx-local-video-shell {
+    max-width: 268px;
+  }
+}
+
 @media (max-width: 560px) {
   .hx-title {
-    font-size: clamp(2.45rem, 11.5vw, 3.3rem);
+    font-size: clamp(2.25rem, 10.5vw, 3.1rem);
   }
 
   .hx-search-trigger {
@@ -791,7 +1138,8 @@ body {
     align-items: stretch;
   }
 
-  .hx-btn {
+  .hx-btn,
+  .hx-btn-ghost {
     justify-content: space-between;
   }
 

@@ -58,7 +58,8 @@ interface Comment {
   imageUrl?: string;
 }
 
-const CATEGORIES = ['Tümü','Psikanaliz','Varoluş & Anlam','Kaygı & Depresyon','İlişkiler','Çocukluk & Travma','Rüyalar','Kimlik & Benlik','Kişisel Gelişim'];
+const CATEGORIES = ['Tümü','Psikanaliz','Varoluş ve Anlam','Kaygı ve Depresyon','İlişkiler','Çocukluk ve Travma','Rüyalar','Kimlik ve Benlik','Kişisel Gelişim'];
+const normalizeCat = (c?: string) => (c || '').replace(/\s*&\s*/g, ' ve ').trim();
 const ADMIN_EMAILS = ['pskfurkan.manav@gmail.com', 'furkan@furkanmanav.com'];
 
 
@@ -294,7 +295,7 @@ export default function ForumClient() {
       if (hiddenUids.has(t.uid)) return false;
       return true;
     });
-    if (filter !== 'Tümü') list = list.filter(t => t.category === filter);
+    if (filter !== 'Tümü') list = list.filter(t => normalizeCat(t.category) === normalizeCat(filter));
     if (feedTab === 'following') list = list.filter(t => followingUids.includes(t.uid));
     if (feedTab === 'bookmarks') list = list.filter(t => Boolean(t.bookmarksData?.[user?.uid || '']));
     if (feedTab === 'likes') list = list.filter(t => t.reactionsData?.[user?.uid || ''] === 'like' || t.reactionsData?.[user?.uid || ''] === 'heart');
@@ -388,7 +389,7 @@ export default function ForumClient() {
     CATEGORIES.filter(c => c !== 'Tümü').forEach(c => {
       const clean = c.replace(/[\s&]+/g, '');
       const key = clean.toLocaleLowerCase('tr-TR');
-      const catCount = threads.filter(t => t.category === c).length;
+      const catCount = threads.filter(t => normalizeCat(t.category) === normalizeCat(c)).length;
       if (!tagCounts[key]) {
         if (catCount > 0) tagCounts[key] = { tag: clean, count: catCount };
       } else {

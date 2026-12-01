@@ -201,7 +201,7 @@ export default function PsychologistRegisterPage() {
             }}
           >
             <Award size={15} color="var(--gold)" />
-            <span>Uzman & Psikolog Doğrulama Kaydı</span>
+            <span>Uzman ve Psikolog Doğrulama Kaydı</span>
           </div>
 
           <h1 style={{ fontFamily: 'Playfair Display, serif', fontSize: 'clamp(1.8rem, 4vw, 2.3rem)', fontWeight: 800, margin: '0 0 12px', color: 'white' }}>
@@ -399,7 +399,7 @@ export default function PsychologistRegisterPage() {
 
             <div>
               <label style={{ display: 'block', fontSize: '0.84rem', fontWeight: 700, color: 'rgba(255,255,255,0.85)', marginBottom: 6 }}>
-                Mezun Olunan Üniversite & Bölüm
+                Mezun Olunan Üniversite ve Bölüm
               </label>
               <input
                 type="text"

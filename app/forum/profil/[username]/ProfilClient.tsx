@@ -46,7 +46,7 @@ interface Post {
   originalAuthorUsername?: string; originalAuthorPhotoURL?: string; originalAuthorIsPsychologist?: boolean;
 }
 
-const CATEGORIES = ['Tümü','Psikanaliz','Varoluş & Anlam','Kaygı & Depresyon','İlişkiler','Çocukluk & Travma','Rüyalar','Kimlik & Benlik','Kişisel Gelişim'];
+const CATEGORIES = ['Tümü','Psikanaliz','Varoluş ve Anlam','Kaygı ve Depresyon','İlişkiler','Çocukluk ve Travma','Rüyalar','Kimlik ve Benlik','Kişisel Gelişim'];
 const ADMIN = ['pskfurkan.manav@gmail.com', 'furkan@furkanmanav.com'];
 
 export default function ProfilClient({ username }: { username: string }) {

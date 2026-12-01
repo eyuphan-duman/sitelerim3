@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Psikolog Furkan Manav | Varoluşçu Psikanalitik Psikoterapi",
     description:
-      "Varoluşçu-psikanalitik yaklaşımla psikoterapi, psikoloji yazıları, forum ve video içerikler. Ankara & Online.",
+      "Varoluşçu-psikanalitik yaklaşımla psikoterapi, psikoloji yazıları, forum ve video içerikler. Ankara ve Online.",
     url: 'https://pskfurkanmanav.com',
     type: "website",
     locale: "tr_TR",
@@ -130,10 +130,10 @@ const jsonLd = {
       ],
       "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Çankaya & Polatlı, Ankara",
+        "addressLocality": "Çankaya ve Polatlı, Ankara",
         "addressCountry": "TR",
       },
-      "description": "Varoluşçu ve psikanalitik yaklaşımla yüz yüze (Çankaya & Polatlı) ve online psikoterapi hizmeti.",
+      "description": "Varoluşçu ve psikanalitik yaklaşımla yüz yüze (Çankaya ve Polatlı) ve online psikoterapi hizmeti.",
     },
   ],
 };

@@ -67,7 +67,7 @@ export default function IletisimPage() {
   };
 
   const infos = [
-    { no: '01', icon: <Phone size={16} />, label: 'Telefon & Doğrudan Arama', val: '+90 507 875 15 03', href: 'tel:+905078751503' },
+    { no: '01', icon: <Phone size={16} />, label: 'Telefon ve Doğrudan Arama', val: '+90 507 875 15 03', href: 'tel:+905078751503' },
     { no: '02', icon: <Mail size={16} />, label: 'E-posta Adresi', val: 'pskfurkan.manav@gmail.com', href: 'mailto:pskfurkan.manav@gmail.com' },
     { no: '03', icon: <MapPin size={16} />, label: 'Yüz Yüze Görüşme Lokasyonları', val: 'Çankaya / Ankara  ·  Polatlı / Ankara', href: undefined },
     { no: '04', icon: <Clock size={16} />, label: 'Çalışma Saatleri', val: 'Pazartesi – Cuma: 09:00 – 18:00\nCumartesi: 10:00 – 14:00', href: undefined },
@@ -80,7 +80,7 @@ export default function IletisimPage() {
         <div className="hx-grain" aria-hidden="true" />
         <div className="hm-wrap">
           <div className="ed-hero-bar">
-            <span className="ed-hero-eyebrow">Yüz Yüze & Online Psikoterapi</span>
+            <span className="ed-hero-eyebrow">Yüz Yüze ve Online Psikoterapi</span>
             <span className="ed-hero-rule" aria-hidden="true" />
             <span className="ed-hero-place">Çankaya · Polatlı · Online</span>
           </div>
@@ -109,17 +109,28 @@ export default function IletisimPage() {
           <div className="il-left">
             <div className="il-direct-box">
               <div className="il-direct-head">
-                <span>ÖNCELİKLİ İLETİŞİM NOTU</span>
+                <span>15 DAKİKALIK ÜCRETSİZ ÖN GÖRÜŞME</span>
                 <span>DOĞRUDAN HAT</span>
               </div>
-              <h3>Randevu ve seans planlaması için en hızlı yöntem</h3>
+              <h3>Ücretsiz 15 dakikalık ön görüşme ve seans planlaması</h3>
               <p>
-                Randevu oluşturmak veya acil bilgi almak için telefon üzerinden doğrudan arama yapmak (<strong>+90 507 875 15 03</strong>) en hızlı ve etkili iletişim yöntemidir.
+                Psikoterapi sürecine başlamadan önce tanışmak ve beklentilerinizi konuşmak için <strong>15 dakikalık ücretsiz ön görüşme</strong> planlayabilirsiniz. En hızlı randevu için doğrudan arayabilir (<strong>+90 507 875 15 03</strong>) veya WhatsApp üzerinden yazabilirsiniz.
               </p>
-              <a href="tel:+905078751503" className="il-direct-cta">
-                <span>Telefonla Hemen Ara</span>
-                <ArrowUpRight size={15} strokeWidth={1.6} />
-              </a>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                <a
+                  href="https://wa.me/905078751503?text=Merhaba%20Furkan%20Bey%2C%2015%20dakikal%C4%B1k%20%C3%BCcretsiz%20%C3%B6n%20g%C3%B6r%C3%BC%C5%9Fme%20ve%20psikoterapi%20randevusu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="il-direct-cta"
+                >
+                  <span>WhatsApp ile Ön Görüşme Planla</span>
+                  <ArrowUpRight size={15} strokeWidth={1.6} />
+                </a>
+                <a href="tel:+905078751503" className="il-direct-cta">
+                  <span>Telefonla Hemen Ara</span>
+                  <ArrowUpRight size={15} strokeWidth={1.6} />
+                </a>
+              </div>
             </div>
 
             <div className="il-ledger">
@@ -146,7 +157,7 @@ export default function IletisimPage() {
             </div>
 
             <div className="il-social-box">
-              <span className="il-social-title">Sosyal Medya & Dijital Kanallar</span>
+              <span className="il-social-title">Sosyal Medya ve Dijital Kanallar</span>
               <div className="il-social-links">
                 {[
                   { label: 'Instagram', icon: <InstagramIcon />, href: 'https://www.instagram.com/pskfurkanmanav/' },

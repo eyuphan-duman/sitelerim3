@@ -2,21 +2,19 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Quote, Search, Heart, X, FileText, MessageCircle, User, Film, Play, ChevronLeft, ChevronRight, BookOpen, ShieldCheck, Users, CheckCircle2, Sparkles, Mail, GraduationCap, Compass, Shield, Clock, Award } from 'lucide-react';
-import { collection, query, orderBy, limit, getDocs, getDoc, deleteDoc, doc, where } from 'firebase/firestore';
+import { ArrowRight, ArrowUpRight, Heart, MessageCircle, ChevronLeft, ChevronRight, CheckCircle2, Sparkles, Phone, Video, MapPin, Volume2, VolumeX } from 'lucide-react';
+import { collection, query, orderBy, limit, getDocs, getDoc, doc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { format } from 'date-fns';
 import { tr } from 'date-fns/locale';
-import { useAuth } from '@/contexts/AuthContext';
-import { useSearch } from '@/contexts/SearchContext';
-import toast from 'react-hot-toast';
 import { LOCAL_ARTICLES } from '@/data/local-articles';
 import { getArticleCoverImage } from '@/lib/articleCovers';
 import { QUOTES } from '@/data/quotes';
-import { DEFAULT_HERO_SETTINGS, HeroSettings } from '@/lib/heroSettings';
+import { DEFAULT_HERO_SETTINGS, DEFAULT_HERO_WHATSAPP_URL, HeroSettings } from '@/lib/heroSettings';
 import { DEFAULT_ABOUT_SETTINGS, AboutSettings } from '@/lib/aboutSettings';
 
 const YOUTUBE_SHORTS = [
+  { id: 'vMqVipY7zVM', title: "MODERN DÜNYANIN GETİRDİĞİ PSİKOLOJİ EKOLLERİ", youtubeId: 'vMqVipY7zVM' },
   { id: 'qrttUFp0eEg', title: "DUYU HASSASİYETİ", youtubeId: 'qrttUFp0eEg' },
   { id: 'O7tneYILgkQ', title: "KAPALI HAVANIN PSİKOLOJİMİZE ETKİSİ", youtubeId: 'O7tneYILgkQ' },
   { id: '6fmxBmSzsDM', title: "TERAPİNİN ESAS BELİRLEYİCİSİ", youtubeId: '6fmxBmSzsDM' },
@@ -64,21 +62,16 @@ const truncateText = (text: string, limit: number) => {
 };
 
 export default function HomePage() {
-  const { user } = useAuth();
-  const ADMIN_EMAILS = ['pskfurkan.manav@gmail.com', 'furkan@furkanmanav.com'];
-  const { openSearch } = useSearch();
   const [latestArticles, setLatestArticles] = useState<any[]>([]);
   const articlesCarouselRef = useRef<HTMLDivElement>(null);
   const [dailyQuote, setDailyQuote] = useState(QUOTES[0]);
   const [randomVideos, setRandomVideos] = useState<any[]>([]);
   const [forumPosts, setForumPosts] = useState<any[]>([]);
 
-  // Kapak içeriği ve bölüm geçişi (yönetim panelinden düzenlenir)
+  // Kapak içeriği (yönetim panelinden düzenlenir)
   const [heroSettings, setHeroSettings] = useState<HeroSettings>(DEFAULT_HERO_SETTINGS);
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [slideProgress, setSlideProgress] = useState(0);
-  const [isHeroHovered, setIsHeroHovered] = useState(false);
-  const heroTouchStartX = useRef(0);
+  const [isHeroMuted, setIsHeroMuted] = useState(true);
+  const heroVideoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     async function loadHeroSettings() {
@@ -86,12 +79,14 @@ export default function HomePage() {
         const snap = await getDoc(doc(db, 'settings', 'hero'));
         if (snap.exists()) {
           const data = snap.data();
-          setHeroSettings(prev => ({
-            ...prev,
-            ...data,
-            slide1: { ...prev.slide1, ...(data.slide1 || {}) },
-            slide2: { ...prev.slide2, ...(data.slide2 || {}) },
-          }));
+          if (Number(data?.version) >= 2) {
+            setHeroSettings(prev => ({
+              ...prev,
+              ...data,
+              slide1: { ...prev.slide1, ...(data.slide1 || {}) },
+              slide2: { ...prev.slide2, ...(data.slide2 || {}) },
+            }));
+          }
         }
       } catch (err) {
         console.warn('Hero settings fetch notice:', err);
@@ -121,28 +116,38 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
-    if (!heroSettings.autoSlide || isHeroHovered) return;
-    const intervalSec = Number(heroSettings.slideInterval) > 0 ? Number(heroSettings.slideInterval) : 15;
-    const totalMs = intervalSec * 1000;
-    const stepMs = 100;
+    const vid = heroVideoRef.current;
+    if (!vid) return;
+    vid.muted = isHeroMuted;
+    vid.play().catch(() => {});
+  }, [isHeroMuted]);
 
-    const timer = setInterval(() => {
-      setSlideProgress(prev => {
-        if (prev >= 100) {
-          setCurrentSlide(curr => (curr === 0 ? 1 : 0));
-          return 0;
-        }
-        return prev + (stepMs / totalMs) * 100;
-      });
-    }, stepMs);
-
-    return () => clearInterval(timer);
-  }, [heroSettings.autoSlide, heroSettings.slideInterval, currentSlide, isHeroHovered]);
-
-  const goToSlide = (idx: number) => {
-    setCurrentSlide(idx);
-    setSlideProgress(0);
+  const toggleHeroSound = () => {
+    const nextMuted = !isHeroMuted;
+    setIsHeroMuted(nextMuted);
+    const vid = heroVideoRef.current;
+    if (vid) {
+      vid.muted = nextMuted;
+      if (vid.paused) {
+        vid.play().catch(() => {});
+      }
+    }
   };
+
+  const trackAppointmentClick = () => {
+    if (typeof window !== 'undefined' && (window as any).gtag) {
+      (window as any).gtag('event', 'ads_conversion_Ki_i_1');
+    }
+  };
+
+  const whatsappIntroUrl = DEFAULT_HERO_WHATSAPP_URL;
+  const whatsappOnlineUrl =
+    'https://wa.me/905078751503?text=Merhaba%20Furkan%20Bey%2C%2015%20dakikal%C4%B1k%20%C3%BCcretsiz%20%C3%B6n%20g%C3%B6r%C3%BC%C5%9Fme%20ve%20online%20psikoterapi%20randevusu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.';
+  const whatsappInPersonUrl =
+    'https://wa.me/905078751503?text=Merhaba%20Furkan%20Bey%2C%2015%20dakikal%C4%B1k%20%C3%BCcretsiz%20%C3%B6n%20g%C3%B6r%C3%BC%C5%9Fme%20ve%20Ankara%20(%C3%87ankaya%20%2F%20Polatl%C4%B1)%20y%C3%BCz%20y%C3%BCze%20psikoterapi%20randevusu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.';
+
+  const primaryHref = heroSettings.slide1.primaryBtnLink || whatsappIntroUrl;
+  const isPrimaryExternal = /^https?:\/\/|^tel:|^mailto:/i.test(primaryHref);
 
   const scrollArticles = (direction: 'left' | 'right') => {
     if (articlesCarouselRef.current) {
@@ -240,206 +245,146 @@ export default function HomePage() {
 
   return (
     <>
-      {/* ══════════════════ KAPAK ══════════════════ */}
-      <section
-        className="hx"
-        onMouseEnter={() => setIsHeroHovered(true)}
-        onMouseLeave={() => setIsHeroHovered(false)}
-        onTouchStart={(e) => { heroTouchStartX.current = e.touches[0].clientX; }}
-        onTouchEnd={(e) => {
-          const diff = heroTouchStartX.current - e.changedTouches[0].clientX;
-          if (diff > 50) goToSlide(1);
-          else if (diff < -50) goToSlide(0);
-        }}
-      >
-        {currentSlide === 1 && heroSettings.slide2.bgImage && (
-          <div className="hx-bg-media" aria-hidden="true">
-            <Image
-              src={heroSettings.slide2.bgImage}
-              alt=""
-              fill
-              sizes="100vw"
-              style={{ objectFit: 'cover', objectPosition: 'center' }}
-            />
-          </div>
-        )}
+      {/* ══════════════════ KAPAK (SADE RANDEVU VE OTOMATİK VİDEO) ══════════════════ */}
+      <section className="hx hx-simple">
         <div className="hx-grain" aria-hidden="true" />
 
-        <div className="hx-inner">
-          {/* Üst editoryal künye */}
-          <div className="hx-masthead hx-rise" style={{ '--d': '0ms' } as React.CSSProperties}>
-            <span className="hx-masthead-eyebrow">
-              {currentSlide === 0 ? heroSettings.slide1.eyebrow : heroSettings.slide2.eyebrow}
-            </span>
-            <span className="hx-masthead-rule" aria-hidden="true" />
-            <button
-              type="button"
-              onClick={openSearch}
-              className="hx-search-trigger"
-              aria-label="Site içinde ara"
-            >
-              <Search size={13} strokeWidth={1.6} />
-              <span>{heroSettings.slide1.searchPlaceholder || 'Yazılar ve forumda ara...'}</span>
-            </button>
-            <span className="hx-masthead-place">Çankaya · Polatlı · Online</span>
-          </div>
-
-          {/* Ana içerik: Bölüm I (Psikoterapi & Yazılar) / Bölüm II (Logos Forum) */}
-          {currentSlide === 0 ? (
-            <div key="chapter-1" className="hx-grid hx-chapter">
-              <div className="hx-copy">
-                <h1 className="hx-title hx-rise" style={{ '--d': '80ms' } as React.CSSProperties}>
-                  <span>{heroSettings.slide1.titlePart1}</span>
-                  <span>
-                    {heroSettings.slide1.titlePart2} {heroSettings.slide1.titlePart3}
-                  </span>
-                </h1>
-
-                <p className="hx-lede hx-rise" style={{ '--d': '180ms' } as React.CSSProperties}>
-                  {heroSettings.slide1.description}
-                </p>
-
-                <div className="hx-actions hx-rise" style={{ '--d': '280ms' } as React.CSSProperties}>
-                  <Link href={heroSettings.slide1.primaryBtnLink || '/forum'} className="hx-btn">
-                    <span>{heroSettings.slide1.primaryBtnText}</span>
-                    <ArrowRight size={16} strokeWidth={1.6} />
-                  </Link>
-                  <Link href={heroSettings.slide1.secondaryBtnLink || '/iletisim'} className="hx-link">
-                    {heroSettings.slide1.secondaryBtnText}
-                  </Link>
-                </div>
-              </div>
-
-              <figure className="hx-portrait">
-                <div className="hx-photo">
+        <div className="hx-inner hx-simple-inner">
+          <div className="hx-simple-grid">
+            {/* Psikolog Kimliği */}
+            <div className="hx-id-area hx-rise" style={{ '--d': '0ms' } as React.CSSProperties}>
+              <div className="hx-psych-strip">
+                <div className="hx-psych-avatar">
                   <Image
-                    src={heroSettings.slide1.bgImage || '/hero-bg.jpg'}
+                    src={heroSettings.slide1.bgImage || '/pskfurkanmanav.jpeg'}
                     alt="Psikolog Furkan Manav"
                     fill
                     priority
-                    quality={90}
-                    sizes="(max-width: 960px) 100vw, 420px"
+                    sizes="60px"
                     style={{ objectFit: 'cover', objectPosition: 'center 16%' }}
                   />
-                  <div className="hx-photo-tone" aria-hidden="true" />
                 </div>
-                <figcaption className="hx-rise" style={{ '--d': '420ms' } as React.CSSProperties}>
-                  <span>Furkan Manav</span>
-                  <span>Psikolog · Ankara</span>
-                </figcaption>
-              </figure>
+                <div className="hx-psych-meta">
+                  <h1 className="hx-psych-heading">Psikolog Furkan Manav</h1>
+                  <p className="hx-psych-role">Varoluşçu ve Psikanalitik Psikoterapi · Yetişkin Bireysel Seanslar</p>
+                </div>
+                <Link href="/ben-kimim" className="hx-psych-link">
+                  <span>Hakkımda</span>
+                  <ArrowUpRight size={14} strokeWidth={1.6} />
+                </Link>
+              </div>
             </div>
-          ) : (
-            <div key="chapter-2" className="hx-grid hx-chapter">
-              <div className="hx-copy">
-                <h1 className="hx-title hx-rise" style={{ '--d': '80ms' } as React.CSSProperties}>
-                  <span>{heroSettings.slide2.titlePart1}</span>
-                  <span>
-                    {heroSettings.slide2.titlePart2} {heroSettings.slide2.titlePart3}
+
+            {/* Randevu Bilgileri ve Seçenekleri */}
+            <div className="hx-appt-area hx-rise" style={{ '--d': '80ms' } as React.CSSProperties}>
+              {/* 15 Dakikalık Ücretsiz Ön Görüşme */}
+              <div className="hx-consult-box">
+                <div className="hx-consult-head">
+                  <span className="hx-consult-badge">
+                    <Sparkles size={14} strokeWidth={1.8} />
+                    <span>{heroSettings.slide1.consultBadge || 'Ücretsiz Ön Görüşme · 15 Dakika'}</span>
                   </span>
-                </h1>
-
-                <p className="hx-lede hx-rise" style={{ '--d': '180ms' } as React.CSSProperties}>
-                  {heroSettings.slide2.description}
-                </p>
-
-                <div className="hx-actions hx-rise" style={{ '--d': '280ms' } as React.CSSProperties}>
-                  <Link href={heroSettings.slide2.primaryBtnLink || '/forum'} className="hx-btn">
-                    <span>{heroSettings.slide2.primaryBtnText || 'Foruma Katıl'}</span>
-                    <ArrowRight size={16} strokeWidth={1.6} />
-                  </Link>
-                  <Link href={heroSettings.slide2.secondaryBtnLink || '/forum'} className="hx-link">
-                    {heroSettings.slide2.secondaryBtnText || 'Tartışmaları İncele'}
-                  </Link>
+                  <span className="hx-consult-free-tag">ÜCRETSİZ</span>
                 </div>
+                <p className="hx-consult-text">
+                  {heroSettings.slide1.consultText ||
+                    'Terapi sürecine başlamadan önce tanışmak, ihtiyacınızı değerlendirmek ve çalışma çerçevemizi konuşmak için 15 dakikalık ücretsiz ön görüşme planlayabilirsiniz.'}
+                </p>
               </div>
 
-              <aside className="hx-dossier hx-rise" style={{ '--d': '220ms' } as React.CSSProperties} aria-label="Logos Forum İlkeleri">
-                <div className="hx-dossier-head">
-                  <span>Logos — Psikoloji Forumu</span>
-                  <span>I — III</span>
-                </div>
-                <ol className="hx-dossier-list">
-                  {[
-                    { no: 'I', title: heroSettings.slide2.highlight1Title, desc: heroSettings.slide2.highlight1Desc },
-                    { no: 'II', title: heroSettings.slide2.highlight2Title, desc: heroSettings.slide2.highlight2Desc },
-                    { no: 'III', title: heroSettings.slide2.highlight3Title, desc: heroSettings.slide2.highlight3Desc },
-                  ].map((row) => (
-                    <li key={row.no} className="hx-dossier-row">
-                      <span className="hx-dossier-no">{row.no}.</span>
-                      <div>
-                        <h2 className="hx-dossier-title">{row.title}</h2>
-                        <p className="hx-dossier-desc">{row.desc}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-                <Link href={heroSettings.slide2.primaryBtnLink || '/forum'} className="hx-dossier-foot">
-                  <span>Tartışmalara göz atın veya sorunuzu paylaşın</span>
-                  <ArrowUpRight size={16} strokeWidth={1.5} />
+              {/* Randevu Seçenekleri */}
+              <div className="hx-modes-grid" aria-label="Randevu Seçenekleri">
+                <a
+                  href={whatsappOnlineUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={trackAppointmentClick}
+                  className="hx-mode-card"
+                >
+                  <div className="hx-mode-head">
+                    <Video size={16} strokeWidth={1.7} />
+                    <span>Online Psikoterapi</span>
+                    <ArrowUpRight size={14} strokeWidth={1.6} className="hx-mode-arrow" />
+                  </div>
+                  <p>45 dakika · Görüntülü bireysel seans</p>
+                </a>
+
+                <a
+                  href={whatsappInPersonUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={trackAppointmentClick}
+                  className="hx-mode-card"
+                >
+                  <div className="hx-mode-head">
+                    <MapPin size={16} strokeWidth={1.7} />
+                    <span>Yüz Yüze Psikoterapi</span>
+                    <ArrowUpRight size={14} strokeWidth={1.6} className="hx-mode-arrow" />
+                  </div>
+                  <p>45 dakika · Çankaya ve Polatlı, Ankara</p>
+                </a>
+              </div>
+
+              {/* Doğrudan Randevu Butonları */}
+              <div className="hx-actions">
+                {isPrimaryExternal ? (
+                  <a
+                    href={primaryHref}
+                    target={primaryHref.startsWith('http') ? '_blank' : undefined}
+                    rel={primaryHref.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    onClick={trackAppointmentClick}
+                    className="hx-btn"
+                  >
+                    <span>{heroSettings.slide1.primaryBtnText || 'Ücretsiz Ön Görüşme Planla'}</span>
+                    <ArrowRight size={16} strokeWidth={1.6} />
+                  </a>
+                ) : (
+                  <Link href={primaryHref} className="hx-btn">
+                    <span>{heroSettings.slide1.primaryBtnText || 'Ücretsiz Ön Görüşme Planla'}</span>
+                    <ArrowRight size={16} strokeWidth={1.6} />
+                  </Link>
+                )}
+
+                <a
+                  href="tel:+905078751503"
+                  onClick={trackAppointmentClick}
+                  className="hx-btn-ghost"
+                >
+                  <Phone size={15} strokeWidth={1.7} />
+                  <span>0507 875 15 03</span>
+                </a>
+
+                <Link href={heroSettings.slide1.secondaryBtnLink || '/iletisim'} className="hx-link">
+                  {heroSettings.slide1.secondaryBtnText || 'İletişim Formu'}
                 </Link>
-              </aside>
-            </div>
-          )}
-
-          {/* Alt editoryal fihrist & bölüm seçici */}
-          <div className="hx-ledger hx-rise" style={{ '--d': '460ms' } as React.CSSProperties}>
-            <div className="hx-chapters" role="tablist" aria-label="Kapak bölümleri">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={currentSlide === 0}
-                onClick={() => goToSlide(0)}
-                className={`hx-chapter-tab ${currentSlide === 0 ? 'is-active' : ''}`}
-              >
-                <span
-                  className="hx-chapter-bar"
-                  style={{
-                    transform: `scaleX(${currentSlide === 0 ? (heroSettings.autoSlide ? Math.max(0.08, slideProgress / 100) : 1) : 0})`,
-                  }}
-                />
-                <span className="hx-chapter-no">01</span>
-                <span className="hx-chapter-text">
-                  <span className="hx-chapter-label">Psikoterapi & Yazılar</span>
-                  <span className="hx-chapter-sub">Varoluşçu-psikanalitik yaklaşım ve denemeler</span>
-                </span>
-              </button>
-
-              <button
-                type="button"
-                role="tab"
-                aria-selected={currentSlide === 1}
-                onClick={() => goToSlide(1)}
-                className={`hx-chapter-tab ${currentSlide === 1 ? 'is-active' : ''}`}
-              >
-                <span
-                  className="hx-chapter-bar"
-                  style={{
-                    transform: `scaleX(${currentSlide === 1 ? (heroSettings.autoSlide ? Math.max(0.08, slideProgress / 100) : 1) : 0})`,
-                  }}
-                />
-                <span className="hx-chapter-no">02</span>
-                <span className="hx-chapter-text">
-                  <span className="hx-chapter-label">Logos Psikoloji Forumu</span>
-                  <span className="hx-chapter-sub">Uzmanlar ve toplulukla açık düşünme alanı</span>
-                </span>
-              </button>
+              </div>
             </div>
 
-            <nav className="hx-quicklinks" aria-label="Bölümler">
-              <Link href="/yazilarim" className="hx-quicklink">
-                <span>Yazılarım</span>
-                <ArrowUpRight size={15} strokeWidth={1.5} />
-              </Link>
-              <Link href="/forum" className="hx-quicklink">
-                <span>Logos Forum</span>
-                <ArrowUpRight size={15} strokeWidth={1.5} />
-              </Link>
-              <Link href="/iletisim" className="hx-quicklink">
-                <span>Seans & İletişim</span>
-                <ArrowUpRight size={15} strokeWidth={1.5} />
-              </Link>
-            </nav>
+            {/* Otomatik Oynayan Yerel Video (Sessiz başlar, tek tıkla ses açılır) */}
+            <div className="hx-media-area hx-rise" style={{ '--d': '120ms' } as React.CSSProperties}>
+              <div className="hx-local-video-shell">
+                <video
+                  ref={heroVideoRef}
+                  src="/videos/hero-intro.mp4"
+                  poster="/video-covers/6fmxBmSzsDM.jpg"
+                  autoPlay
+                  muted={isHeroMuted}
+                  loop
+                  playsInline
+                  preload="auto"
+                  className="hx-local-video"
+                />
+                <button
+                  type="button"
+                  onClick={toggleHeroSound}
+                  className="hx-sound-btn"
+                  aria-label={isHeroMuted ? 'Videonun sesini aç' : 'Videonun sesini kapat'}
+                >
+                  {isHeroMuted ? <VolumeX size={15} strokeWidth={1.8} /> : <Volume2 size={15} strokeWidth={1.8} />}
+                  <span>{isHeroMuted ? 'Sesi Aç' : 'Sesi Kapat'}</span>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -623,7 +568,7 @@ export default function HomePage() {
                     {/* Kart İçeriği */}
                     <div className="hm-article-body">
                       <div className="hm-article-meta">
-                        <span className="hm-article-cat">{a.category || 'Psikoloji & Psikanaliz'}</span>
+                        <span className="hm-article-cat">{a.category || 'Psikoloji ve Psikanaliz'}</span>
                         {formattedDate && <time className="hm-article-date">{formattedDate}</time>}
                       </div>
 
@@ -704,7 +649,7 @@ export default function HomePage() {
           <div className="hm-sec-bar">
             <span className="hm-sec-label">Logos · Psikoloji Forumu</span>
             <span className="hm-sec-rule" aria-hidden="true" />
-            <span className="hm-sec-meta">Topluluk & Tartışma</span>
+            <span className="hm-sec-meta">Topluluk ve Tartışma</span>
           </div>
 
           <div className="hm-forum-layout">
@@ -773,7 +718,6 @@ export default function HomePage() {
                               </small>
                             </div>
                           </div>
-                          <span className="hm-forum-no">Tartışma {String(idx + 1).padStart(2, '0')}</span>
                         </div>
 
                         <p className="hm-forum-body">{p.body}</p>
@@ -817,7 +761,7 @@ export default function HomePage() {
                     Kaygı, ilişkiler, rüyalar ya da bir kavram hakkında merak ettiğinizi yazın; psikologlar ve topluluk yanıtlasın.
                   </p>
                   <span className="hm-forum-invite-cta">
-                    <span>Foruma Katıl & Soru Sor</span>
+                    <span>Foruma Katıl ve Soru Sor</span>
                     <ArrowRight size={15} strokeWidth={1.6} />
                   </span>
                 </Link>
@@ -833,7 +777,7 @@ export default function HomePage() {
           <div className="hm-epigraph-inner">
             <div className="hm-epigraph-meta">
               <span>Günün Sözü</span>
-              <span>Psikanaliz & Varoluş</span>
+              <span>Psikanaliz ve Varoluş</span>
             </div>
             <blockquote className="hm-epigraph-quote">
               “{dailyQuote.text}”
@@ -841,7 +785,7 @@ export default function HomePage() {
             <div className="hm-epigraph-foot">
               <span className="hm-epigraph-author">— {dailyQuote.author}</span>
               <Link href="/iletisim" className="hm-epigraph-cta">
-                <span>Randevu & Görüşme Talebi</span>
+                <span>Randevu ve Görüşme Talebi</span>
                 <ArrowUpRight size={15} strokeWidth={1.6} />
               </Link>
             </div>

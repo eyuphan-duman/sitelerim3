@@ -280,7 +280,7 @@ export default function SssPage() {
 
                   <div className="hm-article-body">
                     <div className="hm-article-meta">
-                      <span className="hm-article-cat">{faq.category || 'Terapi & Danışmanlık'}</span>
+                      <span className="hm-article-cat">{faq.category || 'Terapi ve Danışmanlık'}</span>
                       {formattedDate && <time className="hm-article-date">{formattedDate}</time>}
                     </div>
 

@@ -18,7 +18,7 @@ import { notifyMentions } from '@/lib/mentionUtils';
 import { Avatar, CharRing } from './ui';
 
 const LIMIT = 140;
-const CATEGORIES = ['Psikanaliz', 'Varoluş & Anlam', 'Kaygı & Depresyon', 'İlişkiler', 'Çocukluk & Travma', 'Rüyalar', 'Kimlik & Benlik', 'Kişisel Gelişim'];
+const CATEGORIES = ['Psikanaliz', 'Varoluş ve Anlam', 'Kaygı ve Depresyon', 'İlişkiler', 'Çocukluk ve Travma', 'Rüyalar', 'Kimlik ve Benlik', 'Kişisel Gelişim'];
 const ADMIN_EMAILS = ['pskfurkan.manav@gmail.com', 'furkan@furkanmanav.com'];
 
 export type ReplyPolicy = 'everyone' | 'followers' | 'psychologists' | 'nobody';

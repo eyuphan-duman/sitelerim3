@@ -198,7 +198,7 @@ export default function TermsModal({ isOpen, onClose, onAccept, isDark = false }
                 </h3>
                 <p>
                   Veri Sorumlusu: <strong>Psikolog Furkan Manav</strong><br />
-                  Adres: Çankaya & Polatlı / Ankara / Türkiye<br />
+                  Adres: Çankaya ve Polatlı / Ankara / Türkiye<br />
                   İletişim E-posta: pskfurkan.manav@gmail.com
                 </p>
               </div>

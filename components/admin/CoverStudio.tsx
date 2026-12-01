@@ -21,10 +21,10 @@ const CATEGORIES = [
 ];
 
 const MOTIFS = [
-  { id: 'labyrinth', name: 'Labirent & Geometri' },
-  { id: 'sensory', name: 'Duyusal & Dalgalar' },
-  { id: 'mirror', name: 'Ayna & İkili Benlik' },
-  { id: 'unconscious', name: 'Bilinçdışı & Derinlik' },
+  { id: 'labyrinth', name: 'Labirent ve Geometri' },
+  { id: 'sensory', name: 'Duyusal ve Dalgalar' },
+  { id: 'mirror', name: 'Ayna ve İkili Benlik' },
+  { id: 'unconscious', name: 'Bilinçdışı ve Derinlik' },
   { id: 'attachment', name: 'Bağlanma Halkaları' },
   { id: 'existential', name: 'Varoluşsal Pusula' },
 ];

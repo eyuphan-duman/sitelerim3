@@ -125,16 +125,16 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Topluluk & Hizmetler - 3 columns */}
+          {/* Topluluk ve Hizmetler - 3 columns */}
           <div className="lg:col-span-3">
             <h4 className="text-xs uppercase tracking-[0.16em] text-[#9ec0e6] font-semibold mb-5 pb-1 border-b border-white/10 inline-block">
-              Topluluk & Destek
+              Topluluk ve Destek
             </h4>
             <ul className="space-y-3">
               {[
                 { href: '/forum', label: 'Logos Forum' },
-                { href: '/kayit/psikolog', label: 'Psikolog Kaydı & Başvuru' },
-                { href: '/iletisim', label: 'Randevu & Danışmanlık' },
+                { href: '/kayit/psikolog', label: 'Psikolog Kaydı ve Başvuru' },
+                { href: '/iletisim', label: 'Randevu ve Danışmanlık' },
                 { href: '/gizlilik', label: 'Gizlilik ve Güvenlik' },
               ].map((l) => (
                 <li key={l.href}>
@@ -152,7 +152,7 @@ export default function Footer() {
           {/* İletişim - 3 columns */}
           <div className="lg:col-span-3">
             <h4 className="text-xs uppercase tracking-[0.16em] text-[#9ec0e6] font-semibold mb-5 pb-1 border-b border-white/10 inline-block">
-              İletişim & Konum
+              İletişim ve Konum
             </h4>
             <ul className="space-y-3.5">
               <li className="flex items-start gap-3 text-sm text-white/80 group">
@@ -160,7 +160,7 @@ export default function Footer() {
                   <MapPin size={15} />
                 </div>
                 <div className="leading-snug">
-                  <span className="text-white font-medium block">Çankaya & Polatlı</span>
+                  <span className="text-white font-medium block">Çankaya ve Polatlı</span>
                   <span className="text-xs text-white/70">Ankara / Türkiye</span>
                 </div>
               </li>
