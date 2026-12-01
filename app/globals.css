@@ -694,35 +694,35 @@ body {
 /* ─── SADE RANDEVU ODAKLI KAPAK (VİDEO + RANDEVU BİLGİLERİ) ─── */
 .hx-simple-inner {
   justify-content: center;
-  padding-top: 104px;
-  padding-bottom: 44px;
+  padding-top: 108px;
+  padding-bottom: 48px;
 }
 
 .hx-simple-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(290px, 330px);
-  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 340px);
+  grid-template-rows: auto auto;
   grid-template-areas:
-    "topcta media"
-    "appt media"
-    "appt identity";
-  column-gap: clamp(36px, 6vw, 84px);
-  row-gap: 16px;
-  align-items: start;
+    "identity media"
+    "appt media";
+  column-gap: clamp(36px, 6vw, 88px);
+  row-gap: 24px;
+  align-items: center;
   max-width: 1120px;
   width: 100%;
   margin: 0 auto;
 }
 
+/* Mobilde en üstte gösterilen Hemen Ara & WhatsApp butonları (masaüstünde gizli) */
 .hx-topcta-area {
+  display: none;
   grid-area: topcta;
-  align-self: start;
 }
 
 .hx-topcta-group {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
 }
 
 .hx-top-call-btn,
@@ -731,12 +731,13 @@ body {
   min-height: 52px;
 }
 
+.hx-desktop-cta-pair {
+  display: contents;
+}
+
 .hx-id-area {
   grid-area: identity;
-  align-self: start;
-  width: 100%;
-  max-width: 330px;
-  justify-self: end;
+  align-self: end;
 }
 
 .hx-appt-area {
@@ -748,18 +749,16 @@ body {
   grid-area: media;
   justify-self: end;
   width: 100%;
-  max-width: 330px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
 }
 
+/* Mobilde videonun üstünde gösterilen 15 dk ücretsiz ön görüşme şeridi (masaüstünde gizli) */
 .hx-video-top-badge {
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   padding: 10px 14px;
+  margin-bottom: 10px;
   background: linear-gradient(135deg, rgba(28, 53, 92, 0.72), rgba(14, 27, 48, 0.88));
   border: 1px solid rgba(158, 192, 230, 0.4);
   border-left: 3px solid #9ec0e6;
@@ -782,21 +781,21 @@ body {
   flex-shrink: 0;
 }
 
-/* Psikolog kimlik şeridi (videonun altında) */
+/* Psikolog kimlik şeridi */
 .hx-psych-strip {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  background: rgba(15, 29, 54, 0.62);
-  border: 1px solid rgba(158, 192, 230, 0.24);
+  gap: 16px;
+  padding: 14px 16px;
+  background: rgba(15, 29, 54, 0.58);
+  border: 1px solid rgba(158, 192, 230, 0.22);
   border-radius: 4px;
 }
 
 .hx-psych-avatar {
   position: relative;
-  width: 48px;
-  height: 48px;
+  width: 60px;
+  height: 60px;
   flex-shrink: 0;
   border-radius: 3px;
   overflow: hidden;
@@ -807,16 +806,16 @@ body {
 .hx-psych-meta {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
   min-width: 0;
   flex: 1;
 }
 
 .hx-psych-heading {
   font-family: var(--font-playfair), serif;
-  font-size: 1.08rem;
+  font-size: clamp(1.55rem, 2.4vw, 2.15rem);
   font-weight: 500;
-  line-height: 1.18;
+  line-height: 1.12;
   color: #f8fafd;
   margin: 0;
   letter-spacing: -0.01em;
@@ -824,9 +823,9 @@ body {
 
 .hx-psych-role {
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.74rem;
-  line-height: 1.35;
-  color: rgba(244, 247, 251, 0.68);
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: rgba(244, 247, 251, 0.7);
   margin: 0;
 }
 
@@ -1083,6 +1082,14 @@ body {
     row-gap: 16px;
   }
 
+  .hx-topcta-area {
+    display: block;
+  }
+
+  .hx-desktop-cta-pair {
+    display: none;
+  }
+
   .hx-media-area,
   .hx-id-area {
     justify-self: stretch;
@@ -1090,9 +1097,10 @@ body {
   }
 
   .hx-video-top-badge {
+    display: flex;
     max-width: 310px;
     width: 100%;
-    margin: 0 auto;
+    margin: 0 auto 10px;
   }
 
   .hx-local-video-shell {

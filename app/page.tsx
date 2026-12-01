@@ -331,8 +331,37 @@ export default function HomePage() {
                 </a>
               </div>
 
-              {/* İletişim Formu Bağlantısı */}
+              {/* Doğrudan Randevu Butonları (Masaüstünde görünür; mobilde üstte Hemen Ara ve WhatsApp var) */}
               <div className="hx-actions">
+                <div className="hx-desktop-cta-pair">
+                  {isPrimaryExternal ? (
+                    <a
+                      href={primaryHref}
+                      target={primaryHref.startsWith('http') ? '_blank' : undefined}
+                      rel={primaryHref.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      onClick={trackAppointmentClick}
+                      className="hx-btn"
+                    >
+                      <span>{heroSettings.slide1.primaryBtnText || 'Ücretsiz Ön Görüşme Planla'}</span>
+                      <ArrowRight size={16} strokeWidth={1.6} />
+                    </a>
+                  ) : (
+                    <Link href={primaryHref} className="hx-btn">
+                      <span>{heroSettings.slide1.primaryBtnText || 'Ücretsiz Ön Görüşme Planla'}</span>
+                      <ArrowRight size={16} strokeWidth={1.6} />
+                    </Link>
+                  )}
+
+                  <a
+                    href="tel:+905078751503"
+                    onClick={trackAppointmentClick}
+                    className="hx-btn-ghost"
+                  >
+                    <Phone size={15} strokeWidth={1.7} />
+                    <span>0507 875 15 03</span>
+                  </a>
+                </div>
+
                 <Link href={heroSettings.slide1.secondaryBtnLink || '/iletisim'} className="hx-link">
                   {heroSettings.slide1.secondaryBtnText || 'Randevu ve İletişim Formu'}
                 </Link>
@@ -373,7 +402,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Videonun Altında: Psikolog Kimliği ve Hakkımda */}
+            {/* Psikolog Kimliği (Masaüstünde sol üstte, mobilde videonun altında) */}
             <div className="hx-id-area hx-rise" style={{ '--d': '120ms' } as React.CSSProperties}>
               <div className="hx-psych-strip">
                 <div className="hx-psych-avatar">
@@ -382,13 +411,13 @@ export default function HomePage() {
                     alt="Psikolog Furkan Manav"
                     fill
                     priority
-                    sizes="56px"
+                    sizes="60px"
                     style={{ objectFit: 'cover', objectPosition: 'center 16%' }}
                   />
                 </div>
                 <div className="hx-psych-meta">
                   <h1 className="hx-psych-heading">Psikolog Furkan Manav</h1>
-                  <p className="hx-psych-role">Varoluşçu ve Psikanalitik Psikoterapi</p>
+                  <p className="hx-psych-role">Varoluşçu ve Psikanalitik Psikoterapi · Yetişkin Bireysel Görüşme</p>
                 </div>
                 <Link href="/ben-kimim" className="hx-psych-link">
                   <span>Hakkımda</span>
