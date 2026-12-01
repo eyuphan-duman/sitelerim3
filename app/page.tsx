@@ -142,9 +142,9 @@ export default function HomePage() {
 
   const whatsappIntroUrl = DEFAULT_HERO_WHATSAPP_URL;
   const whatsappOnlineUrl =
-    'https://wa.me/905078751503?text=Merhaba%20Furkan%20Bey%2C%2015%20dakikal%C4%B1k%20%C3%BCcretsiz%20%C3%B6n%20g%C3%B6r%C3%BC%C5%9Fme%20ve%20online%20psikoterapi%20randevusu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.';
+    'https://wa.me/905078751503?text=Merhaba%20Furkan%20Bey%2C%2015%20dakikal%C4%B1k%20%C3%BCcretsiz%20%C3%B6n%20g%C3%B6r%C3%BC%C5%9Fme%20ve%20online%20randevu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.';
   const whatsappInPersonUrl =
-    'https://wa.me/905078751503?text=Merhaba%20Furkan%20Bey%2C%2015%20dakikal%C4%B1k%20%C3%BCcretsiz%20%C3%B6n%20g%C3%B6r%C3%BC%C5%9Fme%20ve%20Ankara%20(%C3%87ankaya%20%2F%20Polatl%C4%B1)%20y%C3%BCz%20y%C3%BCze%20psikoterapi%20randevusu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.';
+    'https://wa.me/905078751503?text=Merhaba%20Furkan%20Bey%2C%2015%20dakikal%C4%B1k%20%C3%BCcretsiz%20%C3%B6n%20g%C3%B6r%C3%BC%C5%9Fme%20ve%20Ankara%20%C3%87ankaya%20y%C3%BCz%20y%C3%BCze%20randevu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.';
 
   const primaryHref = heroSettings.slide1.primaryBtnLink || whatsappIntroUrl;
   const isPrimaryExternal = /^https?:\/\/|^tel:|^mailto:/i.test(primaryHref);
@@ -303,10 +303,10 @@ export default function HomePage() {
                 >
                   <div className="hx-mode-head">
                     <Video size={16} strokeWidth={1.7} />
-                    <span>Online Psikoterapi</span>
+                    <span>Online</span>
                     <ArrowUpRight size={14} strokeWidth={1.6} className="hx-mode-arrow" />
                   </div>
-                  <p>45 dakika · Görüntülü bireysel seans</p>
+                  <p>45 dakika · Görüntülü bireysel görüşme</p>
                 </a>
 
                 <a
@@ -318,10 +318,10 @@ export default function HomePage() {
                 >
                   <div className="hx-mode-head">
                     <MapPin size={16} strokeWidth={1.7} />
-                    <span>Yüz Yüze Psikoterapi</span>
+                    <span>Yüz Yüze</span>
                     <ArrowUpRight size={14} strokeWidth={1.6} className="hx-mode-arrow" />
                   </div>
-                  <p>45 dakika · Çankaya ve Polatlı, Ankara</p>
+                  <p>45 dakika · Çankaya, Ankara</p>
                 </a>
               </div>
 
