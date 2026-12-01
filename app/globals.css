@@ -2512,6 +2512,58 @@ body {
   gap: 18px 28px;
 }
 
+/* İletişim sayfası üst hızlı arama ve WhatsApp butonları */
+.il-hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.il-hero-call-btn,
+.il-hero-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 50px;
+  padding: 13px 22px;
+  border-radius: 3px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.il-hero-call-btn {
+  background: #f4f7fb;
+  color: #091221;
+  border: 1px solid #f4f7fb;
+}
+
+.il-hero-call-btn:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+
+.il-hero-wa-btn {
+  background: #25d366;
+  color: #062111;
+  border: 1px solid #25d366;
+}
+
+.il-hero-wa-btn:hover {
+  background: #2ee071;
+  border-color: #2ee071;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(37, 211, 102, 0.28);
+}
+
 .ed-filter-box {
   display: flex;
   flex-direction: column;
@@ -3369,7 +3421,8 @@ body {
     grid-template-columns: 1fr;
   }
 
-  .ed-hero-actions {
+  .ed-hero-actions,
+  .il-hero-cta-group {
     justify-content: flex-start;
   }
 
@@ -3383,6 +3436,50 @@ body {
 }
 
 @media (max-width: 680px) {
+  .il-hero {
+    padding: 92px 0 28px;
+  }
+
+  .il-hero .ed-hero-bar {
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+
+  .il-hero-grid {
+    gap: 16px;
+  }
+
+  .il-hero-copy {
+    order: 2;
+  }
+
+  .il-hero-cta-group {
+    order: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+  }
+
+  .il-hero-call-btn,
+  .il-hero-wa-btn {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 10px;
+    font-size: 0.86rem;
+    gap: 7px;
+  }
+
+  .il-hero .ed-hero-title {
+    font-size: 2.05rem;
+    margin-bottom: 8px;
+  }
+
+  .il-hero .ed-hero-sub {
+    font-size: 0.96rem;
+    line-height: 1.5;
+  }
+
   .ed-hero-rule,
   .ed-hero-place {
     display: none;

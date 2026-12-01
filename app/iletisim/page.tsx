@@ -26,10 +26,25 @@ const LinkedInIcon = () => (
   </svg>
 );
 
+const WhatsAppIcon = () => (
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12.012 2C6.48 2 2 6.48 2 12.012c0 1.765.46 3.488 1.332 5.006L2.128 21.87l4.982-1.306A9.957 9.957 0 0012.012 22c5.532 0 10.012-4.48 10.012-10.012C22.024 6.48 17.544 2 12.012 2zm5.46 13.654c-.26-.13-1.542-.762-1.78-.85-.238-.088-.412-.13-.586.13-.174.26-.674.85-.826 1.024-.152.174-.304.196-.564.066a7.286 7.286 0 01-2.146-1.32c-.822-.71-1.378-1.586-1.54-1.846-.162-.26-.018-.4.112-.53.118-.118.26-.304.39-.456.13-.152.174-.26.26-.434.088-.174.044-.326-.022-.456-.066-.13-.586-1.412-.804-1.934-.212-.508-.426-.438-.586-.446-.152-.008-.326-.008-.5-.008a.964.964 0 00-.694.326c-.238.26-.912.89-.912 2.172 0 1.282.934 2.52 1.064 2.694.13.174 1.836 2.802 4.444 3.896.62.26 1.106.416 1.482.532.622.194 1.188.166 1.636.1.498-.074 1.542-.63 1.76-1.24.218-.61.218-1.13.152-1.24-.066-.11-.24-.174-.5-.304z" />
+  </svg>
+);
+
+const WHATSAPP_URL =
+  'https://wa.me/905078751503?text=Merhaba%20Furkan%20Bey%2C%2015%20dakikal%C4%B1k%20%C3%BCcretsiz%20%C3%B6n%20g%C3%B6r%C3%BC%C5%9Fme%20ve%20psikoterapi%20randevusu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.';
+
 export default function IletisimPage() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
+
+  const trackContactClick = () => {
+    if (typeof window !== 'undefined' && (window as any).gtag) {
+      (window as any).gtag('event', 'ads_conversion_Ki_i_1');
+    }
+  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -75,27 +90,41 @@ export default function IletisimPage() {
 
   return (
     <div className="ed-page">
-      {/* ── ÜST KAPAK (MASTHEAD) ── */}
-      <header className="ed-hero">
+      {/* ── ÜST KAPAK (MASTHEAD + MOBİLDE EN ÜSTTE HEMEN ARA VE WHATSAPP) ── */}
+      <header className="ed-hero il-hero">
         <div className="hx-grain" aria-hidden="true" />
         <div className="hm-wrap">
           <div className="ed-hero-bar">
-            <span className="ed-hero-eyebrow">Yüz Yüze ve Online Psikoterapi</span>
+            <span className="ed-hero-eyebrow">15 Dakikalık Ücretsiz Ön Görüşme · Yüz Yüze ve Online Psikoterapi</span>
             <span className="ed-hero-rule" aria-hidden="true" />
             <span className="ed-hero-place">Çankaya · Polatlı · Online</span>
           </div>
 
-          <div className="ed-hero-grid">
-            <div>
+          <div className="ed-hero-grid il-hero-grid">
+            <div className="il-hero-copy">
               <h1 className="ed-hero-title">İletişim</h1>
               <p className="ed-hero-sub">
-                Yüz yüze veya online seans süreçleri hakkında bilgi almak, ön görüşme planlamak ya da sorularınızı iletmek için ulaşabilirsiniz.
+                15 dakikalık ücretsiz ön görüşme planlamak veya yüz yüze ve online seanslar hakkında bilgi almak için hemen ulaşabilirsiniz.
               </p>
             </div>
-            <div className="ed-hero-actions">
-              <a href="tel:+905078751503" className="hx-btn">
-                <Phone size={15} strokeWidth={1.7} />
-                <span>+90 507 875 15 03</span>
+            <div className="il-hero-cta-group" aria-label="Hızlı İletişim Butonları">
+              <a
+                href="tel:+905078751503"
+                onClick={trackContactClick}
+                className="il-hero-call-btn"
+              >
+                <Phone size={17} strokeWidth={2} />
+                <span>Hemen Ara</span>
+              </a>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={trackContactClick}
+                className="il-hero-wa-btn"
+              >
+                <WhatsAppIcon />
+                <span>WhatsApp&apos;tan Yaz</span>
               </a>
             </div>
           </div>
