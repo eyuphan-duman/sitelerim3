@@ -694,28 +694,49 @@ body {
 /* ─── SADE RANDEVU ODAKLI KAPAK (VİDEO + RANDEVU BİLGİLERİ) ─── */
 .hx-simple-inner {
   justify-content: center;
-  padding-top: 108px;
-  padding-bottom: 48px;
+  padding-top: 104px;
+  padding-bottom: 44px;
 }
 
 .hx-simple-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 340px);
-  grid-template-rows: auto auto;
+  grid-template-columns: minmax(0, 1.12fr) minmax(290px, 330px);
+  grid-template-rows: auto 1fr auto;
   grid-template-areas:
-    "identity media"
-    "appt media";
-  column-gap: clamp(36px, 6vw, 88px);
-  row-gap: 24px;
-  align-items: center;
+    "topcta media"
+    "appt media"
+    "appt identity";
+  column-gap: clamp(36px, 6vw, 84px);
+  row-gap: 16px;
+  align-items: start;
   max-width: 1120px;
   width: 100%;
   margin: 0 auto;
 }
 
+.hx-topcta-area {
+  grid-area: topcta;
+  align-self: start;
+}
+
+.hx-topcta-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hx-top-call-btn,
+.hx-top-wa-btn {
+  width: 100%;
+  min-height: 52px;
+}
+
 .hx-id-area {
   grid-area: identity;
-  align-self: end;
+  align-self: start;
+  width: 100%;
+  max-width: 330px;
+  justify-self: end;
 }
 
 .hx-appt-area {
@@ -727,23 +748,55 @@ body {
   grid-area: media;
   justify-self: end;
   width: 100%;
+  max-width: 330px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-/* Psikolog kimlik şeridi */
+.hx-video-top-badge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, rgba(28, 53, 92, 0.72), rgba(14, 27, 48, 0.88));
+  border: 1px solid rgba(158, 192, 230, 0.4);
+  border-left: 3px solid #9ec0e6;
+  border-radius: 4px;
+}
+
+.hx-video-top-badge-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #e6f0fb;
+  letter-spacing: 0.01em;
+}
+
+.hx-video-top-badge-text svg {
+  color: #9ec0e6;
+  flex-shrink: 0;
+}
+
+/* Psikolog kimlik şeridi (videonun altında) */
 .hx-psych-strip {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 14px 16px;
-  background: rgba(15, 29, 54, 0.58);
-  border: 1px solid rgba(158, 192, 230, 0.22);
+  gap: 12px;
+  padding: 12px 14px;
+  background: rgba(15, 29, 54, 0.62);
+  border: 1px solid rgba(158, 192, 230, 0.24);
   border-radius: 4px;
 }
 
 .hx-psych-avatar {
   position: relative;
-  width: 60px;
-  height: 60px;
+  width: 48px;
+  height: 48px;
   flex-shrink: 0;
   border-radius: 3px;
   overflow: hidden;
@@ -754,16 +807,16 @@ body {
 .hx-psych-meta {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
   min-width: 0;
   flex: 1;
 }
 
 .hx-psych-heading {
   font-family: var(--font-playfair), serif;
-  font-size: clamp(1.55rem, 2.4vw, 2.15rem);
+  font-size: 1.08rem;
   font-weight: 500;
-  line-height: 1.12;
+  line-height: 1.18;
   color: #f8fafd;
   margin: 0;
   letter-spacing: -0.01em;
@@ -771,9 +824,9 @@ body {
 
 .hx-psych-role {
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.84rem;
-  line-height: 1.4;
-  color: rgba(244, 247, 251, 0.7);
+  font-size: 0.74rem;
+  line-height: 1.35;
+  color: rgba(244, 247, 251, 0.68);
   margin: 0;
 }
 
@@ -1016,26 +1069,35 @@ body {
 @media (max-width: 900px) {
   .hx-simple-inner {
     min-height: 0;
-    padding: 96px 20px 36px;
+    padding: 92px 20px 36px;
   }
 
   .hx-simple-grid {
     grid-template-columns: 1fr;
-    grid-template-rows: auto auto auto;
+    grid-template-rows: auto auto auto auto;
     grid-template-areas:
-      "identity"
+      "topcta"
       "media"
+      "identity"
       "appt";
-    row-gap: 20px;
+    row-gap: 16px;
   }
 
-  .hx-media-area {
-    justify-self: center;
+  .hx-media-area,
+  .hx-id-area {
+    justify-self: stretch;
+    max-width: 100%;
+  }
+
+  .hx-video-top-badge {
+    max-width: 310px;
+    width: 100%;
+    margin: 0 auto;
   }
 
   .hx-local-video-shell {
     margin: 0 auto;
-    max-width: 290px;
+    max-width: 310px;
   }
 }
 
@@ -1100,6 +1162,17 @@ body {
 }
 
 @media (max-width: 640px) {
+  .hx-topcta-group {
+    gap: 10px;
+  }
+
+  .hx-top-call-btn,
+  .hx-top-wa-btn {
+    padding: 12px 10px;
+    font-size: 0.86rem;
+    gap: 7px;
+  }
+
   .hx-modes-grid {
     grid-template-columns: 1fr;
   }
@@ -1119,8 +1192,17 @@ body {
     margin-left: auto;
   }
 
+  .hx-video-top-badge {
+    max-width: 280px;
+    padding: 9px 12px;
+  }
+
+  .hx-video-top-badge-text {
+    font-size: 0.76rem;
+  }
+
   .hx-local-video-shell {
-    max-width: 268px;
+    max-width: 280px;
   }
 }
 

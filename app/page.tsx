@@ -61,6 +61,12 @@ const truncateText = (text: string, limit: number) => {
   return sub.slice(0, lastSpace) + '...';
 };
 
+const WhatsAppIcon = () => (
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12.012 2C6.48 2 2 6.48 2 12.012c0 1.765.46 3.488 1.332 5.006L2.128 21.87l4.982-1.306A9.957 9.957 0 0012.012 22c5.532 0 10.012-4.48 10.012-10.012C22.024 6.48 17.544 2 12.012 2zm5.46 13.654c-.26-.13-1.542-.762-1.78-.85-.238-.088-.412-.13-.586.13-.174.26-.674.85-.826 1.024-.152.174-.304.196-.564.066a7.286 7.286 0 01-2.146-1.32c-.822-.71-1.378-1.586-1.54-1.846-.162-.26-.018-.4.112-.53.118-.118.26-.304.39-.456.13-.152.174-.26.26-.434.088-.174.044-.326-.022-.456-.066-.13-.586-1.412-.804-1.934-.212-.508-.426-.438-.586-.446-.152-.008-.326-.008-.5-.008a.964.964 0 00-.694.326c-.238.26-.912.89-.912 2.172 0 1.282.934 2.52 1.064 2.694.13.174 1.836 2.802 4.444 3.896.62.26 1.106.416 1.482.532.622.194 1.188.166 1.636.1.498-.074 1.542-.63 1.76-1.24.218-.61.218-1.13.152-1.24-.066-.11-.24-.174-.5-.304z" />
+  </svg>
+);
+
 export default function HomePage() {
   const [latestArticles, setLatestArticles] = useState<any[]>([]);
   const articlesCarouselRef = useRef<HTMLDivElement>(null);
@@ -251,27 +257,27 @@ export default function HomePage() {
 
         <div className="hx-inner hx-simple-inner">
           <div className="hx-simple-grid">
-            {/* Psikolog Kimliği */}
-            <div className="hx-id-area hx-rise" style={{ '--d': '0ms' } as React.CSSProperties}>
-              <div className="hx-psych-strip">
-                <div className="hx-psych-avatar">
-                  <Image
-                    src={heroSettings.slide1.bgImage || '/pskfurkanmanav.jpeg'}
-                    alt="Psikolog Furkan Manav"
-                    fill
-                    priority
-                    sizes="60px"
-                    style={{ objectFit: 'cover', objectPosition: 'center 16%' }}
-                  />
-                </div>
-                <div className="hx-psych-meta">
-                  <h1 className="hx-psych-heading">Psikolog Furkan Manav</h1>
-                  <p className="hx-psych-role">Varoluşçu ve Psikanalitik Psikoterapi · Yetişkin Bireysel Seanslar</p>
-                </div>
-                <Link href="/ben-kimim" className="hx-psych-link">
-                  <span>Hakkımda</span>
-                  <ArrowUpRight size={14} strokeWidth={1.6} />
-                </Link>
+            {/* En Üstte: Hemen Ara ve WhatsApp'tan Yaz */}
+            <div className="hx-topcta-area hx-rise" style={{ '--d': '0ms' } as React.CSSProperties}>
+              <div className="hx-topcta-group" aria-label="Hızlı İletişim Butonları">
+                <a
+                  href="tel:+905078751503"
+                  onClick={trackAppointmentClick}
+                  className="il-hero-call-btn hx-top-call-btn"
+                >
+                  <Phone size={17} strokeWidth={2} />
+                  <span>Hemen Ara</span>
+                </a>
+                <a
+                  href={isPrimaryExternal ? primaryHref : whatsappIntroUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={trackAppointmentClick}
+                  className="il-hero-wa-btn hx-top-wa-btn"
+                >
+                  <WhatsAppIcon />
+                  <span>WhatsApp&apos;tan Yaz</span>
+                </a>
               </div>
             </div>
 
@@ -325,43 +331,24 @@ export default function HomePage() {
                 </a>
               </div>
 
-              {/* Doğrudan Randevu Butonları */}
+              {/* İletişim Formu Bağlantısı */}
               <div className="hx-actions">
-                {isPrimaryExternal ? (
-                  <a
-                    href={primaryHref}
-                    target={primaryHref.startsWith('http') ? '_blank' : undefined}
-                    rel={primaryHref.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    onClick={trackAppointmentClick}
-                    className="hx-btn"
-                  >
-                    <span>{heroSettings.slide1.primaryBtnText || 'Ücretsiz Ön Görüşme Planla'}</span>
-                    <ArrowRight size={16} strokeWidth={1.6} />
-                  </a>
-                ) : (
-                  <Link href={primaryHref} className="hx-btn">
-                    <span>{heroSettings.slide1.primaryBtnText || 'Ücretsiz Ön Görüşme Planla'}</span>
-                    <ArrowRight size={16} strokeWidth={1.6} />
-                  </Link>
-                )}
-
-                <a
-                  href="tel:+905078751503"
-                  onClick={trackAppointmentClick}
-                  className="hx-btn-ghost"
-                >
-                  <Phone size={15} strokeWidth={1.7} />
-                  <span>0507 875 15 03</span>
-                </a>
-
                 <Link href={heroSettings.slide1.secondaryBtnLink || '/iletisim'} className="hx-link">
-                  {heroSettings.slide1.secondaryBtnText || 'İletişim Formu'}
+                  {heroSettings.slide1.secondaryBtnText || 'Randevu ve İletişim Formu'}
                 </Link>
               </div>
             </div>
 
-            {/* Otomatik Oynayan Yerel Video (Sessiz başlar, tek tıkla ses açılır) */}
-            <div className="hx-media-area hx-rise" style={{ '--d': '120ms' } as React.CSSProperties}>
+            {/* Üstünde 15 Dakikalık Ücretsiz Görüşme İbaresi + Otomatik Oynayan Video */}
+            <div className="hx-media-area hx-rise" style={{ '--d': '60ms' } as React.CSSProperties}>
+              <div className="hx-video-top-badge">
+                <span className="hx-video-top-badge-text">
+                  <Sparkles size={14} strokeWidth={1.9} />
+                  <span>15 Dakikalık Ücretsiz Ön Görüşme</span>
+                </span>
+                <span className="hx-consult-free-tag">ÜCRETSİZ</span>
+              </div>
+
               <div className="hx-local-video-shell">
                 <video
                   ref={heroVideoRef}
@@ -383,6 +370,30 @@ export default function HomePage() {
                   {isHeroMuted ? <VolumeX size={15} strokeWidth={1.8} /> : <Volume2 size={15} strokeWidth={1.8} />}
                   <span>{isHeroMuted ? 'Sesi Aç' : 'Sesi Kapat'}</span>
                 </button>
+              </div>
+            </div>
+
+            {/* Videonun Altında: Psikolog Kimliği ve Hakkımda */}
+            <div className="hx-id-area hx-rise" style={{ '--d': '120ms' } as React.CSSProperties}>
+              <div className="hx-psych-strip">
+                <div className="hx-psych-avatar">
+                  <Image
+                    src={heroSettings.slide1.bgImage || '/pskfurkanmanav.jpeg'}
+                    alt="Psikolog Furkan Manav"
+                    fill
+                    priority
+                    sizes="56px"
+                    style={{ objectFit: 'cover', objectPosition: 'center 16%' }}
+                  />
+                </div>
+                <div className="hx-psych-meta">
+                  <h1 className="hx-psych-heading">Psikolog Furkan Manav</h1>
+                  <p className="hx-psych-role">Varoluşçu ve Psikanalitik Psikoterapi</p>
+                </div>
+                <Link href="/ben-kimim" className="hx-psych-link">
+                  <span>Hakkımda</span>
+                  <ArrowUpRight size={14} strokeWidth={1.6} />
+                </Link>
               </div>
             </div>
           </div>
