@@ -18,6 +18,16 @@ export function getArticleCoverImage(article: any): string | null {
   const id = (article.id || '').toLocaleLowerCase('tr-TR');
 
   if (
+    title.includes('hayır') ||
+    title.includes('hayir') ||
+    title.includes('bedeli') ||
+    id.includes('hayir') ||
+    id === '0bws8s4pq34r5nqz6gj6'
+  ) {
+    return '/makaleler/hayir-demenin-bedeli.jpg';
+  }
+
+  if (
     title.includes('görülme') ||
     title.includes('gorulme') ||
     title.includes('ayrıcalık') ||
