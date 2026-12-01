@@ -84,7 +84,7 @@ export default function IletisimPage() {
   const infos = [
     { no: '01', icon: <Phone size={16} />, label: 'Telefon ve Doğrudan Arama', val: '+90 507 875 15 03', href: 'tel:+905078751503' },
     { no: '02', icon: <Mail size={16} />, label: 'E-posta Adresi', val: 'pskfurkan.manav@gmail.com', href: 'mailto:pskfurkan.manav@gmail.com' },
-    { no: '03', icon: <MapPin size={16} />, label: 'Yüz Yüze Görüşme Lokasyonları', val: 'Çankaya / Ankara  ·  Polatlı / Ankara', href: undefined },
+    { no: '03', icon: <MapPin size={16} />, label: 'Yüz Yüze Görüşme Lokasyonu', val: 'Çankaya / Ankara', href: undefined },
     { no: '04', icon: <Clock size={16} />, label: 'Çalışma Saatleri', val: 'Pazartesi – Cuma: 09:00 – 18:00\nCumartesi: 10:00 – 14:00', href: undefined },
   ];
 
@@ -97,7 +97,7 @@ export default function IletisimPage() {
           <div className="ed-hero-bar">
             <span className="ed-hero-eyebrow">15 Dakikalık Ücretsiz Ön Görüşme · Yüz Yüze ve Online Psikoterapi</span>
             <span className="ed-hero-rule" aria-hidden="true" />
-            <span className="ed-hero-place">Çankaya · Polatlı · Online</span>
+            <span className="ed-hero-place">Çankaya · Online</span>
           </div>
 
           <div className="ed-hero-grid il-hero-grid">

@@ -221,7 +221,7 @@ export default function GizlilikPage() {
           <p>
             E-posta: <a href={`mailto:${MAIL}`}>{MAIL}</a><br />
             Telefon: +90 507 875 15 03<br />
-            Adres: Polatlı/Ankara ve Çankaya/Ankara
+            Adres: Çankaya/Ankara
           </p>
         </section>
 

@@ -69,7 +69,7 @@ const sessionSpecs = [
     no: '03',
     label: 'Çerçeve ve Gizlilik',
     title: 'Etik İlkeler',
-    val: 'Tüm görüşmeler (Çankaya, Polatlı ve Online) tam gizlilik esasına ve mesleki etik ilkelere bağlı kalarak yürütülür.',
+    val: 'Tüm görüşmeler (Çankaya ve Online) tam gizlilik esasına ve mesleki etik ilkelere bağlı kalarak yürütülür.',
   },
 ];
 
@@ -83,7 +83,7 @@ export default function BenKimimClient() {
           <div className="ed-hero-bar">
             <span className="ed-hero-eyebrow">Psikolog · Varoluşçu-Psikanalitik Psikoterapi</span>
             <span className="ed-hero-rule" aria-hidden="true" />
-            <span className="ed-hero-place">Çankaya · Polatlı · Online</span>
+            <span className="ed-hero-place">Çankaya · Online</span>
           </div>
 
           <div className="ed-hero-grid">
@@ -143,7 +143,7 @@ export default function BenKimimClient() {
                   </div>
                   <div>
                     <dt><MapPin size={14} /> Çalışma Biçimi</dt>
-                    <dd>Çankaya, Polatlı ve Online Görüşme</dd>
+                    <dd>Çankaya ve Online Görüşme</dd>
                   </div>
                   <div>
                     <dt><Shield size={14} /> İlkeler</dt>

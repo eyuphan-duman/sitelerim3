@@ -124,15 +124,14 @@ const jsonLd = {
       "sameAs": sameAsLinks,
       "areaServed": [
         { "@type": "City", "name": "Çankaya, Ankara" },
-        { "@type": "City", "name": "Polatlı, Ankara" },
         { "@type": "Place", "name": "Online (Türkiye geneli)" },
       ],
       "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Çankaya ve Polatlı, Ankara",
+        "addressLocality": "Çankaya, Ankara",
         "addressCountry": "TR",
       },
-      "description": "Varoluşçu ve psikanalitik yaklaşımla yüz yüze (Çankaya ve Polatlı) ve online psikoterapi hizmeti.",
+      "description": "Varoluşçu ve psikanalitik yaklaşımla yüz yüze (Çankaya, Ankara) ve online psikoterapi hizmeti.",
     },
   ],
 };

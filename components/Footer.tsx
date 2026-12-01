@@ -160,7 +160,7 @@ export default function Footer() {
                   <MapPin size={15} />
                 </div>
                 <div className="leading-snug">
-                  <span className="text-white font-medium block">Çankaya ve Polatlı</span>
+                  <span className="text-white font-medium block">Çankaya</span>
                   <span className="text-xs text-white/70">Ankara / Türkiye</span>
                 </div>
               </li>

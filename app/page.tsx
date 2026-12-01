@@ -410,7 +410,7 @@ export default function HomePage() {
                 </div>
                 <figcaption className="hm-about-caption">
                   <span>{aboutSettings.name || 'Psikolog Furkan Manav'}</span>
-                  <span>Çankaya · Polatlı · Online</span>
+                  <span>Çankaya · Online</span>
                 </figcaption>
               </figure>
             </div>
