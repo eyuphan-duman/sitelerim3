@@ -20,7 +20,7 @@ function AnalyticsTrackerInner() {
     });
   }, [pathname, searchParams]);
 
-  // Global click tracking for Phone, WhatsApp, and Contact interactions
+  // Global, de-duplicated GA4 + Google Ads click tracking for Phone, WhatsApp, and Email
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
@@ -29,30 +29,68 @@ function AnalyticsTrackerInner() {
       if (!target || !(window as any).gtag) return;
 
       const href = target.getAttribute('href') || '';
+      const source = target.getAttribute('data-track-source') || 'site_link';
+      const currentPath = window.location.pathname;
+      const gtag = (window as any).gtag;
 
-      // Phone click tracking
+      // Telefon araması tıklama takibi (tel:)
       if (href.startsWith('tel:')) {
-        (window as any).gtag('event', 'phone_call_click', {
-          event_category: 'engagement',
-          event_label: href,
+        gtag('event', 'phone_call_click', {
+          event_category: 'conversion',
+          event_label: source,
+          link_url: href,
+          page_path: currentPath,
+          transport_type: 'beacon',
         });
-        (window as any).gtag('event', 'ads_conversion_Ki_i_1');
+        gtag('event', 'generate_lead', {
+          lead_type: 'phone_call',
+          source,
+          page_path: currentPath,
+          transport_type: 'beacon',
+        });
+        gtag('event', 'ads_conversion_Ki_i_1', {
+          send_to: 'AW-18148915526',
+          event_label: `phone_${source}`,
+          transport_type: 'beacon',
+        });
+        return;
       }
 
-      // WhatsApp click tracking
-      if (href.includes('wa.me') || href.includes('whatsapp.com')) {
-        (window as any).gtag('event', 'whatsapp_click', {
-          event_category: 'engagement',
-          event_label: href,
+      // Doğrudan WhatsApp iletişim/randevu tıklama takibi (makale paylaşım linklerini hariç tutar)
+      const isDirectWhatsApp =
+        (href.includes('wa.me/905078751503') || href.includes('5078751503')) &&
+        (href.includes('wa.me') || href.includes('whatsapp.com'));
+
+      if (isDirectWhatsApp) {
+        gtag('event', 'whatsapp_click', {
+          event_category: 'conversion',
+          event_label: source,
+          link_url: href,
+          page_path: currentPath,
+          transport_type: 'beacon',
         });
-        (window as any).gtag('event', 'ads_conversion_Ki_i_1');
+        gtag('event', 'generate_lead', {
+          lead_type: 'whatsapp',
+          source,
+          page_path: currentPath,
+          transport_type: 'beacon',
+        });
+        gtag('event', 'ads_conversion_Ki_i_1', {
+          send_to: 'AW-18148915526',
+          event_label: `whatsapp_${source}`,
+          transport_type: 'beacon',
+        });
+        return;
       }
 
-      // Email click tracking
+      // E-posta tıklama takibi
       if (href.startsWith('mailto:')) {
-        (window as any).gtag('event', 'email_click', {
+        gtag('event', 'email_click', {
           event_category: 'engagement',
-          event_label: href,
+          event_label: source,
+          link_url: href,
+          page_path: currentPath,
+          transport_type: 'beacon',
         });
       }
     };

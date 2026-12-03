@@ -40,12 +40,6 @@ export default function IletisimPage() {
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
 
-  const trackContactClick = () => {
-    if (typeof window !== 'undefined' && (window as any).gtag) {
-      (window as any).gtag('event', 'ads_conversion_Ki_i_1');
-    }
-  };
-
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
@@ -110,7 +104,7 @@ export default function IletisimPage() {
             <div className="il-hero-cta-group" aria-label="Hızlı İletişim Butonları">
               <a
                 href="tel:+905078751503"
-                onClick={trackContactClick}
+                data-track-source="contact_hero_call"
                 className="il-hero-call-btn"
               >
                 <Phone size={17} strokeWidth={2} />
@@ -120,7 +114,7 @@ export default function IletisimPage() {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={trackContactClick}
+                data-track-source="contact_hero_whatsapp"
                 className="il-hero-wa-btn"
               >
                 <WhatsAppIcon />
@@ -150,12 +144,17 @@ export default function IletisimPage() {
                   href="https://wa.me/905078751503?text=Merhaba%20Furkan%20Bey%2C%2015%20dakikal%C4%B1k%20%C3%BCcretsiz%20%C3%B6n%20g%C3%B6r%C3%BC%C5%9Fme%20ve%20psikoterapi%20randevusu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-track-source="contact_direct_whatsapp"
                   className="il-direct-cta"
                 >
                   <span>WhatsApp ile Ön Görüşme Planla</span>
                   <ArrowUpRight size={15} strokeWidth={1.6} />
                 </a>
-                <a href="tel:+905078751503" className="il-direct-cta">
+                <a
+                  href="tel:+905078751503"
+                  data-track-source="contact_direct_call"
+                  className="il-direct-cta"
+                >
                   <span>Telefonla Hemen Ara</span>
                   <ArrowUpRight size={15} strokeWidth={1.6} />
                 </a>
