@@ -309,7 +309,7 @@ export default function QuickContact() {
         </button>
       </div>
 
-      {/* Mobil Sabit Alt Bar (Ara + WhatsApp) */}
+      {/* Mobil Sabit Alt Bar (Ara + 15 Dk Ön Görüşme) */}
       <nav
         className={`mobile-sticky-cta ${showMobileBar ? 'is-visible' : ''}`}
         aria-label="Hızlı Randevu ve İletişim Çubuğu"
@@ -320,7 +320,7 @@ export default function QuickContact() {
           className="mobile-sticky-btn is-call"
         >
           <Phone size={16} strokeWidth={2.2} />
-          <span>Hemen Ara</span>
+          <span>Ara</span>
         </a>
         <a
           href={whatsappUrl}
@@ -330,7 +330,7 @@ export default function QuickContact() {
           className="mobile-sticky-btn is-whatsapp"
         >
           <WhatsAppGlyph />
-          <span>WhatsApp</span>
+          <span>15 Dk Ön Görüşme</span>
         </a>
       </nav>
     </>

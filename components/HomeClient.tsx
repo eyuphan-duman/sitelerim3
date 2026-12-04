@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Heart, MessageCircle, ChevronLeft, ChevronRight, CheckCircle2, Sparkles, Phone, Video, MapPin, Volume2, VolumeX } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Heart, MessageCircle, ChevronLeft, ChevronRight, CheckCircle2, Phone, MapPin, Volume2, VolumeX, GraduationCap, Lock, Clock, Calendar, ShieldCheck } from 'lucide-react';
 import { collection, query, orderBy, limit, getDocs, getDoc, doc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { format } from 'date-fns';
@@ -60,6 +60,36 @@ const truncateText = (text: string, limit: number) => {
   if (lastSpace === -1) return sub + '...';
   return sub.slice(0, lastSpace) + '...';
 };
+
+const HERO_TOPICS = [
+  { label: 'Kaygı ve Panik Hali', slug: 'kaygi_panik' },
+  { label: 'İlişki ve Bağlanma', slug: 'iliski_baglanma' },
+  { label: 'Depresif Süreçler', slug: 'depresif_surecler' },
+  { label: 'Stres ve Tükenmişlik', slug: 'stres_tukenmislik' },
+  { label: 'Anlam ve Yön Arayışı', slug: 'anlam_yon' },
+  { label: 'Benlik ve Sınır Koyma', slug: 'benlik_sinir' },
+];
+
+const PROCESS_STEPS = [
+  {
+    step: '1. Adım',
+    title: '15 Dk Ücretsiz Ön Görüşme',
+    desc: 'Telefonda veya görüntülü olarak kısaca tanışır, ihtiyacınızı dinler ve aklınızdaki soruları yanıtlarım. Hiçbir başlama zorunluluğu yoktur.',
+    icon: Clock,
+  },
+  {
+    step: '2. Adım',
+    title: 'Size Uygun Plan (Online veya Çankaya Yüz Yüze)',
+    desc: 'Görüşme sıklığını, seans süresini (50 dakika) ve size en rahat gelen formatı birlikte belirleriz.',
+    icon: Calendar,
+  },
+  {
+    step: '3. Adım',
+    title: 'Düzenli ve Gizli Görüşme Süreci',
+    desc: 'Tam gizlilik ve etik ilkeler çerçevesinde kendi hızınızda ilerlersiniz.',
+    icon: ShieldCheck,
+  },
+];
 
 const WhatsAppIcon = () => (
   <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -141,13 +171,12 @@ export default function HomeClient() {
   };
 
   const whatsappIntroUrl = DEFAULT_HERO_WHATSAPP_URL;
-  const whatsappOnlineUrl =
-    'https://wa.me/905078751503?text=Merhaba%20Furkan%20Bey%2C%2015%20dakikal%C4%B1k%20%C3%BCcretsiz%20%C3%B6n%20g%C3%B6r%C3%BC%C5%9Fme%20ve%20online%20randevu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.';
-  const whatsappInPersonUrl =
-    'https://wa.me/905078751503?text=Merhaba%20Furkan%20Bey%2C%2015%20dakikal%C4%B1k%20%C3%BCcretsiz%20%C3%B6n%20g%C3%B6r%C3%BC%C5%9Fme%20ve%20Ankara%20%C3%87ankaya%20y%C3%BCz%20y%C3%BCze%20randevu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.';
-
-  const primaryHref = heroSettings.slide1.primaryBtnLink || whatsappIntroUrl;
-  const isPrimaryExternal = /^https?:\/\/|^tel:|^mailto:/i.test(primaryHref);
+  const whatsappFeeUrl =
+    'https://wa.me/905078751503?text=Merhaba%20Furkan%20Bey%2C%20seans%20%C3%BCcreti%20ve%20m%C3%BCsait%20randevu%20saatleri%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F';
+  const buildTopicWhatsAppUrl = (topic: string) =>
+    `https://wa.me/905078751503?text=${encodeURIComponent(
+      `Merhaba Furkan Bey, "${topic}" konusu üzerine 15 dakikalık ücretsiz ön görüşme ve uygun saatler hakkında bilgi almak istiyorum.`
+    )}`;
 
   const scrollArticles = (direction: 'left' | 'right') => {
     if (articlesCarouselRef.current) {
@@ -245,162 +274,94 @@ export default function HomeClient() {
 
   return (
     <>
-      {/* ══════════════════ KAPAK (SADE RANDEVU VE OTOMATİK VİDEO) ══════════════════ */}
+      {/* ══════════════════ KAPAK (GÜVEN ODAKLI KARŞILAMA VE TANITIM VİDEOSU) ══════════════════ */}
       <section className="hx hx-simple">
         <div className="hx-grain" aria-hidden="true" />
 
         <div className="hx-inner hx-simple-inner">
-          <div className="hx-simple-grid">
-            {/* Psikolog Kimliği + Konum (Hem masaüstünde hem mobilde videonun üstünde) */}
-            <div className="hx-id-area hx-rise" style={{ '--d': '0ms' } as React.CSSProperties}>
-              <div className="hx-psych-strip">
-                <div className="hx-psych-avatar">
-                  <Image
-                    src={heroSettings.slide1.bgImage || '/pskfurkanmanav.jpeg'}
-                    alt="Psikolog Furkan Manav"
-                    fill
-                    priority
-                    sizes="60px"
-                    style={{ objectFit: 'cover', objectPosition: 'center 16%' }}
-                  />
-                </div>
-                <div className="hx-psych-meta">
-                  <h1 className="hx-psych-heading">Psikolog Furkan Manav</h1>
-                  <p className="hx-psych-location">
-                    <MapPin size={12} strokeWidth={2} />
-                    <span>Çankaya, Ankara · Yüz Yüze ve Online Görüşme</span>
-                  </p>
-                  <p className="hx-psych-role">Yetişkin Bireysel Psikolojik Destek</p>
-                </div>
-                <Link href="/ben-kimim" className="hx-psych-link">
-                  <span>Hakkımda</span>
-                  <ArrowUpRight size={14} strokeWidth={1.6} />
-                </Link>
-              </div>
-            </div>
-
-            {/* Mobilde Kimlik Altında: Tıklanabilir WhatsApp (15 Dk Ön Görüşme) ve Hemen Ara */}
-            <div className="hx-topcta-area hx-rise" style={{ '--d': '40ms' } as React.CSSProperties}>
-              <div className="hx-topcta-group" aria-label="Hızlı İletişim Butonları">
-                <a
-                  href={isPrimaryExternal ? primaryHref : whatsappIntroUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-track-source="home_mobile_hero_whatsapp"
-                  className="il-hero-wa-btn hx-top-wa-btn"
-                >
-                  <WhatsAppIcon />
-                  <span>WhatsApp&apos;tan Yaz · 15 Dk Ön Görüşme Planla</span>
-                </a>
-                <a
-                  href="tel:+905078751503"
-                  data-track-source="home_mobile_hero_call"
-                  className="il-hero-call-btn hx-top-call-btn"
-                >
-                  <Phone size={17} strokeWidth={2} />
-                  <span>Hemen Ara · 0507 875 15 03</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Randevu Bilgileri ve Seçenekleri */}
-            <div className="hx-appt-area hx-rise" style={{ '--d': '80ms' } as React.CSSProperties}>
-              {/* 15 Dakikalık Ücretsiz Ön Görüşme (Doğrudan Tıklanabilir WhatsApp Bağlantısı) */}
-              <a
-                href={whatsappIntroUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-track-source="home_consult_box"
-                className="hx-consult-box hx-consult-link"
-              >
-                <div className="hx-consult-head">
-                  <span className="hx-consult-badge">
-                    <Sparkles size={14} strokeWidth={1.8} />
-                    <span>{heroSettings.slide1.consultBadge || 'Ücretsiz Ön Görüşme · 15 Dakika'}</span>
-                  </span>
-                  <span className="hx-consult-head-right">
-                    <span className="hx-consult-free-tag">ÜCRETSİZ</span>
-                    <ArrowUpRight size={15} strokeWidth={1.8} className="hx-consult-arrow" />
-                  </span>
-                </div>
-                <p className="hx-consult-text">
-                  {heroSettings.slide1.consultText ||
-                    'Terapi sürecine başlamadan önce tanışmak, ihtiyacınızı değerlendirmek ve çalışma çerçevemizi konuşmak için 15 dakikalık ücretsiz ön görüşme planlayabilirsiniz.'}
-                </p>
-              </a>
-
-              {/* Randevu Seçenekleri */}
-              <div className="hx-modes-grid" aria-label="Randevu Seçenekleri">
-                <a
-                  href={whatsappOnlineUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-track-source="home_mode_online"
-                  className="hx-mode-card"
-                >
-                  <div className="hx-mode-head">
-                    <Video size={16} strokeWidth={1.7} />
-                    <span>Online</span>
-                    <ArrowUpRight size={14} strokeWidth={1.6} className="hx-mode-arrow" />
+          <div className="hx-hero-v3-grid">
+            {/* Sol (Masaüstü) / Üst (Mobil): Kimlik, Güven Rozetleri, Sakin Alt Başlık ve 2 Net Ana Buton */}
+            <div className="hx-hero-v3-copy">
+              {/* Kimlik ve Güven Başlığı */}
+              <div className="hx-trust-card hx-rise" style={{ '--d': '0ms' } as React.CSSProperties}>
+                <div className="hx-trust-top">
+                  <div className="hx-psych-avatar">
+                    <Image
+                      src={heroSettings.slide1.bgImage || '/pskfurkanmanav.jpeg'}
+                      alt="Psikolog Furkan Manav"
+                      fill
+                      priority
+                      sizes="68px"
+                      style={{ objectFit: 'cover', objectPosition: 'center 16%' }}
+                    />
                   </div>
-                  <p>45 dakika · Görüntülü bireysel görüşme</p>
-                </a>
-
-                <a
-                  href={whatsappInPersonUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-track-source="home_mode_inperson"
-                  className="hx-mode-card"
-                >
-                  <div className="hx-mode-head">
-                    <MapPin size={16} strokeWidth={1.7} />
-                    <span>Yüz Yüze</span>
-                    <ArrowUpRight size={14} strokeWidth={1.6} className="hx-mode-arrow" />
-                  </div>
-                  <p>45 dakika · Çankaya, Ankara</p>
-                </a>
-              </div>
-
-              {/* Doğrudan Randevu Butonları (Masaüstünde görünür; mobilde üstte Hemen Ara ve WhatsApp var) */}
-              <div className="hx-actions">
-                <div className="hx-desktop-cta-pair">
-                  {isPrimaryExternal ? (
-                    <a
-                      href={primaryHref}
-                      target={primaryHref.startsWith('http') ? '_blank' : undefined}
-                      rel={primaryHref.startsWith('http') ? 'noopener noreferrer' : undefined}
-                      data-track-source="home_desktop_primary"
-                      className="hx-btn"
-                    >
-                      <span>{heroSettings.slide1.primaryBtnText || 'Ücretsiz Ön Görüşme Planla'}</span>
-                      <ArrowRight size={16} strokeWidth={1.6} />
-                    </a>
-                  ) : (
-                    <Link href={primaryHref} className="hx-btn">
-                      <span>{heroSettings.slide1.primaryBtnText || 'Ücretsiz Ön Görüşme Planla'}</span>
-                      <ArrowRight size={16} strokeWidth={1.6} />
+                  <div className="hx-trust-title-wrap">
+                    <h1 className="hx-psych-heading">Psikolog Furkan Manav</h1>
+                    <Link href="/ben-kimim" className="hx-trust-bio-link">
+                      <span>Hakkımda</span>
+                      <ArrowUpRight size={13} strokeWidth={1.7} />
                     </Link>
-                  )}
+                  </div>
+                </div>
 
+                <ul className="hx-trust-badges" aria-label="Temel Bilgiler">
+                  <li>
+                    <GraduationCap size={15} strokeWidth={1.8} />
+                    <span>Bülent Ecevit Üniversitesi Psikoloji Lisans (Onur Derecesi) · Varoluşçu ve Psikanalitik Yaklaşım</span>
+                  </li>
+                  <li>
+                    <MapPin size={15} strokeWidth={1.8} />
+                    <span>Çankaya, Ankara (Yüz Yüze) ve Online Görüşme</span>
+                  </li>
+                  <li>
+                    <Lock size={15} strokeWidth={1.8} />
+                    <span>%100 Gizlilik · Yetişkin Bireysel Görüşme</span>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Duygusal Bağ Kuran Sakin Alt Başlık */}
+              <p className="hx-empathy-lede hx-rise" style={{ '--d': '60ms' } as React.CSSProperties}>
+                Nereden başlayacağınızı bilmiyorsanız tek başınıza çözmek zorunda değilsiniz. Karar vermeden önce 15 dakikalık ücretsiz ön görüşmede tanışabilir, sürecin size uygun olup olmadığına birlikte bakabiliriz.
+              </p>
+
+              {/* Baskısız ve Net 2 Ana Buton */}
+              <div className="hx-cta-stack hx-rise" style={{ '--d': '110ms' } as React.CSSProperties}>
+                <div className="hx-cta-item">
+                  <a
+                    href={whatsappIntroUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track-source="hero_primary_whatsapp"
+                    className="hx-cta-wa"
+                  >
+                    <WhatsAppIcon />
+                    <span>WhatsApp&apos;tan Yaz — 15 Dk Ücretsiz Ön Görüşme</span>
+                  </a>
+                  <span className="hx-cta-note">
+                    Sadece bilgi almak veya uygun saat sormak için yazabilirsiniz · Aynı gün dönüş
+                  </span>
+                </div>
+
+                <div className="hx-cta-item">
                   <a
                     href="tel:+905078751503"
-                    data-track-source="home_desktop_call"
-                    className="hx-btn-ghost"
+                    data-track-source="hero_primary_call"
+                    className="hx-cta-call"
                   >
-                    <Phone size={15} strokeWidth={1.7} />
-                    <span>0507 875 15 03</span>
+                    <Phone size={18} strokeWidth={2} />
+                    <span>Hemen Ara · 0507 875 15 03</span>
                   </a>
+                  <span className="hx-cta-note">
+                    08:00 – 22:00 arası ulaşabilirsiniz
+                  </span>
                 </div>
-
-                <Link href={heroSettings.slide1.secondaryBtnLink || '/iletisim'} className="hx-link">
-                  {heroSettings.slide1.secondaryBtnText || 'Randevu ve İletişim Formu'}
-                </Link>
               </div>
             </div>
 
-            {/* Otomatik Oynayan Tanıtım Videosu */}
-            <div className="hx-media-area hx-rise" style={{ '--d': '60ms' } as React.CSSProperties}>
+            {/* Sağ (Masaüstü) / Butonların Altı (Mobil): Tanıtım Videosu */}
+            <div className="hx-hero-v3-media hx-rise" style={{ '--d': '140ms' } as React.CSSProperties}>
+              <p className="hx-video-heading">Başlamadan Önce Beni 30 Saniyede Tanıyın</p>
               <div className="hx-local-video-shell">
                 <video
                   ref={heroVideoRef}
@@ -424,6 +385,77 @@ export default function HomeClient() {
                 </button>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════ SÜREÇ NASIL İŞLİYOR? + ÇALIŞMA KONULARI ══════════════════ */}
+      <section className="hm-section hm-process-section" aria-labelledby="process-heading">
+        <div className="hm-wrap">
+          <div className="hm-sec-bar">
+            <span className="hm-sec-label">Şeffaf Görüşme Süreci</span>
+            <span className="hm-sec-rule" aria-hidden="true" />
+            <span className="hm-sec-meta">Çankaya, Ankara · Online</span>
+          </div>
+
+          <div className="hm-process-head">
+            <h2 id="process-heading" className="hm-sec-title">Süreç Nasıl İşliyor?</h2>
+            <p className="hm-sec-sub">
+              İlk adımı atarken belirsizlik yaşamamanız için görüşme sürecini üç sade adımda planlıyoruz.
+            </p>
+          </div>
+
+          <div className="hm-process-grid">
+            {PROCESS_STEPS.map((item) => {
+              const IconComp = item.icon;
+              return (
+                <article key={item.step} className="hm-process-card">
+                  <div className="hm-process-card-top">
+                    <span className="hm-process-step-pill">{item.step}</span>
+                    <IconComp size={18} strokeWidth={1.7} className="hm-process-icon" />
+                  </div>
+                  <h3 className="hm-process-card-title">{item.title}</h3>
+                  <p className="hm-process-card-desc">{item.desc}</p>
+                </article>
+              );
+            })}
+          </div>
+
+          {/* Hangi Konularda Görüşebilirsiniz? — Kompakt Tıklanabilir Etiketler */}
+          <div className="hm-topics-box">
+            <div className="hm-topics-header">
+              <h3 className="hm-topics-title">Hangi Konularda Görüşebilirsiniz?</h3>
+              <p className="hm-topics-sub">
+                Size yakın gelen konuya dokunarak doğrudan WhatsApp üzerinden ön görüşme sorabilirsiniz.
+              </p>
+            </div>
+
+            <div className="hm-topic-chips" role="list" aria-label="Çalışma Konuları">
+              {HERO_TOPICS.map((topic) => (
+                <a
+                  key={topic.slug}
+                  href={buildTopicWhatsAppUrl(topic.label)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track-source={`hero_topic_${topic.slug}`}
+                  className="hm-topic-chip"
+                >
+                  <span>{topic.label}</span>
+                  <ArrowUpRight size={14} strokeWidth={1.7} />
+                </a>
+              ))}
+            </div>
+
+            <a
+              href={whatsappFeeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-source="hero_fee_inquiry_whatsapp"
+              className="hm-fee-link"
+            >
+              <span>Seans ücreti ve müsait randevu saatleri için WhatsApp&apos;tan hızlıca bilgi alabilirsiniz</span>
+              <ArrowRight size={15} strokeWidth={1.8} />
+            </a>
           </div>
         </div>
       </section>
