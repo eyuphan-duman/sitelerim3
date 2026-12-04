@@ -351,9 +351,6 @@ export default function HomeClient() {
                     <WhatsAppIcon />
                     <span>WhatsApp&apos;tan Yaz — 15 Dk Ücretsiz Ön Görüşme</span>
                   </a>
-                  <span className="hx-cta-note">
-                    Sadece bilgi almak veya uygun saat sormak için yazabilirsiniz · Aynı gün dönüş
-                  </span>
                 </div>
 
                 <div className="hx-cta-item">
