@@ -61,13 +61,22 @@ const truncateText = (text: string, limit: number) => {
   return sub.slice(0, lastSpace) + '...';
 };
 
+const HERO_SCHOOLS = [
+  { label: 'Varoluşçu Psikoterapi', slug: 'varoluscu_psikoterapi' },
+  { label: 'Psikanalitik Psikoterapi', slug: 'psikanalitik_psikoterapi' },
+];
+
 const HERO_TOPICS = [
-  { label: 'Kaygı ve Panik Hali', slug: 'kaygi_panik' },
-  { label: 'İlişki ve Bağlanma', slug: 'iliski_baglanma' },
-  { label: 'Depresif Süreçler', slug: 'depresif_surecler' },
+  { label: 'Anksiyete, Kaygı ve Panik Hali', slug: 'kaygi_panik' },
+  { label: 'Depresyon ve Anlam Kaybı', slug: 'depresyon_anlam' },
+  { label: 'İlişki ve Bağlanma Sorunları', slug: 'iliski_baglanma' },
+  { label: 'Travma ve TSSB', slug: 'travma_tssb' },
+  { label: 'Kayıp ve Yas Süreçleri', slug: 'kayip_yas' },
+  { label: 'Psikosomatik (Bedensel) Belirtiler', slug: 'psikosomatik' },
   { label: 'Stres ve Tükenmişlik', slug: 'stres_tukenmislik' },
   { label: 'Anlam ve Yön Arayışı', slug: 'anlam_yon' },
   { label: 'Benlik ve Sınır Koyma', slug: 'benlik_sinir' },
+  { label: 'Duygusal Yeme Süreçleri', slug: 'duygusal_yeme' },
 ];
 
 const PROCESS_STEPS = [
@@ -80,7 +89,7 @@ const PROCESS_STEPS = [
   {
     step: '2. Adım',
     title: 'Size Uygun Plan (Online veya Çankaya Yüz Yüze)',
-    desc: 'Görüşme sıklığını, seans süresini (50 dakika) ve size en rahat gelen formatı birlikte belirleriz.',
+    desc: 'Görüşme sıklığını, seans süresini (45 dakika) ve size en rahat gelen formatı birlikte belirleriz.',
     icon: Calendar,
   },
   {
@@ -173,6 +182,10 @@ export default function HomeClient() {
   const whatsappIntroUrl = DEFAULT_HERO_WHATSAPP_URL;
   const whatsappFeeUrl =
     'https://wa.me/905078751503?text=Merhaba%20Furkan%20Bey%2C%20seans%20%C3%BCcreti%20ve%20m%C3%BCsait%20randevu%20saatleri%20hakk%C4%B1nda%20bilgi%20alabilir%20miyim%3F';
+  const buildSchoolWhatsAppUrl = (school: string) =>
+    `https://wa.me/905078751503?text=${encodeURIComponent(
+      `Merhaba Furkan Bey, "${school}" yaklaşımı ile 15 dakikalık ücretsiz ön görüşme ve uygun saatler hakkında bilgi almak istiyorum.`
+    )}`;
   const buildTopicWhatsAppUrl = (topic: string) =>
     `https://wa.me/905078751503?text=${encodeURIComponent(
       `Merhaba Furkan Bey, "${topic}" konusu üzerine 15 dakikalık ücretsiz ön görüşme ve uygun saatler hakkında bilgi almak istiyorum.`
@@ -418,29 +431,51 @@ export default function HomeClient() {
             })}
           </div>
 
-          {/* Hangi Konularda Görüşebilirsiniz? — Kompakt Tıklanabilir Etiketler */}
+          {/* Hangi Konularda ve Ekollerde Görüşebilirsiniz? — Kompakt Tıklanabilir Etiketler */}
           <div className="hm-topics-box">
             <div className="hm-topics-header">
-              <h3 className="hm-topics-title">Hangi Konularda Görüşebilirsiniz?</h3>
+              <h3 className="hm-topics-title">Hangi Konularda ve Ekollerde Görüşebilirsiniz?</h3>
               <p className="hm-topics-sub">
-                Size yakın gelen konuya dokunarak doğrudan WhatsApp üzerinden ön görüşme sorabilirsiniz.
+                Size yakın gelen terapi ekolüne veya çalışma konusuna dokunarak doğrudan WhatsApp üzerinden ön görüşme sorabilirsiniz.
               </p>
             </div>
 
-            <div className="hm-topic-chips" role="list" aria-label="Çalışma Konuları">
-              {HERO_TOPICS.map((topic) => (
-                <a
-                  key={topic.slug}
-                  href={buildTopicWhatsAppUrl(topic.label)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-track-source={`hero_topic_${topic.slug}`}
-                  className="hm-topic-chip"
-                >
-                  <span>{topic.label}</span>
-                  <ArrowUpRight size={14} strokeWidth={1.7} />
-                </a>
-              ))}
+            <div className="hm-topics-group">
+              <span className="hm-topics-group-label">Terapi Ekolleri</span>
+              <div className="hm-topic-chips" role="list" aria-label="Terapi Ekolleri">
+                {HERO_SCHOOLS.map((school) => (
+                  <a
+                    key={school.slug}
+                    href={buildSchoolWhatsAppUrl(school.label)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track-source={`hero_school_${school.slug}`}
+                    className="hm-topic-chip hm-topic-chip--school"
+                  >
+                    <span>{school.label}</span>
+                    <ArrowUpRight size={14} strokeWidth={1.7} />
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div className="hm-topics-group">
+              <span className="hm-topics-group-label">Çalışma Konuları</span>
+              <div className="hm-topic-chips" role="list" aria-label="Çalışma Konuları">
+                {HERO_TOPICS.map((topic) => (
+                  <a
+                    key={topic.slug}
+                    href={buildTopicWhatsAppUrl(topic.label)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track-source={`hero_topic_${topic.slug}`}
+                    className="hm-topic-chip"
+                  >
+                    <span>{topic.label}</span>
+                    <ArrowUpRight size={14} strokeWidth={1.7} />
+                  </a>
+                ))}
+              </div>
             </div>
 
             <a

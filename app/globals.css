@@ -977,6 +977,21 @@ body {
   margin: 0;
 }
 
+.hm-topics-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hm-topics-group-label {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hm-accent);
+}
+
 .hm-topic-chips {
   display: flex;
   flex-wrap: wrap;
@@ -1003,6 +1018,19 @@ body {
 .hm-topic-chip:hover {
   background: #091221;
   border-color: #091221;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.hm-topic-chip--school {
+  background: #091221;
+  border-color: #091221;
+  color: #f8fafc;
+}
+
+.hm-topic-chip--school:hover {
+  background: #1b3654;
+  border-color: #1b3654;
   color: #ffffff;
   transform: translateY(-1px);
 }
