@@ -352,9 +352,6 @@ export default function HomeClient() {
                     <Phone size={18} strokeWidth={2} />
                     <span>Hemen Ara · 0507 875 15 03</span>
                   </a>
-                  <span className="hx-cta-note">
-                    08:00 – 22:00 arası ulaşabilirsiniz
-                  </span>
                 </div>
               </div>
             </div>
