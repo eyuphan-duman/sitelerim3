@@ -1,0 +1,58 @@
+# Psikolog Furkan Manav — robots.txt
+# Arama motorları ve yapay zeka arama botları için açık erişim
+
+User-agent: Googlebot
+Allow: /
+Disallow: /admin
+Disallow: /yonetim-k7q2
+Disallow: /api/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin
+Disallow: /yonetim-k7q2
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /yonetim-k7q2
+Disallow: /api/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+Disallow: /yonetim-k7q2
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /yonetim-k7q2
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /yonetim-k7q2
+Disallow: /api/
+
+User-agent: Applebot
+Allow: /
+Disallow: /admin
+Disallow: /yonetim-k7q2
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin
+Disallow: /yonetim-k7q2
+Disallow: /api/
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /yonetim-k7q2
+Disallow: /api/
+
+Sitemap: https://pskfurkanmanav.com/sitemap.xml

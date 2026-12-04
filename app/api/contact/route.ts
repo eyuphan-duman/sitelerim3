@@ -10,7 +10,9 @@ export async function POST(req: Request) {
     // Başlıklara satır sonu enjekte edilmesini engelle ve uzunlukları sınırla
     const name = clean(body?.name, 100).replace(/["<>]/g, '');
     const email = clean(body?.email, 200);
-    const subject = clean(body?.subject, 200);
+    const phone = clean(body?.phone, 40);
+    const sessionType = clean(body?.sessionType, 60);
+    const subject = clean(body?.subject, 200) || (sessionType ? `${sessionType} Görüşme Talebi` : 'İletişim Formu Talebi');
     const message = typeof body?.message === 'string' ? body.message.trim().slice(0, 5000) : '';
 
     if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -25,12 +27,19 @@ export async function POST(req: Request) {
       },
     });
 
+    const metaLines = [
+      `Ad: ${name}`,
+      `E-posta: ${email}`,
+      phone ? `Telefon: ${phone}` : null,
+      sessionType ? `Görüşme Türü: ${sessionType}` : null,
+    ].filter(Boolean).join('\n');
+
     const mailOptions = {
       from: `"${name}" <${process.env.EMAIL_USER}>`,
       to: 'pskfurkan.manav@gmail.com',
       replyTo: email,
       subject: `[Web Sitesi İletişim Formu] ${subject}`,
-      text: `Ad: ${name}\nE-posta: ${email}\n\nMesaj:\n${message}`,
+      text: `${metaLines}\n\nMesaj:\n${message}`,
     };
 
     await transporter.sendMail(mailOptions);

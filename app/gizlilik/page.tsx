@@ -2,8 +2,16 @@ import Link from 'next/link';
 import s from './gizlilik.module.css';
 
 export const metadata = {
-  title: 'Gizlilik Politikası — Psikolog Furkan Manav',
+  title: 'Gizlilik Politikası',
   description: 'Hangi bilgileri topladığımız, kimlerin görebildiği, hesabını nasıl koruduğumuz ve KVKK kapsamındaki hakların.',
+  alternates: {
+    canonical: 'https://pskfurkanmanav.com/gizlilik',
+  },
+  openGraph: {
+    title: 'Gizlilik Politikası | Psikolog Furkan Manav',
+    description: 'KVKK kapsamındaki haklar ve gizlilik politikası.',
+    url: 'https://pskfurkanmanav.com/gizlilik',
+  },
 };
 
 const UPDATED = '17 Ekim 2026';

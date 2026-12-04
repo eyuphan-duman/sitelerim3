@@ -1,4 +1,5 @@
 import { jsonLdString } from '@/lib/sanitizeServer';
+import { buildPersonAndBusinessGraph, SITE_URL } from '@/lib/seoSchema';
 import type { Metadata } from "next";
 import "./globals.css";
 import { AuthProvider } from "@/contexts/AuthContext";
@@ -21,31 +22,30 @@ const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-montserrat
 
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://pskfurkanmanav.com'),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Psikolog Furkan Manav | Varoluşçu Psikanalitik Psikoterapi | Ankara",
+    default: "Psikolog Furkan Manav | Ankara Çankaya ve Online Psikolojik Destek",
     template: "%s | Psikolog Furkan Manav",
   },
   description:
-    "Psikolog Furkan Manav - Varoluşçu ve psikanalitik yaklaşımla psikoterapi, derinlemesine psikoloji yazıları, forum tartışmaları ve video içerikler. Ankara ve Online seans.",
+    "Psikolog Furkan Manav ile Ankara Çankaya'da yüz yüze ve tüm Türkiye'ye online yetişkin bireysel psikolojik destek. Varoluşçu ve psikanalitik yaklaşım, 15 dakikalık ücretsiz ön görüşme.",
   keywords: [
     "psikolog",
+    "ankara psikolog",
+    "çankaya psikolog",
+    "online psikolog",
     "psikolog ankara",
+    "bireysel psikolojik destek",
     "psikoterapi",
     "varoluşçu psikoterapi",
-    "psikanaliz",
     "psikanalitik yaklaşım",
-    "furkan manav",
     "psikolog furkan manav",
-    "online psikoloji",
-    "psikoloji forum",
+    "furkan manav",
+    "online görüşme psikolog",
     "psikoloji yazıları",
-    "rüya analizi",
-    "bağlanma kuramı",
-    "travma psikolojisi",
   ],
   authors: [{ name: "Psikolog Furkan Manav" }],
-  creator: "Furkan Manav",
+  creator: "Psikolog Furkan Manav",
   robots: {
     index: true,
     follow: true,
@@ -58,16 +58,16 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Psikolog Furkan Manav | Varoluşçu Psikanalitik Psikoterapi",
+    title: "Psikolog Furkan Manav | Ankara Çankaya ve Online Psikolojik Destek",
     description:
-      "Varoluşçu-psikanalitik yaklaşımla psikoterapi, psikoloji yazıları, forum ve video içerikler. Ankara ve Online.",
-    url: 'https://pskfurkanmanav.com',
+      "Ankara Çankaya'da yüz yüze ve online yetişkin bireysel psikolojik destek. Varoluşçu ve psikanalitik yaklaşım, 15 dakikalık ücretsiz ön görüşme.",
+    url: SITE_URL,
     type: "website",
     locale: "tr_TR",
     siteName: "Psikolog Furkan Manav",
     images: [
       {
-        url: '/pskfurkanmanav.jpeg',
+        url: `${SITE_URL}/pskfurkanmanav.jpeg`,
         width: 1200,
         height: 630,
         alt: 'Psikolog Furkan Manav',
@@ -76,12 +76,13 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Psikolog Furkan Manav | Varoluşçu Psikanalitik Psikoterapi",
-    description: "Psikoloji yazıları, forum tartışmaları ve video içerikler.",
-    images: ['/pskfurkanmanav.jpeg'],
+    title: "Psikolog Furkan Manav | Ankara Çankaya ve Online Psikolojik Destek",
+    description:
+      "Ankara Çankaya'da yüz yüze ve online yetişkin bireysel psikolojik destek. 15 dakikalık ücretsiz ön görüşme.",
+    images: [`${SITE_URL}/pskfurkanmanav.jpeg`],
   },
   alternates: {
-    canonical: "/",
+    canonical: SITE_URL,
   },
   verification: {
     google: 'google64eb6c07aa6ad607',
@@ -92,49 +93,7 @@ export const metadata: Metadata = {
   manifest: '/manifest.json',
 };
 
-const sameAsLinks = [
-  "https://www.instagram.com/pskfurkanmanav/",
-  "https://www.youtube.com/@pskfurkanmanav",
-  "https://www.linkedin.com/in/pskfurkanmanav/",
-];
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": "https://pskfurkanmanav.com/#person",
-      "name": "Furkan Manav",
-      "jobTitle": "Psikolog",
-      "url": "https://pskfurkanmanav.com",
-      "image": "https://pskfurkanmanav.com/pskfurkanmanav.jpeg",
-      "sameAs": sameAsLinks,
-      "description": "Varoluşçu ve psikanalitik yaklaşımla psikoterapi, derinlemesine psikoloji yazıları ve forum tartışmaları.",
-      "worksFor": { "@id": "https://pskfurkanmanav.com/#psychologist" },
-    },
-    {
-      "@type": "Psychologist",
-      "@id": "https://pskfurkanmanav.com/#psychologist",
-      "name": "Psikolog Furkan Manav",
-      "image": "https://pskfurkanmanav.com/pskfurkanmanav.jpeg",
-      "url": "https://pskfurkanmanav.com",
-      "telephone": "+905078751503",
-      "email": "pskfurkan.manav@gmail.com",
-      "priceRange": "$$",
-      "sameAs": sameAsLinks,
-      "areaServed": [
-        { "@type": "City", "name": "Çankaya, Ankara" },
-        { "@type": "Place", "name": "Online (Türkiye geneli)" },
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Çankaya, Ankara",
-        "addressCountry": "TR",
-      },
-      "description": "Varoluşçu ve psikanalitik yaklaşımla yüz yüze (Çankaya, Ankara) ve online psikoterapi hizmeti.",
-    },
-  ],
-};
+const jsonLd = buildPersonAndBusinessGraph();
 
 export default function RootLayout({
   children,

@@ -130,16 +130,8 @@ export default function Navbar() {
             )}
           </div>
 
-          {/* Mobile buttons: Search + Menu toggle */}
+          {/* Mobile menu toggle (arama ikonu mobilde sadeleştirme için menü çekmecesinde yer alır) */}
           <div className="flex lg:hidden" style={{ alignItems: 'center', gap: 2 }}>
-            <button 
-              type="button"
-              onClick={openSearch} 
-              style={{ color: 'white', background: 'none', border: 'none', cursor: 'pointer', padding: 10, minWidth: 44, minHeight: 44, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-              aria-label="Sitede Ara"
-            >
-              <Search size={21} color="var(--gold)" />
-            </button>
             <button 
               type="button"
               className="lg:hidden" 

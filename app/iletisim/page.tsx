@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
-import { MapPin, Phone, Mail, Clock, Send, CheckCircle, ArrowUpRight } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, Send, CheckCircle, ArrowUpRight, Video } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const InstagramIcon = () => (
@@ -33,10 +33,17 @@ const WhatsAppIcon = () => (
 );
 
 const WHATSAPP_URL =
-  'https://wa.me/905078751503?text=Merhaba%20Furkan%20Bey%2C%2015%20dakikal%C4%B1k%20%C3%BCcretsiz%20%C3%B6n%20g%C3%B6r%C3%BC%C5%9Fme%20ve%20psikoterapi%20randevusu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.';
+  'https://wa.me/905078751503?text=Merhaba%20Furkan%20Bey%2C%2015%20dakikal%C4%B1k%20%C3%BCcretsiz%20%C3%B6n%20g%C3%B6r%C3%BC%C5%9Fme%20ve%20psikolojik%20destek%20randevusu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum.';
 
 export default function IletisimPage() {
-  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
+  const [form, setForm] = useState({
+    name: '',
+    phone: '',
+    email: '',
+    sessionType: 'online' as 'online' | 'yuz-yuze',
+    subject: '',
+    message: '',
+  });
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
 
@@ -44,13 +51,39 @@ export default function IletisimPage() {
     e.preventDefault();
     setSubmitting(true);
     try {
-      await addDoc(collection(db, 'messages'), { ...form, createdAt: serverTimestamp(), status: 'unread' });
+      const sessionLabel = form.sessionType === 'online' ? 'Online Görüşme' : 'Yüz Yüze Görüşme (Çankaya, Ankara)';
+      const effectiveSubject = (form.subject.trim() || `${sessionLabel} Talebi`).slice(0, 200);
+      const composedMessage = [
+        `Görüşme Türü: ${sessionLabel}`,
+        form.phone.trim() ? `Telefon: ${form.phone.trim()}` : null,
+        '',
+        form.message.trim(),
+      ]
+        .filter((line) => line !== null)
+        .join('\n')
+        .slice(0, 5000);
+
+      await addDoc(collection(db, 'messages'), {
+        name: form.name.trim().slice(0, 100),
+        email: form.email.trim().slice(0, 200),
+        subject: effectiveSubject,
+        message: composedMessage,
+        createdAt: serverTimestamp(),
+        status: 'unread',
+      });
 
       try {
         const res = await fetch('/api/contact', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(form),
+          body: JSON.stringify({
+            name: form.name.trim(),
+            email: form.email.trim(),
+            phone: form.phone.trim(),
+            sessionType: sessionLabel,
+            subject: effectiveSubject,
+            message: form.message.trim(),
+          }),
         });
         if (!res.ok) {
           console.warn('E-posta bildirimi gönderilemedi, ancak mesaj veritabanına başarıyla kaydedildi.');
@@ -63,10 +96,20 @@ export default function IletisimPage() {
       toast.success('Mesajınız gönderildi!');
 
       if (typeof window !== 'undefined' && (window as any).gtag) {
-        (window as any).gtag('event', 'ads_conversion_Ki_i_1');
+        const gtag = (window as any).gtag;
+        gtag('event', 'generate_lead', {
+          lead_type: 'contact_form',
+          session_type: form.sessionType,
+          source: 'contact_form',
+          page_path: '/iletisim',
+        });
+        gtag('event', 'ads_conversion_Ki_i_1', {
+          send_to: 'AW-18148915526',
+          event_label: 'contact_form',
+        });
       }
 
-      setForm({ name: '', email: '', subject: '', message: '' });
+      setForm({ name: '', phone: '', email: '', sessionType: 'online', subject: '', message: '' });
     } catch (error) {
       console.error('Mesaj veritabanına kaydedilirken hata oluştu:', error);
       toast.error('Mesaj gönderilemedi. Lütfen daha sonra tekrar deneyin.');
@@ -76,10 +119,10 @@ export default function IletisimPage() {
   };
 
   const infos = [
-    { no: '01', icon: <Phone size={16} />, label: 'Telefon ve Doğrudan Arama', val: '+90 507 875 15 03', href: 'tel:+905078751503' },
-    { no: '02', icon: <Mail size={16} />, label: 'E-posta Adresi', val: 'pskfurkan.manav@gmail.com', href: 'mailto:pskfurkan.manav@gmail.com' },
-    { no: '03', icon: <MapPin size={16} />, label: 'Yüz Yüze Görüşme Lokasyonu', val: 'Çankaya / Ankara', href: undefined },
-    { no: '04', icon: <Clock size={16} />, label: 'Çalışma Saatleri', val: 'Pazartesi – Cuma: 09:00 – 18:00\nCumartesi: 10:00 – 14:00', href: undefined },
+    { no: '01', icon: <Phone size={16} />, label: 'Telefon ve Doğrudan Arama', val: '+90 507 875 15 03', href: 'tel:+905078751503', source: 'contact_ledger_call' },
+    { no: '02', icon: <Mail size={16} />, label: 'E-posta Adresi', val: 'pskfurkan.manav@gmail.com', href: 'mailto:pskfurkan.manav@gmail.com', source: 'contact_ledger_email' },
+    { no: '03', icon: <MapPin size={16} />, label: 'Yüz Yüze Görüşme Lokasyonu', val: 'Çankaya / Ankara', href: undefined, source: undefined },
+    { no: '04', icon: <Clock size={16} />, label: 'Çalışma Saatleri', val: 'Pazartesi – Cuma: 09:00 – 18:00\nCumartesi: 10:00 – 14:00', href: undefined, source: undefined },
   ];
 
   return (
@@ -89,7 +132,7 @@ export default function IletisimPage() {
         <div className="hx-grain" aria-hidden="true" />
         <div className="hm-wrap">
           <div className="ed-hero-bar">
-            <span className="ed-hero-eyebrow">15 Dakikalık Ücretsiz Ön Görüşme · Yüz Yüze ve Online Psikoterapi</span>
+            <span className="ed-hero-eyebrow">15 Dakikalık Ücretsiz Ön Görüşme · Yüz Yüze ve Online Görüşme</span>
             <span className="ed-hero-rule" aria-hidden="true" />
             <span className="ed-hero-place">Çankaya · Online</span>
           </div>
@@ -98,7 +141,7 @@ export default function IletisimPage() {
             <div className="il-hero-copy">
               <h1 className="ed-hero-title">İletişim</h1>
               <p className="ed-hero-sub">
-                15 dakikalık ücretsiz ön görüşme planlamak veya yüz yüze ve online seanslar hakkında bilgi almak için hemen ulaşabilirsiniz.
+                15 dakikalık ücretsiz ön görüşme planlamak veya Çankaya, Ankara yüz yüze ve online görüşmeler hakkında bilgi almak için hemen ulaşabilirsiniz.
               </p>
             </div>
             <div className="il-hero-cta-group" aria-label="Hızlı İletişim Butonları">
@@ -128,7 +171,7 @@ export default function IletisimPage() {
       {/* ── İLETİŞİM GÖVDESİ (1480px 2 SÜTUN) ── */}
       <div className="hm-wrap ed-body">
         <div className="il-layout">
-          {/* Sol Sütun: İletişim Fihristi & Hızlı Arama Notu */}
+          {/* Sol Sütun: İletişim Fihristi ve Hızlı Arama Notu */}
           <div className="il-left">
             <div className="il-direct-box">
               <div className="il-direct-head">
@@ -137,11 +180,11 @@ export default function IletisimPage() {
               </div>
               <h3>Ücretsiz 15 dakikalık ön görüşme ve seans planlaması</h3>
               <p>
-                Psikoterapi sürecine başlamadan önce tanışmak ve beklentilerinizi konuşmak için <strong>15 dakikalık ücretsiz ön görüşme</strong> planlayabilirsiniz. En hızlı randevu için doğrudan arayabilir (<strong>+90 507 875 15 03</strong>) veya WhatsApp üzerinden yazabilirsiniz.
+                Görüşme sürecine başlamadan önce tanışmak ve beklentilerinizi konuşmak için <strong>15 dakikalık ücretsiz ön görüşme</strong> planlayabilirsiniz. En hızlı randevu için doğrudan arayabilir (<strong>+90 507 875 15 03</strong>) veya WhatsApp üzerinden yazabilirsiniz.
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
                 <a
-                  href="https://wa.me/905078751503?text=Merhaba%20Furkan%20Bey%2C%2015%20dakikal%C4%B1k%20%C3%BCcretsiz%20%C3%B6n%20g%C3%B6r%C3%BC%C5%9Fme%20ve%20psikoterapi%20randevusu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+                  href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-track-source="contact_direct_whatsapp"
@@ -175,7 +218,13 @@ export default function IletisimPage() {
                       {item.label}
                     </span>
                     {item.href ? (
-                      <a href={item.href} className="il-ledger-val is-link">{item.val}</a>
+                      <a
+                        href={item.href}
+                        data-track-source={item.source}
+                        className="il-ledger-val is-link"
+                      >
+                        {item.val}
+                      </a>
                     ) : (
                       <p className="il-ledger-val">{item.val}</p>
                     )}
@@ -207,7 +256,7 @@ export default function IletisimPage() {
             </div>
           </div>
 
-          {/* Sağ Sütun: Editoryal Mesaj Formu */}
+          {/* Sağ Sütun: Editoryal Mesaj ve Randevu Formu */}
           <div className="il-form-card">
             {sent ? (
               <div className="il-sent-box">
@@ -216,7 +265,7 @@ export default function IletisimPage() {
                 </div>
                 <h3>Mesajınız Kaydedildi</h3>
                 <p>
-                  İletiniz başarıyla alındı. En geç 24 saat içinde belirttiğiniz e-posta adresi üzerinden size dönüş yapılacaktır.
+                  İletiniz başarıyla alındı. En geç 24 saat içinde belirttiğiniz telefon veya e-posta üzerinden size dönüş yapılacaktır.
                 </p>
                 <button type="button" onClick={() => setSent(false)} className="hm-btn-outline">
                   Yeni Mesaj Gönder
@@ -225,12 +274,38 @@ export default function IletisimPage() {
             ) : (
               <>
                 <div className="il-form-head">
-                  <span className="il-form-eyebrow">Yazılı İletişim Formu</span>
-                  <h2>Mesaj Gönderin</h2>
+                  <span className="il-form-eyebrow">Randevu ve İletişim Formu</span>
+                  <h2>Ön Görüşme veya Mesaj Bırakın</h2>
                   <p>Gönderdiğiniz tüm iletilere en geç 24 saat içinde yanıt verilmektedir.</p>
                 </div>
 
                 <form onSubmit={submit} className="il-form">
+                  <div>
+                    <label>Görüşme Türü</label>
+                    <div className="il-session-toggle" role="radiogroup" aria-label="Görüşme Türü">
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked={form.sessionType === 'online'}
+                        onClick={() => setForm({ ...form, sessionType: 'online' })}
+                        className={`il-session-opt ${form.sessionType === 'online' ? 'is-active' : ''}`}
+                      >
+                        <Video size={15} strokeWidth={1.8} />
+                        <span>Online Görüşme</span>
+                      </button>
+                      <button
+                        type="button"
+                        role="radio"
+                        aria-checked={form.sessionType === 'yuz-yuze'}
+                        onClick={() => setForm({ ...form, sessionType: 'yuz-yuze' })}
+                        className={`il-session-opt ${form.sessionType === 'yuz-yuze' ? 'is-active' : ''}`}
+                      >
+                        <MapPin size={15} strokeWidth={1.8} />
+                        <span>Yüz Yüze (Çankaya)</span>
+                      </button>
+                    </div>
+                  </div>
+
                   <div className="il-form-row">
                     <div>
                       <label htmlFor="il-name">Adınız Soyadınız</label>
@@ -245,6 +320,21 @@ export default function IletisimPage() {
                       />
                     </div>
                     <div>
+                      <label htmlFor="il-phone">Telefon Numaranız</label>
+                      <input
+                        id="il-phone"
+                        type="tel"
+                        className="il-input"
+                        placeholder="05XX XXX XX XX"
+                        required
+                        value={form.phone}
+                        onChange={e => setForm({ ...form, phone: e.target.value })}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="il-form-row">
+                    <div>
                       <label htmlFor="il-email">E-posta Adresiniz</label>
                       <input
                         id="il-email"
@@ -256,19 +346,17 @@ export default function IletisimPage() {
                         onChange={e => setForm({ ...form, email: e.target.value })}
                       />
                     </div>
-                  </div>
-
-                  <div>
-                    <label htmlFor="il-subject">Konu</label>
-                    <input
-                      id="il-subject"
-                      type="text"
-                      className="il-input"
-                      placeholder="Örn: Ön görüşme talebi, seans bilgisi..."
-                      required
-                      value={form.subject}
-                      onChange={e => setForm({ ...form, subject: e.target.value })}
-                    />
+                    <div>
+                      <label htmlFor="il-subject">Konu (Opsiyonel)</label>
+                      <input
+                        id="il-subject"
+                        type="text"
+                        className="il-input"
+                        placeholder="Örn: 15 dk ön görüşme talebi"
+                        value={form.subject}
+                        onChange={e => setForm({ ...form, subject: e.target.value })}
+                      />
+                    </div>
                   </div>
 
                   <div>
@@ -276,7 +364,7 @@ export default function IletisimPage() {
                     <textarea
                       id="il-message"
                       className="il-input il-textarea"
-                      placeholder="Sormak veya paylaşmak istediğiniz konuyu buraya yazabilirsiniz..."
+                      placeholder="Uygun gün/saat bilginizi veya paylaşmak istediğiniz konuyu kısaca yazabilirsiniz..."
                       required
                       value={form.message}
                       onChange={e => setForm({ ...form, message: e.target.value })}
@@ -287,7 +375,7 @@ export default function IletisimPage() {
                     <p className="il-privacy-note">
                       Gönderilen tüm iletiler mesleki gizlilik ilkeleri çerçevesinde korunur.
                     </p>
-                    <button type="submit" disabled={submitting} className="hm-btn-dark">
+                    <button type="submit" disabled={submitting} className="hm-btn-dark il-submit-btn">
                       <Send size={14} />
                       <span>{submitting ? 'Gönderiliyor...' : 'Mesajı İlet'}</span>
                     </button>
