@@ -7734,3 +7734,752 @@ body:has(.fx-guest-band) .app-toaster { bottom: 104px !important; }
     grid-template-columns: 1fr;
   }
 }
+
+/* ═══ ANA SAYFA PROFİL ODAKLI AÇILIŞ MERKEZİ (.pf-*) ═══ */
+.pf-shell {
+  background: #f3f6fa;
+  padding: 108px 0 64px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.pf-container {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.pf-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(320px, 0.85fr);
+  gap: 24px;
+  align-items: start;
+}
+.pf-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+.pf-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(9, 18, 33, 0.035);
+}
+
+/* 1. Ana Kimlik & İletişim Kartı */
+.pf-hero-card {
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.pf-hero-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+.pf-avatar-box {
+  position: relative;
+  width: 108px;
+  height: 108px;
+  border-radius: 14px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid #dbe4ef;
+  background: #e9eff7;
+}
+.pf-identity {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.pf-eyebrow {
+  display: inline-block;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #2b547e;
+}
+.pf-name {
+  margin: 0;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(1.6rem, 2.5vw, 2.05rem);
+  font-weight: 700;
+  color: #091221;
+  line-height: 1.18;
+}
+.pf-approach {
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #2b547e;
+}
+.pf-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.pf-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #f4f7fb;
+  border: 1px solid #e2e8f0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #334155;
+}
+.pf-meta-pill svg {
+  color: #2b547e;
+  flex-shrink: 0;
+}
+
+.pf-intro-strip {
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: #f4f8fd;
+  border: 1px solid #dce8f6;
+  border-left: 3px solid #2b547e;
+}
+.pf-intro-strip p {
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: #1e293b;
+}
+
+.pf-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.pf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+.pf-btn-wa {
+  flex: 1 1 280px;
+  background: #16a34a;
+  color: #ffffff;
+  border: 1px solid #16a34a;
+  box-shadow: 0 6px 18px rgba(22, 163, 74, 0.22);
+}
+.pf-btn-wa:hover {
+  background: #15803d;
+  border-color: #15803d;
+  transform: translateY(-1px);
+}
+.pf-btn-call {
+  background: #091221;
+  color: #ffffff;
+  border: 1px solid #091221;
+}
+.pf-btn-call:hover {
+  background: #162640;
+  border-color: #162640;
+  transform: translateY(-1px);
+}
+.pf-btn-ghost {
+  background: #ffffff;
+  color: #091221;
+  border: 1px solid #cbd5e1;
+}
+.pf-btn-ghost:hover {
+  background: #f8fafc;
+  border-color: #091221;
+}
+.pf-btn-dark-sm {
+  min-height: 44px;
+  padding: 10px 18px;
+  background: #091221;
+  color: #ffffff;
+  border: 1px solid #091221;
+  font-size: 0.88rem;
+}
+.pf-btn-dark-sm:hover {
+  background: #1b3654;
+  border-color: #1b3654;
+}
+.pf-btn-full {
+  width: 100%;
+  flex: none;
+}
+
+/* 2. Yatay Bölüm Sekmeleri */
+.pf-tabs-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  box-shadow: 0 2px 10px rgba(9, 18, 33, 0.03);
+}
+.pf-tabs-card::-webkit-scrollbar {
+  display: none;
+}
+.pf-tab-link {
+  position: relative;
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #475569;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+.pf-tab-link:hover {
+  color: #091221;
+  background: #f4f7fb;
+}
+.pf-tab-link.is-active {
+  color: #091221;
+  background: #eef4fb;
+}
+.pf-tab-link.is-active::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 2px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: #091221;
+}
+
+/* Genel İçerik Kartları */
+.pf-section-card {
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scroll-margin-top: 96px;
+}
+#yazilar,
+#home-faq-title {
+  scroll-margin-top: 96px;
+}
+.pf-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.pf-card-head-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #2b547e;
+}
+.pf-card-head-title h2 {
+  margin: 0;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: #091221;
+}
+.pf-card-badge {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #2b547e;
+  background: #eef4fb;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+.pf-card-sub {
+  margin: -4px 0 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.91rem;
+  line-height: 1.6;
+  color: #526072;
+}
+.pf-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #2b547e;
+  text-decoration: none;
+}
+.pf-text-link:hover {
+  color: #091221;
+  text-decoration: underline;
+}
+
+/* Görüşme Biçimi Sekmeleri */
+.pf-mode-tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 12px;
+  flex-wrap: wrap;
+}
+.pf-mode-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 8px;
+  border: 1px solid #dbe4ef;
+  background: #f8fafc;
+  color: #475569;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.pf-mode-tab.is-active {
+  background: #091221;
+  border-color: #091221;
+  color: #ffffff;
+}
+.pf-mode-panel {
+  padding: 18px 20px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.pf-mode-panel-main h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #091221;
+}
+.pf-mode-panel-main p {
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.91rem;
+  line-height: 1.64;
+  color: #334155;
+}
+.pf-mode-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.pf-mode-tags span {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #1e3a5f;
+  background: #e9f1fb;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+.pf-mode-panel-actions {
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Seans & Ücret Bilgisi Şeridi */
+.pf-fee-card {
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.pf-fee-copy {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 240px;
+  flex: 1;
+}
+.pf-fee-icon-wrap {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #eef4fb;
+  color: #2b547e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.pf-fee-copy h2 {
+  margin: 0 0 3px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #091221;
+}
+.pf-fee-copy p {
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.86rem;
+  color: #475569;
+}
+.pf-fee-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pf-fee-btn-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 9px;
+  background: #f1f6fc;
+  border: 1px solid #cbd9ea;
+  color: #091221;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.pf-fee-btn-phone:hover {
+  background: #091221;
+  border-color: #091221;
+  color: #ffffff;
+}
+.pf-fee-btn-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 9px;
+  background: #16a34a;
+  color: #ffffff;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.pf-fee-btn-wa:hover {
+  background: #15803d;
+}
+
+/* Hakkımda Kartı */
+.pf-bio-text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pf-bio-text p {
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.72;
+  color: #243247;
+}
+.pf-bio-quote {
+  margin: 4px 0;
+  padding: 14px 18px;
+  background: #f8fafc;
+  border-left: 3px solid #2b547e;
+  border-radius: 6px;
+}
+.pf-bio-quote p {
+  margin: 0;
+  font-family: var(--font-crimson), Georgia, serif;
+  font-size: 1.12rem;
+  font-style: italic;
+  color: #091221;
+}
+.pf-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.pf-pillar-card {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+.pf-pillar-card strong {
+  display: block;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #091221;
+  margin-bottom: 4px;
+}
+.pf-pillar-card p {
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #475569;
+}
+.pf-bio-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* 3 Adım Süreç Listesi */
+.pf-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pf-step-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+.pf-step-icon-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: #091221;
+  color: #9ec0e6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.pf-step-tag {
+  display: inline-block;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #2b547e;
+  margin-bottom: 2px;
+}
+.pf-step-content h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.97rem;
+  font-weight: 700;
+  color: #091221;
+}
+.pf-step-content p {
+  margin: 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #475569;
+}
+
+/* Sağ Sabit Video ve İletişim Sütunu (Masaüstü) */
+.pf-side-col {
+  min-width: 0;
+}
+.pf-side-sticky {
+  position: sticky;
+  top: 96px;
+}
+.pf-side-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(9, 18, 33, 0.06);
+}
+.pf-side-header {
+  background: #091221;
+  color: #ffffff;
+  padding: 18px 20px;
+}
+.pf-side-eyebrow {
+  display: block;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9ec0e6;
+  margin-bottom: 3px;
+}
+.pf-side-header h2 {
+  margin: 0;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 1.24rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+.pf-side-video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 11;
+  max-height: 410px;
+  background: #060d1a;
+  overflow: hidden;
+}
+.pf-video-el {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+.pf-side-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pf-side-checks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pf-side-checks li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #1e293b;
+}
+.pf-side-checks svg {
+  color: #16a34a;
+  flex-shrink: 0;
+}
+.pf-side-ctas {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+/* Mobil Kompakt Video Kartı (Masaüstünde gizli) */
+.pf-video-mobile-only {
+  display: none;
+  padding: 18px;
+  flex-direction: column;
+  gap: 12px;
+}
+.pf-video-kicker {
+  display: block;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #2b547e;
+  margin-bottom: 2px;
+}
+.pf-card-title-sm {
+  margin: 0;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #091221;
+}
+.pf-video-frame-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 10;
+  max-height: 360px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #060d1a;
+}
+
+@media (max-width: 1023px) {
+  .pf-shell {
+    padding: 92px 0 48px;
+  }
+  .pf-grid {
+    grid-template-columns: 1fr;
+  }
+  .pf-side-col {
+    display: none;
+  }
+  .pf-video-mobile-only {
+    display: flex;
+  }
+}
+
+@media (max-width: 680px) {
+  .pf-container {
+    padding: 0 14px;
+  }
+  .pf-hero-card {
+    padding: 18px 16px;
+    gap: 16px;
+  }
+  .pf-hero-top {
+    gap: 14px;
+  }
+  .pf-avatar-box {
+    width: 82px;
+    height: 82px;
+    border-radius: 12px;
+  }
+  .pf-name {
+    font-size: 1.42rem;
+  }
+  .pf-approach {
+    font-size: 0.88rem;
+  }
+  .pf-actions-row {
+    flex-direction: column;
+  }
+  .pf-btn {
+    width: 100%;
+    flex: none;
+    min-height: 52px;
+  }
+  .pf-section-card {
+    padding: 18px 16px;
+  }
+  .pf-pillars-grid {
+    grid-template-columns: 1fr;
+  }
+  .pf-fee-card {
+    padding: 18px 16px;
+  }
+  .pf-fee-actions {
+    width: 100%;
+  }
+  .pf-fee-btn-phone,
+  .pf-fee-btn-wa {
+    flex: 1 1 140px;
+    justify-content: center;
+  }
+}

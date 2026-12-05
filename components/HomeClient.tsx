@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Heart, MessageCircle, ChevronLeft, ChevronRight, CheckCircle2, Phone, MapPin, Volume2, VolumeX, Lock, Clock, Calendar, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Heart, MessageCircle, ChevronLeft, ChevronRight, CheckCircle2, Phone, MapPin, Volume2, VolumeX, Lock, Clock, Calendar, ShieldCheck, Video, FileText, Sparkles } from 'lucide-react';
 import { collection, query, orderBy, limit, getDocs, getDoc, doc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { format } from 'date-fns';
@@ -122,6 +122,9 @@ export default function HomeClient({ initialArticles = [] }: HomeClientProps) {
   const [heroSettings, setHeroSettings] = useState<HeroSettings>(DEFAULT_HERO_SETTINGS);
   const [isHeroMuted, setIsHeroMuted] = useState(true);
   const heroVideoRef = useRef<HTMLVideoElement>(null);
+  const mobileVideoRef = useRef<HTMLVideoElement>(null);
+  const [sessionMode, setSessionMode] = useState<'face' | 'online'>('face');
+  const [activeProfileTab, setActiveProfileTab] = useState<string>('gorusme-bicimi');
 
   useEffect(() => {
     async function loadHeroSettings() {
@@ -166,22 +169,29 @@ export default function HomeClient({ initialArticles = [] }: HomeClientProps) {
   }, []);
 
   useEffect(() => {
-    const vid = heroVideoRef.current;
-    if (!vid) return;
-    vid.muted = isHeroMuted;
-    vid.play().catch(() => {});
+    [heroVideoRef.current, mobileVideoRef.current].forEach((vid) => {
+      if (!vid) return;
+      const isVisible = vid.offsetParent !== null;
+      vid.muted = !isVisible || isHeroMuted;
+      if (isVisible) {
+        vid.play().catch(() => {});
+      } else {
+        vid.pause();
+      }
+    });
   }, [isHeroMuted]);
 
   const toggleHeroSound = () => {
     const nextMuted = !isHeroMuted;
     setIsHeroMuted(nextMuted);
-    const vid = heroVideoRef.current;
-    if (vid) {
-      vid.muted = nextMuted;
-      if (vid.paused) {
+    [heroVideoRef.current, mobileVideoRef.current].forEach((vid) => {
+      if (!vid) return;
+      const isVisible = vid.offsetParent !== null;
+      vid.muted = !isVisible || nextMuted;
+      if (isVisible && vid.paused) {
         vid.play().catch(() => {});
       }
-    }
+    });
   };
 
   const whatsappIntroUrl = DEFAULT_HERO_WHATSAPP_URL;
@@ -292,293 +302,454 @@ export default function HomeClient({ initialArticles = [] }: HomeClientProps) {
 
   return (
     <>
-      {/* ══════════════════ KAPAK (GÜVEN ODAKLI KARŞILAMA VE TANITIM VİDEOSU) ══════════════════ */}
-      <section className="hx hx-simple">
-        <div className="hx-grain" aria-hidden="true" />
-
-        <div className="hx-inner hx-simple-inner">
-          <div className="hx-hero-v3-grid">
-            {/* Sol (Masaüstü) / Üst (Mobil): Kimlik, Güven Rozetleri, Sakin Alt Başlık ve 2 Net Ana Buton */}
-            <div className="hx-hero-v3-copy">
-              {/* Kimlik ve Güven Başlığı */}
-              <div className="hx-trust-card hx-rise" style={{ '--d': '0ms' } as React.CSSProperties}>
-                <div className="hx-trust-top">
-                  <div className="hx-psych-avatar">
+      {/* ══════════════════ YENİ PROFİL ODAKLI AÇILIŞ MERKEZİ (ÖZGÜN EDİTORYAL TASARIM) ══════════════════ */}
+      <section className="pf-shell" aria-label="Psikolog Furkan Manav Profil ve İletişim">
+        <div className="pf-container">
+          <div className="pf-grid">
+            {/* ── SOL ANA SÜTUN: KİMLİK, SEKMELER, GÖRÜŞME BİÇİMİ, EKOLLER, ÜCRET BİLGİSİ, HAKKIMDA, SÜREÇ ── */}
+            <div className="pf-main-col">
+              {/* 1. ANA KİMLİK VE DOĞRUDAN İLETİŞİM KARTI */}
+              <div className="pf-card pf-hero-card">
+                <div className="pf-hero-top">
+                  <div className="pf-avatar-box">
                     <Image
                       src={heroSettings.slide1.bgImage || '/pskfurkanmanav.jpeg'}
                       alt="Psikolog Furkan Manav"
                       fill
                       priority
-                      sizes="68px"
+                      sizes="112px"
                       style={{ objectFit: 'cover', objectPosition: 'center 16%' }}
                     />
                   </div>
-                  <div className="hx-trust-title-wrap">
-                    <h1 className="hx-psych-heading">Psikolog Furkan Manav</h1>
-                    <Link href="/ben-kimim" className="hx-trust-bio-link">
-                      <span>Hakkımda</span>
-                      <ArrowUpRight size={13} strokeWidth={1.7} />
-                    </Link>
+
+                  <div className="pf-identity">
+                    <span className="pf-eyebrow">Yetişkin Bireysel Psikolojik Destek</span>
+                    <h1 className="pf-name">Psikolog Furkan Manav</h1>
+                    <p className="pf-approach">Varoluşçu ve Psikanalitik Yaklaşım</p>
+
+                    <div className="pf-meta-row" aria-label="Temel Bilgiler">
+                      <span className="pf-meta-pill">
+                        <MapPin size={14} strokeWidth={1.9} />
+                        <span>Çankaya&apos;da bulunan ofisimizde yüz yüze ve online</span>
+                      </span>
+                      <span className="pf-meta-pill">
+                        <Lock size={14} strokeWidth={1.9} />
+                        <span>%100 Gizlilik</span>
+                      </span>
+                      <span className="pf-meta-pill">
+                        <Clock size={14} strokeWidth={1.9} />
+                        <span>45 Dakika Seans</span>
+                      </span>
+                    </div>
                   </div>
                 </div>
 
-                <ul className="hx-trust-badges" aria-label="Temel Bilgiler">
-                  <li>
-                    <Heart size={15} strokeWidth={1.8} />
-                    <span>Varoluşçu ve Psikanalitik Yaklaşım</span>
-                  </li>
-                  <li>
-                    <MapPin size={15} strokeWidth={1.8} />
-                    <span>Çankaya&apos;da bulunan ofisimizde yüz yüze ve online görüşme</span>
-                  </li>
-                  <li>
-                    <Lock size={15} strokeWidth={1.8} />
-                    <span>%100 Gizlilik · Yetişkin Bireysel Görüşme</span>
-                  </li>
-                </ul>
-              </div>
+                {/* Sakin ve yargısız bilgilendirme şeridi */}
+                <div className="pf-intro-strip">
+                  <p>
+                    Nereden başlayacağınızı bilmiyorsanız tek başınıza çözmek zorunda değilsiniz. Karar vermeden önce <strong>15 dakikalık ücretsiz ön görüşmede</strong> tanışabilir, sürecin size uygun olup olmadığına birlikte bakabiliriz.
+                  </p>
+                </div>
 
-              {/* Duygusal Bağ Kuran Sakin Alt Başlık */}
-              <p className="hx-empathy-lede hx-rise" style={{ '--d': '60ms' } as React.CSSProperties}>
-                Nereden başlayacağınızı bilmiyorsanız tek başınıza çözmek zorunda değilsiniz. Karar vermeden önce 15 dakikalık ücretsiz ön görüşmede tanışabilir, sürecin size uygun olup olmadığına birlikte bakabiliriz.
-              </p>
-
-              {/* Baskısız ve Net 2 Ana Buton */}
-              <div className="hx-cta-stack hx-rise" style={{ '--d': '110ms' } as React.CSSProperties}>
-                <div className="hx-cta-item">
+                {/* Doğrudan Dönüşüm Butonları (Randevu Takvimi Yerine Net ve Baskısız Aksiyonlar) */}
+                <div className="pf-actions-row">
                   <a
                     href={whatsappIntroUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     data-track-source="hero_primary_whatsapp"
-                    className="hx-cta-wa"
+                    className="pf-btn pf-btn-wa"
                   >
                     <WhatsAppIcon />
                     <span>WhatsApp&apos;tan Yaz — 15 Dk Ücretsiz Ön Görüşme</span>
                   </a>
-                </div>
 
-                <div className="hx-cta-item">
                   <a
                     href="tel:+905078751503"
                     data-track-source="hero_primary_call"
-                    className="hx-cta-call"
+                    className="pf-btn pf-btn-call"
                   >
-                    <Phone size={18} strokeWidth={2} />
-                    <span>Hemen Ara · 0507 875 15 03</span>
+                    <Phone size={17} strokeWidth={2} />
+                    <span>0507 875 15 03</span>
                   </a>
+
+                  <Link href="/iletisim" className="pf-btn pf-btn-ghost">
+                    <MessageCircle size={16} strokeWidth={1.9} />
+                    <span>Soru Sor</span>
+                  </Link>
                 </div>
               </div>
-            </div>
 
-            {/* Sağ (Masaüstü) / Butonların Altı (Mobil): Tanıtım Videosu */}
-            <div className="hx-hero-v3-media hx-rise" style={{ '--d': '140ms' } as React.CSSProperties}>
-              <p className="hx-video-heading">Başlamadan Önce Beni 30 Saniyede Tanıyın</p>
-              <div className="hx-local-video-shell">
-                <video
-                  ref={heroVideoRef}
-                  src="/videos/hero-intro.mp4"
-                  poster="/video-covers/6fmxBmSzsDM.jpg"
-                  autoPlay
-                  muted={isHeroMuted}
-                  loop
-                  playsInline
-                  preload="auto"
-                  className="hx-local-video"
-                />
-                <button
-                  type="button"
-                  onClick={toggleHeroSound}
-                  className="hx-sound-btn"
-                  aria-label={isHeroMuted ? 'Videonun sesini aç' : 'Videonun sesini kapat'}
-                >
-                  {isHeroMuted ? <VolumeX size={15} strokeWidth={1.8} /> : <Volume2 size={15} strokeWidth={1.8} />}
-                  <span>{isHeroMuted ? 'Sesi Aç' : 'Sesi Kapat'}</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════ SÜREÇ NASIL İŞLİYOR? + ÇALIŞMA KONULARI ══════════════════ */}
-      <section className="hm-section hm-process-section" aria-labelledby="process-heading">
-        <div className="hm-wrap">
-          <div className="hm-sec-bar">
-            <span className="hm-sec-label">Şeffaf Görüşme Süreci</span>
-            <span className="hm-sec-rule" aria-hidden="true" />
-            <span className="hm-sec-meta">Çankaya, Ankara · Online</span>
-          </div>
-
-          <div className="hm-process-head">
-            <h2 id="process-heading" className="hm-sec-title">Süreç Nasıl İşliyor?</h2>
-            <p className="hm-sec-sub">
-              İlk adımı atarken belirsizlik yaşamamanız için görüşme sürecini üç sade adımda planlıyoruz.
-            </p>
-          </div>
-
-          <div className="hm-process-grid">
-            {PROCESS_STEPS.map((item) => {
-              const IconComp = item.icon;
-              return (
-                <article key={item.step} className="hm-process-card">
-                  <div className="hm-process-card-top">
-                    <span className="hm-process-step-pill">{item.step}</span>
-                    <IconComp size={18} strokeWidth={1.7} className="hm-process-icon" />
-                  </div>
-                  <h3 className="hm-process-card-title">{item.title}</h3>
-                  <p className="hm-process-card-desc">{item.desc}</p>
-                </article>
-              );
-            })}
-          </div>
-
-          {/* Hangi Konularda ve Ekollerde Görüşebilirsiniz? — Kompakt Tıklanabilir Etiketler */}
-          <div className="hm-topics-box">
-            <div className="hm-topics-header">
-              <h3 className="hm-topics-title">Hangi Konularda ve Ekollerde Görüşebilirsiniz?</h3>
-              <p className="hm-topics-sub">
-                Size yakın gelen terapi ekolüne veya çalışma konusuna dokunarak doğrudan WhatsApp üzerinden ön görüşme sorabilirsiniz.
-              </p>
-            </div>
-
-            <div className="hm-topics-group">
-              <span className="hm-topics-group-label">Terapi Ekolleri</span>
-              <div className="hm-topic-chips" role="list" aria-label="Terapi Ekolleri">
-                {HERO_SCHOOLS.map((school) => (
+              {/* 2. HIZLI BÖLÜM SEKMELERİ */}
+              <nav className="pf-tabs-card" aria-label="Sayfa Bölümleri">
+                {[
+                  { id: 'gorusme-bicimi', label: 'Görüşme Biçimi' },
+                  { id: 'calisma-alanlari', label: 'Ekoller ve Konular' },
+                  { id: 'hakkimda', label: 'Hakkımda' },
+                  { id: 'surec', label: 'Süreç Nasıl İşler?' },
+                  { id: 'yazilar', label: 'Yazılar ve Videolar' },
+                  { id: 'home-faq-title', label: 'SSS' },
+                ].map((tab) => (
                   <a
-                    key={school.slug}
-                    href={buildSchoolWhatsAppUrl(school.label)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-track-source={`hero_school_${school.slug}`}
-                    className="hm-topic-chip hm-topic-chip--school"
+                    key={tab.id}
+                    href={`#${tab.id}`}
+                    onClick={() => setActiveProfileTab(tab.id)}
+                    className={`pf-tab-link ${activeProfileTab === tab.id ? 'is-active' : ''}`}
                   >
-                    <span>{school.label}</span>
-                    <ArrowUpRight size={14} strokeWidth={1.7} />
+                    {tab.label}
                   </a>
                 ))}
-              </div>
-            </div>
+              </nav>
 
-            <div className="hm-topics-group">
-              <span className="hm-topics-group-label">Çalışma Konuları</span>
-              <div className="hm-topic-chips" role="list" aria-label="Çalışma Konuları">
-                {HERO_TOPICS.map((topic) => (
-                  <a
-                    key={topic.slug}
-                    href={buildTopicWhatsAppUrl(topic.label)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-track-source={`hero_topic_${topic.slug}`}
-                    className="hm-topic-chip"
-                  >
-                    <span>{topic.label}</span>
-                    <ArrowUpRight size={14} strokeWidth={1.7} />
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            <a
-              href={whatsappFeeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-track-source="hero_fee_inquiry_whatsapp"
-              className="hm-fee-link"
-            >
-              <span>Seans ücreti ve müsait randevu saatleri için WhatsApp&apos;tan hızlıca bilgi alabilirsiniz</span>
-              <ArrowRight size={15} strokeWidth={1.8} />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════ I — HAKKIMDA & YAKLAŞIM ══════════════════ */}
-      <section className="hm-section hm-about">
-        <div className="hm-wrap">
-          <div className="hm-sec-bar">
-            <span className="hm-sec-label">{aboutSettings.eyebrow || 'Hakkımda'}</span>
-            <span className="hm-sec-rule" aria-hidden="true" />
-            <span className="hm-sec-meta">Varoluşçu · Psikanalitik yönelim</span>
-          </div>
-
-          <div className="hm-about-grid">
-            {/* Sol Sütun: Portre Levhası & Çalışma Alanları */}
-            <div className="hm-about-left">
-              <figure className="hm-about-figure">
-                <div className="hm-about-img-box">
-                  <img
-                    src={aboutSettings.image || '/pskfurkanmanav.jpeg'}
-                    alt={aboutSettings.name || 'Psikolog Furkan Manav'}
+              {/* 3. MOBİL TANITIM VİDEOSU (YALNIZCA MOBİLDE SEKMELERİN ALTINDA KOMPAKT GÖSTERİLİR) */}
+              <div className="pf-card pf-video-mobile-only">
+                <div className="pf-video-card-head">
+                  <span className="pf-video-kicker">30 Saniyede Tanıyın</span>
+                  <h2 className="pf-card-title-sm">Başlamadan Önce Kısa Tanıtım</h2>
+                </div>
+                <div className="pf-video-frame-wrap">
+                  <video
+                    ref={mobileVideoRef}
+                    src="/videos/hero-intro.mp4"
+                    poster="/video-covers/6fmxBmSzsDM.jpg"
+                    autoPlay
+                    muted={isHeroMuted}
+                    loop
+                    playsInline
+                    preload="metadata"
+                    className="pf-video-el"
                   />
+                  <button
+                    type="button"
+                    onClick={toggleHeroSound}
+                    className="hx-sound-btn"
+                    aria-label={isHeroMuted ? 'Videonun sesini aç' : 'Videonun sesini kapat'}
+                  >
+                    {isHeroMuted ? <VolumeX size={15} strokeWidth={1.8} /> : <Volume2 size={15} strokeWidth={1.8} />}
+                    <span>{isHeroMuted ? 'Sesi Aç' : 'Sesi Kapat'}</span>
+                  </button>
                 </div>
-                <figcaption className="hm-about-caption">
-                  <span>{aboutSettings.name || 'Psikolog Furkan Manav'}</span>
-                  <span>Çankaya · Online</span>
-                </figcaption>
-              </figure>
-            </div>
-
-            {/* Sağ Sütun: Monografi & Yaklaşım Metni */}
-            <div className="hm-about-right">
-              {aboutSettings.name && (
-                <h2 className="hm-about-name">{aboutSettings.name}</h2>
-              )}
-              {aboutSettings.title && (
-                <p className="hm-about-role">{aboutSettings.title}</p>
-              )}
-
-              <div className="hm-about-paragraphs">
-                {aboutSettings.paragraph1 && <p>{aboutSettings.paragraph1}</p>}
-                {aboutSettings.paragraph2 && <p>{aboutSettings.paragraph2}</p>}
               </div>
 
-              {aboutSettings.quote && (
-                <blockquote className="hm-about-quote">
-                  <p>“{aboutSettings.quote.replace(/^["“”']+|["“”']+$/g, '')}”</p>
-                </blockquote>
-              )}
+              {/* 4. GÖRÜŞME BİÇİMİ KARTI (YÜZ YÜZE ÇANKAYA OFİSİMİZ / ONLİNE SEKMELİ) */}
+              <section id="gorusme-bicimi" className="pf-card pf-section-card">
+                <div className="pf-card-head">
+                  <div className="pf-card-head-title">
+                    <MapPin size={18} strokeWidth={1.9} />
+                    <h2>Görüşme Biçimi ve Konum</h2>
+                  </div>
+                  <span className="pf-card-badge">45 Dakika · Yetişkin Bireysel</span>
+                </div>
 
-              <div className="hm-about-pillars">
-                <div className="hm-pillar-item">
-                  <span className="hm-pillar-no">01</span>
+                <div className="pf-mode-tabs" role="tablist" aria-label="Görüşme Türü">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={sessionMode === 'face'}
+                    onClick={() => setSessionMode('face')}
+                    className={`pf-mode-tab ${sessionMode === 'face' ? 'is-active' : ''}`}
+                  >
+                    <MapPin size={15} strokeWidth={1.9} />
+                    <span>Yüz Yüze (Çankaya Ofisimiz)</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={sessionMode === 'online'}
+                    onClick={() => setSessionMode('online')}
+                    className={`pf-mode-tab ${sessionMode === 'online' ? 'is-active' : ''}`}
+                  >
+                    <Video size={15} strokeWidth={1.9} />
+                    <span>Online Görüşme</span>
+                  </button>
+                </div>
+
+                {sessionMode === 'face' ? (
+                  <div className="pf-mode-panel">
+                    <div className="pf-mode-panel-main">
+                      <h3>Çankaya&apos;da Bulunan Ofisimizde Yüz Yüze Görüşme</h3>
+                      <p>
+                        Ankara Çankaya&apos;da bulunan ofisimizde, tam gizlilik ve mesleki etik ilkeler çerçevesinde 45 dakikalık bireysel görüşmeler gerçekleştirilir. Randevu planlaması sırasında konum bilgileri doğrudan paylaşılır.
+                      </p>
+                      <div className="pf-mode-tags">
+                        <span>Çankaya, Ankara</span>
+                        <span>45 Dakikalık Seans</span>
+                        <span>Tam Gizlilik</span>
+                      </div>
+                    </div>
+                    <div className="pf-mode-panel-actions">
+                      <Link href="/cankaya-psikolog" className="pf-text-link">
+                        <span>Çankaya Görüşme Detayları</span>
+                        <ArrowUpRight size={14} />
+                      </Link>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="pf-mode-panel">
+                    <div className="pf-mode-panel-main">
+                      <h3>Türkiye ve Yurt Dışından Görüntülü Online Görüşme</h3>
+                      <p>
+                        Ankara dışından, Türkiye&apos;nin farklı şehirlerinden veya yurt dışından düzenli katılım sağlamak isteyen yetişkinler için güvenli görüntülü bağlantı üzerinden 45 dakikalık bireysel görüşmeler yürütülür.
+                      </p>
+                      <div className="pf-mode-tags">
+                        <span>Tüm Türkiye ve Yurt Dışı</span>
+                        <span>45 Dakikalık Seans</span>
+                        <span>Kayıt Alınmaz</span>
+                      </div>
+                    </div>
+                    <div className="pf-mode-panel-actions">
+                      <Link href="/online-psikolog" className="pf-text-link">
+                        <span>Online Görüşme Detayları</span>
+                        <ArrowUpRight size={14} />
+                      </Link>
+                    </div>
+                  </div>
+                )}
+              </section>
+
+              {/* 5. TERAPİ EKOLLERİ VE ÇALIŞMA KONULARI KARTI */}
+              <section id="calisma-alanlari" className="pf-card pf-section-card">
+                <div className="pf-card-head">
+                  <div className="pf-card-head-title">
+                    <Sparkles size={18} strokeWidth={1.9} />
+                    <h2>Hangi Konularda ve Ekollerde Görüşebilirsiniz?</h2>
+                  </div>
+                </div>
+                <p className="pf-card-sub">
+                  Size yakın gelen terapi ekolüne veya çalışma konusuna dokunarak doğrudan WhatsApp üzerinden ön görüşme sorabilirsiniz.
+                </p>
+
+                <div className="hm-topics-group">
+                  <span className="hm-topics-group-label">Terapi Ekolleri</span>
+                  <div className="hm-topic-chips" role="list" aria-label="Terapi Ekolleri">
+                    {HERO_SCHOOLS.map((school) => (
+                      <a
+                        key={school.slug}
+                        href={buildSchoolWhatsAppUrl(school.label)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-track-source={`hero_school_${school.slug}`}
+                        className="hm-topic-chip hm-topic-chip--school"
+                      >
+                        <span>{school.label}</span>
+                        <ArrowUpRight size={14} strokeWidth={1.7} />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="hm-topics-group">
+                  <span className="hm-topics-group-label">Çalışma Konuları</span>
+                  <div className="hm-topic-chips" role="list" aria-label="Çalışma Konuları">
+                    {HERO_TOPICS.map((topic) => (
+                      <a
+                        key={topic.slug}
+                        href={buildTopicWhatsAppUrl(topic.label)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-track-source={`hero_topic_${topic.slug}`}
+                        className="hm-topic-chip"
+                      >
+                        <span>{topic.label}</span>
+                        <ArrowUpRight size={14} strokeWidth={1.7} />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </section>
+
+              {/* 6. SEANS ÜCRETİ VE ÖN GÖRÜŞME BİLGİ ŞERİDİ */}
+              <div className="pf-card pf-fee-card">
+                <div className="pf-fee-copy">
+                  <div className="pf-fee-icon-wrap" aria-hidden="true">
+                    <FileText size={18} strokeWidth={1.8} />
+                  </div>
                   <div>
+                    <h2>Seans ve Ön Görüşme Bilgisi</h2>
+                    <p>45 dakikalık seans ücreti ve uygun saatler için doğrudan ulaşabilirsiniz.</p>
+                  </div>
+                </div>
+                <div className="pf-fee-actions">
+                  <a
+                    href="tel:+905078751503"
+                    data-track-source="profile_fee_call"
+                    className="pf-fee-btn-phone"
+                  >
+                    <Phone size={15} strokeWidth={2} />
+                    <span>+90 507 875 15 03</span>
+                  </a>
+                  <a
+                    href={whatsappFeeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track-source="hero_fee_inquiry_whatsapp"
+                    className="pf-fee-btn-wa"
+                  >
+                    <WhatsAppIcon />
+                    <span>WhatsApp&apos;tan Sor</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* 7. HAKKIMDA VE YAKLAŞIM KARTI */}
+              <section id="hakkimda" className="pf-card pf-section-card">
+                <div className="pf-card-head">
+                  <div className="pf-card-head-title">
+                    <Heart size={18} strokeWidth={1.9} />
+                    <h2>Hakkımda ve Yaklaşım</h2>
+                  </div>
+                  <Link href="/ben-kimim" className="pf-text-link">
+                    <span>Tüm Biyografi</span>
+                    <ArrowUpRight size={14} />
+                  </Link>
+                </div>
+
+                <div className="pf-bio-text">
+                  {aboutSettings.paragraph1 && <p>{aboutSettings.paragraph1}</p>}
+                  {aboutSettings.paragraph2 && <p>{aboutSettings.paragraph2}</p>}
+                </div>
+
+                {aboutSettings.quote && (
+                  <blockquote className="pf-bio-quote">
+                    <p>“{aboutSettings.quote.replace(/^["“”']+|["“”']+$/g, '')}”</p>
+                  </blockquote>
+                )}
+
+                <div className="pf-pillars-grid">
+                  <div className="pf-pillar-card">
                     <strong>Varoluşçu Sorgulama</strong>
-                    <span>Kaygı, özgürlük, anlam arayışı ve yaşam sorumluluğu üzerine derinlikli çalışma.</span>
+                    <p>Kaygı, özgürlük, anlam arayışı ve yaşam sorumluluğu üzerine derinlikli çalışma.</p>
                   </div>
-                </div>
-                <div className="hm-pillar-item">
-                  <span className="hm-pillar-no">02</span>
-                  <div>
+                  <div className="pf-pillar-card">
                     <strong>Psikanalitik Dinleme</strong>
-                    <span>Bilinçdışı süreçler, tekrarlayan ilişki örüntüleri, rüyalar ve aktarım dinamikleri.</span>
+                    <p>Bilinçdışı süreçler, tekrarlayan ilişki örüntüleri, rüyalar ve aktarım dinamikleri.</p>
+                  </div>
+                </div>
+
+                <div className="pf-bio-links">
+                  <Link href="/ben-kimim" className="pf-btn pf-btn-dark-sm">
+                    <span>Hakkımda Sayfası</span>
+                    <ArrowRight size={14} />
+                  </Link>
+                  <Link href="/varoluscu-psikanalitik-yaklasim" className="pf-btn pf-btn-ghost">
+                    <span>Yaklaşımı İncele</span>
+                    <ArrowUpRight size={14} />
+                  </Link>
+                </div>
+              </section>
+
+              {/* 8. SÜREÇ NASIL İŞLİYOR? — 3 ADIMDA ŞEFFAF AKIŞ */}
+              <section id="surec" className="pf-card pf-section-card" aria-labelledby="process-heading">
+                <div className="pf-card-head">
+                  <div className="pf-card-head-title">
+                    <ShieldCheck size={18} strokeWidth={1.9} />
+                    <h2 id="process-heading">Süreç Nasıl İşliyor?</h2>
+                  </div>
+                  <span className="pf-card-badge">3 Sade Adım</span>
+                </div>
+                <p className="pf-card-sub">
+                  İlk adımı atarken belirsizlik yaşamamanız için görüşme sürecini üç sade adımda planlıyoruz.
+                </p>
+
+                <div className="pf-steps-list">
+                  {PROCESS_STEPS.map((item) => {
+                    const IconComp = item.icon;
+                    return (
+                      <article key={item.step} className="pf-step-row">
+                        <div className="pf-step-icon-box" aria-hidden="true">
+                          <IconComp size={18} strokeWidth={1.8} />
+                        </div>
+                        <div className="pf-step-content">
+                          <span className="pf-step-tag">{item.step}</span>
+                          <h3>{item.title}</h3>
+                          <p>{item.desc}</p>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </section>
+            </div>
+
+            {/* ── SAĞ SABİT SÜTUN (MASAÜSTÜ): RANDEVU TAKVİMİ YOK — TANITIM VİDEOSU + HIZLI ÖN GÖRÜŞME KARTI ── */}
+            <aside className="pf-side-col" aria-label="Tanıtım Videosu ve Hızlı İletişim">
+              <div className="pf-side-sticky">
+                <div className="pf-side-card">
+                  <div className="pf-side-header">
+                    <span className="pf-side-eyebrow">Başlamadan Önce</span>
+                    <h2>Beni 30 Saniyede Tanıyın</h2>
+                  </div>
+
+                  <div className="pf-side-video-wrap">
+                    <video
+                      ref={heroVideoRef}
+                      src="/videos/hero-intro.mp4"
+                      poster="/video-covers/6fmxBmSzsDM.jpg"
+                      autoPlay
+                      muted={isHeroMuted}
+                      loop
+                      playsInline
+                      preload="auto"
+                      className="pf-video-el"
+                    />
+                    <button
+                      type="button"
+                      onClick={toggleHeroSound}
+                      className="hx-sound-btn"
+                      aria-label={isHeroMuted ? 'Videonun sesini aç' : 'Videonun sesini kapat'}
+                    >
+                      {isHeroMuted ? <VolumeX size={15} strokeWidth={1.8} /> : <Volume2 size={15} strokeWidth={1.8} />}
+                      <span>{isHeroMuted ? 'Sesi Aç' : 'Sesi Kapat'}</span>
+                    </button>
+                  </div>
+
+                  <div className="pf-side-body">
+                    <ul className="pf-side-checks">
+                      <li>
+                        <CheckCircle2 size={15} strokeWidth={2} />
+                        <span>15 dakikalık ücretsiz ön görüşme</span>
+                      </li>
+                      <li>
+                        <CheckCircle2 size={15} strokeWidth={2} />
+                        <span>45 dakikalık bireysel görüşme çerçevesi</span>
+                      </li>
+                      <li>
+                        <CheckCircle2 size={15} strokeWidth={2} />
+                        <span>Çankaya ofisimizde yüz yüze ve online</span>
+                      </li>
+                    </ul>
+
+                    <div className="pf-side-ctas">
+                      <a
+                        href={whatsappIntroUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-track-source="sidebar_whatsapp"
+                        className="pf-btn pf-btn-wa pf-btn-full"
+                      >
+                        <WhatsAppIcon />
+                        <span>WhatsApp&apos;tan Ön Görüşme Sor</span>
+                      </a>
+                      <a
+                        href="tel:+905078751503"
+                        data-track-source="sidebar_call"
+                        className="pf-btn pf-btn-call pf-btn-full"
+                      >
+                        <Phone size={16} strokeWidth={2} />
+                        <span>Hemen Ara · 0507 875 15 03</span>
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
-
-              <div className="hm-about-actions">
-                {aboutSettings.primaryBtnText && (
-                  <Link href={aboutSettings.primaryBtnLink || '/ben-kimim'} className="hm-btn-dark">
-                    <span>{aboutSettings.primaryBtnText}</span>
-                    <ArrowRight size={15} strokeWidth={1.6} />
-                  </Link>
-                )}
-                {aboutSettings.secondaryBtnText && (
-                  <Link href={aboutSettings.secondaryBtnLink || '/iletisim'} className="hm-btn-outline">
-                    <span>{aboutSettings.secondaryBtnText}</span>
-                    <ArrowUpRight size={15} strokeWidth={1.6} />
-                  </Link>
-                )}
-              </div>
-            </div>
+            </aside>
           </div>
         </div>
       </section>
 
       {/* ══════════════════ II — SON YAZILARIM (EDİTORYAL SEÇKİ) ══════════════════ */}
       {latestArticles.length > 0 && (
-        <section className="hm-section hm-articles">
+        <section id="yazilar" className="hm-section hm-articles">
           <div className="hm-wrap">
             <div className="hm-sec-bar">
               <span className="hm-sec-label">Güncel İçerikler</span>
