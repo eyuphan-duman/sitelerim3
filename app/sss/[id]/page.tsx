@@ -33,18 +33,24 @@ export async function generateMetadata({ params }: { params: any }): Promise<Met
   const ogTitle = `${faq.title} | Psikolog Furkan Manav`;
   const image = faq.featuredImage || DEFAULT_IMAGE;
 
+  const customKeywords = Array.isArray(faq.keywords) ? faq.keywords : [];
+
   return {
     title: faq.title,
     description,
-    keywords: [
-      faq.title.toLowerCase(),
-      ...(faq.category ? [faq.category.toLowerCase()] : []),
-      'psikolog',
-      'ankara psikolog',
-      'online psikolog',
-      'psikoterapi',
-      'psikolog furkan manav',
-    ],
+    keywords: Array.from(
+      new Set([
+        ...customKeywords,
+        faq.title.toLowerCase(),
+        ...(faq.category ? [faq.category.toLowerCase()] : []),
+        'psikolog',
+        'ankara psikolog',
+        'çankaya psikolog',
+        'online psikolog',
+        'psikoterapi',
+        'psikolog furkan manav',
+      ])
+    ),
     alternates: { canonical: url },
     openGraph: {
       title: ogTitle,
@@ -130,6 +136,7 @@ export default async function FaqPage({ params }: { params: any }) {
         inLanguage: 'tr-TR',
         wordCount,
         articleSection: faq.category || 'Sıkça Sorulan Sorular',
+        keywords: Array.isArray(faq.keywords) && faq.keywords.length > 0 ? faq.keywords.join(', ') : undefined,
         datePublished: publishedIso,
         dateModified: modifiedIso,
         mainEntityOfPage: { '@type': 'WebPage', '@id': url },

@@ -34,7 +34,7 @@ export default async function SssPage() {
       {
         '@type': 'FAQPage',
         '@id': `${SITE_URL}/sss#faq`,
-        mainEntity: faqs.slice(0, 30).map((faq) => ({
+        mainEntity: faqs.slice(0, 50).map((faq) => ({
           '@type': 'Question',
           name: faq.title,
           acceptedAnswer: {

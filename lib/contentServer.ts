@@ -14,6 +14,7 @@ export interface ContentFaq {
   excerpt?: string;
   content: string;
   featuredImage?: string;
+  keywords?: string[];
 }
 
 export interface ContentArticle {

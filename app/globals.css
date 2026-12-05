@@ -7240,6 +7240,15 @@ body:has(.fx-guest-band) .app-toaster { bottom: 104px !important; }
   margin: 22px 0 8px;
   line-height: 1.35;
 }
+.yz-detail-content a {
+  color: #2b547e;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.yz-detail-content a:hover {
+  color: #091221;
+}
 
 .seo-author-card {
   display: flex;

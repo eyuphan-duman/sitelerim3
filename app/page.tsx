@@ -36,14 +36,16 @@ export const metadata: Metadata = {
 };
 
 const FEATURED_FAQ_GUIDES = [
+  { id: 'bunalimdayim-ne-yapmam-lazim', label: 'Bunalımdayım, Ne Yapmam Lazım?' },
+  { id: 'depresyon-nedir-nasil-cikilir', label: 'Depresyon Nedir, Nasıl Çıkılır?' },
+  { id: 'panik-atak-aninda-ne-yapilmali', label: 'Panik Atak Anında Ne Yapılmalı?' },
+  { id: 'kaygi-anksiyete-bozuklugu-belirtileri', label: 'Kaygı Bozukluğu Belirtileri' },
   { id: 'terapi-bagimlilik-yapar-mi', label: 'Terapi Bağımlılık Yapar mı?' },
   { id: 'psikologa-ne-zaman-gidilmeli', label: 'Psikoloğa Ne Zaman Gidilmeli?' },
-  { id: 'ilk-psikolog-gorusmesinde-ne-konusulur', label: 'İlk Görüşmede Ne Konuşulur?' },
+  { id: 'icimde-sebepsiz-bir-sikinti-var', label: 'İçimde Sebepsiz Bir Sıkıntı Var' },
+  { id: 'gece-uyuyamiyorum-zihnim-susmuyor', label: 'Gece Uyuyamıyorum, Zihnim Susmuyor' },
   { id: 'ankara-cankaya-psikolog-secimi', label: "Ankara Çankaya'da Psikolog Seçimi" },
   { id: 'online-psikolog-gorusmesi-nasil-yapilir', label: 'Online Psikolog Görüşmesi Etkili midir?' },
-  { id: 'psikolog-seans-suresi-ve-planlama', label: 'Seans Süresi ve Planlama' },
-  { id: 'varoluscu-psikoterapi-nedir', label: 'Varoluşçu Psikoterapi Nedir?' },
-  { id: 'psikanalitik-psikoterapi-nasil-uygulanir', label: 'Psikanalitik Psikoterapi Nasıl Uygulanır?' },
 ];
 
 export default async function HomePage() {

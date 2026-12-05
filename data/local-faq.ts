@@ -1,3 +1,5 @@
+import { SEO_EXTRA_FAQS } from './local-faq-seo';
+
 export interface FaqItem {
   id: string;
   title: string;
@@ -7,6 +9,7 @@ export interface FaqItem {
   excerpt: string;
   content: string;
   featuredImage?: string;
+  keywords?: string[];
 }
 
 export const LOCAL_FAQ: FaqItem[] = [
@@ -397,5 +400,6 @@ export const LOCAL_FAQ: FaqItem[] = [
 
 <h2>Verimli Bir Online Seans İçin Öneriler</h2>
 <p>Görüşme sırasında üçüncü kişilerin bulunmadığı sakin bir odada olmak, kulaklık kullanmak ve kesintisiz bir internet bağlantısı sağlamak seansın derinliğini ve mahremiyetini korur. Sürece başlamadan önce 15 dakikalık ücretsiz ön görüşme ile online formatı deneyimleyebilirsiniz.</p>`
-  }
+  },
+  ...SEO_EXTRA_FAQS
 ];
