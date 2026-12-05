@@ -121,7 +121,7 @@ export default function IletisimPage() {
   const infos = [
     { no: '01', icon: <Phone size={16} />, label: 'Telefon ve Doğrudan Arama', val: '+90 507 875 15 03', href: 'tel:+905078751503', source: 'contact_ledger_call' },
     { no: '02', icon: <Mail size={16} />, label: 'E-posta Adresi', val: 'pskfurkan.manav@gmail.com', href: 'mailto:pskfurkan.manav@gmail.com', source: 'contact_ledger_email' },
-    { no: '03', icon: <MapPin size={16} />, label: 'Yüz Yüze Görüşme Lokasyonu', val: 'Çankaya / Ankara', href: undefined, source: undefined },
+    { no: '03', icon: <MapPin size={16} />, label: 'Yüz Yüze Görüşme Lokasyonu', val: "Çankaya'da bulunan ofisimiz (Ankara)", href: undefined, source: undefined },
     { no: '04', icon: <Clock size={16} />, label: 'Çalışma Saatleri', val: 'Pazartesi – Cuma: 09:00 – 18:00\nCumartesi: 10:00 – 14:00', href: undefined, source: undefined },
   ];
 
@@ -141,7 +141,7 @@ export default function IletisimPage() {
             <div className="il-hero-copy">
               <h1 className="ed-hero-title">İletişim</h1>
               <p className="ed-hero-sub">
-                15 dakikalık ücretsiz ön görüşme planlamak veya Çankaya, Ankara yüz yüze ve online görüşmeler hakkında bilgi almak için hemen ulaşabilirsiniz.
+                15 dakikalık ücretsiz ön görüşme planlamak veya Çankaya&apos;da bulunan ofisimizde yüz yüze ve online görüşmeler hakkında bilgi almak için hemen ulaşabilirsiniz.
               </p>
             </div>
             <div className="il-hero-cta-group" aria-label="Hızlı İletişim Butonları">
@@ -301,7 +301,7 @@ export default function IletisimPage() {
                         className={`il-session-opt ${form.sessionType === 'yuz-yuze' ? 'is-active' : ''}`}
                       >
                         <MapPin size={15} strokeWidth={1.8} />
-                        <span>Yüz Yüze (Çankaya)</span>
+                        <span>Yüz Yüze (Çankaya Ofisimiz)</span>
                       </button>
                     </div>
                   </div>

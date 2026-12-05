@@ -15,7 +15,7 @@ export const CORE_FAQ_ITEMS: CoreFaqItem[] = [
   {
     question: "Ankara Çankaya'da psikolog görüşmeleri nasıl işler?",
     answer:
-      "Ankara Çankaya'da gerçekleştirilen yüz yüze yetişkin bireysel görüşmeleri, mesleki etik ilkeler ve tam gizlilik çerçevesinde 45 dakikalık seanslar halinde yürütülür. Görüşme sıklığı, danışanın ihtiyacına göre genellikle haftada bir veya iki kez olacak şekilde birlikte planlanır.",
+      "Çankaya'da bulunan ofisimizde gerçekleştirilen yüz yüze yetişkin bireysel görüşmeleri, mesleki etik ilkeler ve tam gizlilik çerçevesinde 45 dakikalık seanslar halinde yürütülür. Görüşme sıklığı, danışanın ihtiyacına göre genellikle haftada bir veya iki kez olacak şekilde birlikte planlanır.",
   },
   {
     question: 'Online görüşme ile yüz yüze görüşme arasında fark var mı?',

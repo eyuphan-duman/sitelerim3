@@ -88,8 +88,8 @@ const PROCESS_STEPS = [
   },
   {
     step: '2. Adım',
-    title: 'Size Uygun Plan (Online veya Çankaya Yüz Yüze)',
-    desc: 'Görüşme sıklığını, seans süresini (45 dakika) ve size en rahat gelen formatı birlikte belirleriz.',
+    title: "Size Uygun Plan (Online veya Çankaya'daki Ofisimizde Yüz Yüze)",
+    desc: "Görüşme sıklığını, seans süresini (45 dakika) ve size en rahat gelen formatı — online ya da Çankaya'da bulunan ofisimizde yüz yüze — birlikte belirleriz.",
     icon: Calendar,
   },
   {
@@ -324,7 +324,7 @@ export default function HomeClient() {
                   </li>
                   <li>
                     <MapPin size={15} strokeWidth={1.8} />
-                    <span>Çankaya, Ankara (Yüz Yüze) ve Online Görüşme</span>
+                    <span>Çankaya&apos;da bulunan ofisimizde yüz yüze ve online görüşme</span>
                   </li>
                   <li>
                     <Lock size={15} strokeWidth={1.8} />

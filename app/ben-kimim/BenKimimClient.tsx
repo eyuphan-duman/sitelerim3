@@ -69,7 +69,7 @@ const sessionSpecs = [
     no: '03',
     label: 'Çerçeve ve Gizlilik',
     title: 'Etik İlkeler',
-    val: 'Tüm görüşmeler (Çankaya ve Online) tam gizlilik esasına ve mesleki etik ilkelere bağlı kalarak yürütülür.',
+    val: "Tüm görüşmeler (Çankaya'da bulunan ofisimizde yüz yüze ve online) tam gizlilik esasına ve mesleki etik ilkelere bağlı kalarak yürütülür.",
   },
 ];
 
@@ -139,7 +139,7 @@ export default function BenKimimClient() {
                   </div>
                   <div>
                     <dt><MapPin size={14} /> Çalışma Biçimi</dt>
-                    <dd>Çankaya ve Online Görüşme</dd>
+                    <dd>Çankaya&apos;da bulunan ofisimizde yüz yüze ve online görüşme</dd>
                   </div>
                   <div>
                     <dt><Shield size={14} /> İlkeler</dt>

@@ -56,7 +56,7 @@ export default function HomePage() {
                 Sıkça Sorulan Sorular
               </h2>
               <p className="hm-sec-sub">
-                Ankara Çankaya yüz yüze görüşmeler, online psikolojik destek ve 15 dakikalık ücretsiz ön görüşme süreci hakkında temel bilgiler.
+                Çankaya&apos;da bulunan ofisimizde yüz yüze görüşmeler, online psikolojik destek ve 15 dakikalık ücretsiz ön görüşme süreci hakkında temel bilgiler.
               </p>
             </div>
             <Link href="/sss" className="hm-all-link">
