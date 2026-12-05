@@ -185,6 +185,11 @@ export default function VideolarimPage() {
       <header className="ed-hero">
         <div className="hx-grain" aria-hidden="true" />
         <div className="hm-wrap">
+          <nav className="ed-breadcrumb" aria-label="Sayfa yolu">
+            <Link href="/">Ana Sayfa</Link>
+            <ChevronRight size={13} aria-hidden="true" />
+            <span>Videolarım</span>
+          </nav>
           <div className="ed-hero-bar">
             <span className="ed-hero-eyebrow">Psikoloji · Psikanaliz · Kısa Kayıtlar</span>
             <span className="ed-hero-rule" aria-hidden="true" />

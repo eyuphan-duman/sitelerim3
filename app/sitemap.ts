@@ -26,6 +26,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route === '' ? 1.0 : (route === '/gizlilik' ? 0.3 : 0.8),
   }));
 
+  // 1b. İlçe ve Hizmet Odaklı Özgün SEO Sayfaları (Yüksek Öncelik)
+  const seoLandingRoutes = [
+    '/ankara-psikolog',
+    '/cankaya-psikolog',
+    '/online-psikolog',
+    '/varoluscu-psikanalitik-yaklasim',
+    '/kaygi-ve-iliski-destegi-ankara',
+  ].map((route) => ({
+    url: `${baseUrl}${route}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly' as const,
+    priority: 0.9,
+  }));
+
   // 2. Yerel Yazılar
   const localArticleRoutes = LOCAL_ARTICLES.map((article) => ({
     url: `${baseUrl}/yazilarim/${article.id}`,
@@ -96,7 +110,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   // Mükerrer (duplicate) URL'leri engellemek için filtreleme yapalım (yerel ile firestore çakışırsa)
-  const allRoutes = [...staticRoutes, ...localArticleRoutes, ...fbArticleRoutes, ...localFaqRoutes, ...fbFaqRoutes];
+  const allRoutes = [
+    ...staticRoutes,
+    ...seoLandingRoutes,
+    ...localArticleRoutes,
+    ...fbArticleRoutes,
+    ...localFaqRoutes,
+    ...fbFaqRoutes,
+  ];
   const uniqueRoutesMap = new Map<string, typeof allRoutes[0]>();
 
   for (const route of allRoutes) {

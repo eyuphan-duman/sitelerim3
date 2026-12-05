@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
 import { format } from 'date-fns';
 import { tr } from 'date-fns/locale';
-import { ArrowUpRight, HelpCircle, Plus, Search, X } from 'lucide-react';
+import { ArrowUpRight, ChevronRight, HelpCircle, Plus, Search, X } from 'lucide-react';
 
 const ADMIN_EMAILS = ['pskfurkan.manav@gmail.com', 'furkan@furkanmanav.com'];
 
@@ -86,6 +86,11 @@ export default function SssClient({ initialFaqs }: Props) {
       <header className="ed-hero">
         <div className="hx-grain" aria-hidden="true" />
         <div className="hm-wrap">
+          <nav className="ed-breadcrumb" aria-label="Sayfa yolu">
+            <Link href="/">Ana Sayfa</Link>
+            <ChevronRight size={13} aria-hidden="true" />
+            <span>Sıkça Sorulan Sorular</span>
+          </nav>
           <div className="ed-hero-bar">
             <span className="ed-hero-eyebrow">Psikoloji · Terapi Süreci · Sıkça Sorulanlar</span>
             <span className="ed-hero-rule" aria-hidden="true" />

@@ -118,7 +118,7 @@ export default async function ArticlePage({ params }: { params: any }) {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'BlogPosting',
+        '@type': ['Article', 'BlogPosting'],
         '@id': `${url}#article`,
         headline: article.title,
         description,

@@ -1,11 +1,11 @@
 import { Metadata } from 'next';
 import { jsonLdString } from '@/lib/sanitizeServer';
-import { buildContactPageSchema, buildPersonAndBusinessGraph, SITE_URL } from '@/lib/seoSchema';
+import { buildBreadcrumbSchema, buildContactPageSchema, SITE_URL } from '@/lib/seoSchema';
 
 export const metadata: Metadata = {
   title: 'İletişim ve Randevu',
   description:
-    "Psikolog Furkan Manav ile Ankara Çankaya'da yüz yüze veya online görüşme ve 15 dakikalık ücretsiz ön görüşme için telefon, WhatsApp ve iletişim formu.",
+    "Psikolog Furkan Manav ile Çankaya'da bulunan ofisimizde yüz yüze veya online görüşme ve 15 dakikalık ücretsiz ön görüşme için telefon, WhatsApp ve iletişim formu.",
   keywords: [
     'psikolog randevu ankara',
     'çankaya psikolog iletişim',
@@ -19,16 +19,27 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'İletişim ve Randevu | Psikolog Furkan Manav',
     description:
-      "Ankara Çankaya'da yüz yüze ve online yetişkin bireysel görüşme için 15 dakikalık ücretsiz ön görüşme planlayın.",
+      "Çankaya'da bulunan ofisimizde yüz yüze ve online yetişkin bireysel görüşme için 15 dakikalık ücretsiz ön görüşme planlayın.",
     url: `${SITE_URL}/iletisim`,
     type: 'website',
+    locale: 'tr_TR',
     images: [{ url: `${SITE_URL}/pskfurkanmanav.jpeg`, width: 1200, height: 630, alt: 'Psikolog Furkan Manav İletişim' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'İletişim ve Randevu | Psikolog Furkan Manav',
+    description:
+      "Çankaya'da bulunan ofisimizde yüz yüze ve online görüşme için 15 dakikalık ücretsiz ön görüşme planlayın.",
+    images: [`${SITE_URL}/pskfurkanmanav.jpeg`],
   },
 };
 
 export default function IletisimLayout({ children }: { children: React.ReactNode }) {
   const contactSchema = buildContactPageSchema();
-  const businessSchema = buildPersonAndBusinessGraph();
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: 'Ana Sayfa', path: '/' },
+    { name: 'İletişim', path: '/iletisim' },
+  ]);
 
   return (
     <>
@@ -38,7 +49,7 @@ export default function IletisimLayout({ children }: { children: React.ReactNode
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdString(businessSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbSchema) }}
       />
       {children}
     </>

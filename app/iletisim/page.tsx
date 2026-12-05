@@ -1,8 +1,9 @@
 'use client';
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
-import { MapPin, Phone, Mail, Clock, Send, CheckCircle, ArrowUpRight, Video } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, Send, CheckCircle, ArrowUpRight, ChevronRight, Video } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const InstagramIcon = () => (
@@ -131,6 +132,11 @@ export default function IletisimPage() {
       <header className="ed-hero il-hero">
         <div className="hx-grain" aria-hidden="true" />
         <div className="hm-wrap">
+          <nav className="ed-breadcrumb" aria-label="Sayfa yolu">
+            <Link href="/">Ana Sayfa</Link>
+            <ChevronRight size={13} aria-hidden="true" />
+            <span>İletişim</span>
+          </nav>
           <div className="ed-hero-bar">
             <span className="ed-hero-eyebrow">15 Dakikalık Ücretsiz Ön Görüşme · Yüz Yüze ve Online Görüşme</span>
             <span className="ed-hero-rule" aria-hidden="true" />

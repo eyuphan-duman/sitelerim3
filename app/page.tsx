@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import HomeClient from '@/components/HomeClient';
 import { jsonLdString } from '@/lib/sanitizeServer';
-import { buildFaqPageSchema, CORE_FAQ_ITEMS, SITE_URL } from '@/lib/seoSchema';
+import { buildFaqPageSchema, buildHeroVideoSchema, CORE_FAQ_ITEMS, SITE_URL } from '@/lib/seoSchema';
 import { getAllArticlesServer } from '@/lib/contentServer';
 
 export const revalidate = 300;
@@ -24,16 +24,23 @@ export const metadata: Metadata = {
     url: SITE_URL,
     type: 'website',
     locale: 'tr_TR',
-    images: [
-      {
-        url: `${SITE_URL}/pskfurkanmanav.jpeg`,
-        width: 1200,
-        height: 630,
-        alt: 'Psikolog Furkan Manav',
-      },
-    ],
-  },
-};
+      images: [
+        {
+          url: `${SITE_URL}/pskfurkanmanav.jpeg`,
+          width: 1200,
+          height: 630,
+          alt: 'Psikolog Furkan Manav',
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: 'Psikolog Furkan Manav | Ankara Çankaya ve Online Psikolojik Destek',
+      description:
+        "Çankaya'da bulunan ofisimizde yüz yüze ve online yetişkin bireysel psikolojik destek. 15 dakikalık ücretsiz ön görüşme planlayın.",
+      images: [`${SITE_URL}/pskfurkanmanav.jpeg`],
+    },
+  };
 
 const FEATURED_FAQ_GUIDES = [
   { id: 'bunalimdayim-ne-yapmam-lazim', label: 'Bunalımdayım, Ne Yapmam Lazım?' },
@@ -50,6 +57,7 @@ const FEATURED_FAQ_GUIDES = [
 
 export default async function HomePage() {
   const faqSchema = buildFaqPageSchema(CORE_FAQ_ITEMS);
+  const heroVideoSchema = buildHeroVideoSchema();
   const allArticles = await getAllArticlesServer();
   const initialArticles = allArticles.slice(0, 8);
 
@@ -58,6 +66,10 @@ export default async function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdString(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(heroVideoSchema) }}
       />
 
       <HomeClient initialArticles={initialArticles} />

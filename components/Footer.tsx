@@ -46,8 +46,8 @@ export default function Footer() {
     <footer style={{ background: '#091221' }} className="text-[#f4f7fb] border-t border-white/10">
       <div className="hm-wrap py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
-          {/* Brand - 4 columns */}
-          <div className="lg:col-span-4 flex flex-col justify-between">
+          {/* Brand - 3 columns */}
+          <div className="lg:col-span-3 flex flex-col justify-between">
             <div>
               <div className="mb-3">
                 <h3 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.4rem', fontWeight: 700, color: 'white', letterSpacing: '0.02em' }}>
@@ -125,8 +125,33 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Topluluk ve Hizmetler - 3 columns */}
-          <div className="lg:col-span-3">
+          {/* Çalışma Alanları ve Bölgeler - 2 columns */}
+          <div className="lg:col-span-2">
+            <h4 className="text-xs uppercase tracking-[0.16em] text-[#9ec0e6] font-semibold mb-5 pb-1 border-b border-white/10 inline-block">
+              Çalışma Alanları ve Bölgeler
+            </h4>
+            <ul className="space-y-3">
+              {[
+                { href: '/ankara-psikolog', label: 'Ankara Psikolog' },
+                { href: '/cankaya-psikolog', label: 'Çankaya Psikolog' },
+                { href: '/online-psikolog', label: 'Online Psikolog' },
+                { href: '/varoluscu-psikanalitik-yaklasim', label: 'Varoluşçu ve Psikanalitik Yaklaşım' },
+                { href: '/kaygi-ve-iliski-destegi-ankara', label: 'Kaygı ve İlişki Desteği' },
+              ].map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    className="text-white/80 hover:text-[#b8d0eb] hover:translate-x-1 inline-block transition-all text-sm"
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Topluluk ve Hizmetler - 2 columns */}
+          <div className="lg:col-span-2">
             <h4 className="text-xs uppercase tracking-[0.16em] text-[#9ec0e6] font-semibold mb-5 pb-1 border-b border-white/10 inline-block">
               Topluluk ve Destek
             </h4>

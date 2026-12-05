@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import Link from 'next/link';
-import { Heart, Clock, Shield, ArrowRight, ArrowUpRight, MapPin } from 'lucide-react';
+import { Heart, Clock, Shield, ArrowRight, ArrowUpRight, ChevronRight, MapPin } from 'lucide-react';
 
 const chapters = [
   {
@@ -80,6 +80,11 @@ export default function BenKimimClient() {
       <header className="ed-hero">
         <div className="hx-grain" aria-hidden="true" />
         <div className="hm-wrap">
+          <nav className="ed-breadcrumb" aria-label="Sayfa yolu">
+            <Link href="/">Ana Sayfa</Link>
+            <ChevronRight size={13} aria-hidden="true" />
+            <span>Hakkımda</span>
+          </nav>
           <div className="ed-hero-bar">
             <span className="ed-hero-eyebrow">Psikolog · Varoluşçu-Psikanalitik Psikoterapi</span>
             <span className="ed-hero-rule" aria-hidden="true" />

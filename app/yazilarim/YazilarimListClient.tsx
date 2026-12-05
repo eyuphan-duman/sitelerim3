@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
 import { format } from 'date-fns';
 import { tr } from 'date-fns/locale';
-import { ArrowUpRight, BookOpen, Plus, Search, X } from 'lucide-react';
+import { ArrowUpRight, BookOpen, ChevronRight, Plus, Search, X } from 'lucide-react';
 import { getArticleCoverImage } from '@/lib/articleCovers';
 
 const ADMIN_EMAILS = ['pskfurkan.manav@gmail.com', 'furkan@furkanmanav.com'];
@@ -91,6 +91,11 @@ export default function YazilarimListClient({ initialArticles }: Props) {
       <header className="ed-hero">
         <div className="hx-grain" aria-hidden="true" />
         <div className="hm-wrap">
+          <nav className="ed-breadcrumb" aria-label="Sayfa yolu">
+            <Link href="/">Ana Sayfa</Link>
+            <ChevronRight size={13} aria-hidden="true" />
+            <span>Yazılarım</span>
+          </nav>
           <div className="ed-hero-bar">
             <span className="ed-hero-eyebrow">Psikoloji · Psikanaliz · Varoluş</span>
             <span className="ed-hero-rule" aria-hidden="true" />

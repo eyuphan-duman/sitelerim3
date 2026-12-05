@@ -1,12 +1,12 @@
 import { Metadata } from 'next';
 import BenKimimClient from './BenKimimClient';
 import { jsonLdString } from '@/lib/sanitizeServer';
-import { buildPersonAndBusinessGraph, buildProfilePageSchema, SITE_URL } from '@/lib/seoSchema';
+import { buildBreadcrumbSchema, buildProfilePageSchema, SITE_URL } from '@/lib/seoSchema';
 
 export const metadata: Metadata = {
   title: 'Hakkımda',
   description:
-    "Psikolog Furkan Manav kimdir? Eğitimi, varoluşçu ve psikanalitik yaklaşımı, çalışma alanları ve Ankara Çankaya ile online görüşme süreci hakkında detaylı bilgi.",
+    "Psikolog Furkan Manav kimdir? Varoluşçu ve psikanalitik yaklaşımı, çalışma alanları ve Çankaya'da bulunan ofisimizde yüz yüze ile online görüşme süreci hakkında detaylı bilgi.",
   keywords: [
     'psikolog furkan manav',
     'furkan manav kimdir',
@@ -21,16 +21,27 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Hakkımda | Psikolog Furkan Manav',
     description:
-      "Psikolog Furkan Manav'ın eğitimi, varoluşçu ve psikanalitik yaklaşımı ve Ankara Çankaya ile online yetişkin bireysel görüşme süreci.",
+      "Psikolog Furkan Manav'ın varoluşçu ve psikanalitik yaklaşımı ve Ankara Çankaya ile online yetişkin bireysel görüşme süreci.",
     url: `${SITE_URL}/ben-kimim`,
     type: 'profile',
+    locale: 'tr_TR',
     images: [{ url: `${SITE_URL}/pskfurkanmanav.jpeg`, width: 1200, height: 630, alt: 'Psikolog Furkan Manav' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Hakkımda | Psikolog Furkan Manav',
+    description:
+      "Psikolog Furkan Manav'ın varoluşçu ve psikanalitik yaklaşımı ve yetişkin bireysel görüşme süreci.",
+    images: [`${SITE_URL}/pskfurkanmanav.jpeg`],
   },
 };
 
 export default function BenKimimPage() {
   const profileSchema = buildProfilePageSchema();
-  const personBusinessSchema = buildPersonAndBusinessGraph();
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: 'Ana Sayfa', path: '/' },
+    { name: 'Hakkımda', path: '/ben-kimim' },
+  ]);
 
   return (
     <>
@@ -40,7 +51,7 @@ export default function BenKimimPage() {
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdString(personBusinessSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbSchema) }}
       />
       <BenKimimClient />
     </>
