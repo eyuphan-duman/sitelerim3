@@ -15,9 +15,9 @@ import { format } from 'date-fns';
 import { tr } from 'date-fns/locale';
 import toast from 'react-hot-toast';
 import {
-  ArrowLeft, Calendar, Tag, Edit3, Trash2,
-  MessageSquare, Send, User, X, Check,
-  Share2, Link2, MessageCircle, Upload
+  ArrowLeft, ArrowUpRight, Calendar, ChevronRight, Clock, Tag, Edit3, Trash2,
+  MessageSquare, Send, User, UserCheck, X, Check,
+  Share2, Link2, MessageCircle, Phone, Upload
 } from 'lucide-react';
 import { LOCAL_ARTICLES } from '@/data/local-articles';
 import { getArticleCoverImage } from '@/lib/articleCovers';
@@ -30,12 +30,27 @@ const RichTextEditor = dynamic(() => import('@/components/RichTextEditor'), {
 const ADMIN_EMAILS = ['pskfurkan.manav@gmail.com', 'furkan@furkanmanav.com'];
 
 
+interface RelatedLink {
+  id: string;
+  title: string;
+  category?: string;
+}
+
 interface Props {
   id: string;
   initialArticle: any;
+  readingMinutes?: number;
+  relatedArticles?: RelatedLink[];
+  relatedFaqs?: RelatedLink[];
 }
 
-export default function ArticleDetailClient({ id, initialArticle }: Props) {
+export default function ArticleDetailClient({
+  id,
+  initialArticle,
+  readingMinutes = 3,
+  relatedArticles = [],
+  relatedFaqs = [],
+}: Props) {
   const { user } = useAuth();
   const router = useRouter();
   const isAdmin = ADMIN_EMAILS.includes(user?.email || '');
@@ -231,69 +246,112 @@ export default function ArticleDetailClient({ id, initialArticle }: Props) {
     );
   }
 
-  const dateStr = article.createdAt
-    ? format(new Date(article.createdAt), 'd MMMM yyyy', { locale: tr })
+  const dateStr = article.createdAt || article.date
+    ? format(new Date(article.createdAt || article.date), 'd MMMM yyyy', { locale: tr })
     : '';
+
+  const whatsappUrl = `https://wa.me/905078751503?text=${encodeURIComponent(
+    `Merhaba Furkan Bey, "${article.title}" yazınızı okudum. 15 dakikalık ücretsiz ön görüşme için bilgi almak istiyorum.`
+  )}`;
 
   // ── ARTICLE VIEW ──
   return (
     <div className="yz-detail-page">
       <div className="yz-detail-container">
+        {/* ── BREADCRUMB (SEO + KULLANICI YOLU) ── */}
+        <nav className="seo-breadcrumb" aria-label="Sayfa yolu">
+          <Link href="/">Ana Sayfa</Link>
+          <ChevronRight size={13} aria-hidden="true" />
+          <Link href="/yazilarim">Yazılarım</Link>
+          {article.category && (
+            <>
+              <ChevronRight size={13} aria-hidden="true" />
+              <span>{article.category}</span>
+            </>
+          )}
+        </nav>
+
         {/* ── BACK BUTTON ── */}
         <Link href="/yazilarim" className="yz-detail-back-minimal">
           <ArrowLeft size={16} /> Yazılara Dön
         </Link>
 
-        {/* ── HEADER ── */}
-        <header className="yz-detail-header-minimal">
-          <h1 className="yz-detail-title-minimal">{article.title}</h1>
-          
-          <div className="yz-detail-meta-minimal">
-            {article.category && (
+        <article>
+          {/* ── HEADER ── */}
+          <header className="yz-detail-header-minimal">
+            <h1 className="yz-detail-title-minimal">{article.title}</h1>
+            
+            <div className="yz-detail-meta-minimal">
+              <Link href="/ben-kimim" className="yz-detail-meta-item seo-author-inline">
+                <UserCheck size={14} /> Psikolog Furkan Manav
+              </Link>
+              {article.category && (
+                <span className="yz-detail-meta-item">
+                  <Tag size={14} /> {article.category}
+                </span>
+              )}
+              {dateStr && (
+                <span className="yz-detail-meta-item">
+                  <Calendar size={14} /> <time dateTime={article.createdAt || article.date}>{dateStr}</time>
+                </span>
+              )}
               <span className="yz-detail-meta-item">
-                <Tag size={14} /> {article.category}
+                <Clock size={14} /> {readingMinutes} dk okuma
               </span>
-            )}
-            {dateStr && (
-              <span className="yz-detail-meta-item">
-                <Calendar size={14} /> {dateStr}
-              </span>
-            )}
-          </div>
+            </div>
 
-          {/* Admin controls */}
-          {isAdmin && (
-            <div className="yz-detail-admin-bar-minimal">
-              <button onClick={() => {
-                if (LOCAL_ARTICLES.some(a => a.id === id)) {
-                  toast.error('Bu yazı yerel bir dosyadır ve buradan düzenlenemez.');
-                } else {
-                  setEditing(true);
-                }
-              }} className="yz-admin-edit-btn-min">
-                <Edit3 size={14} /> Düzenle
-              </button>
-              <button onClick={handleDelete} className="yz-admin-delete-btn-min">
-                <Trash2 size={14} /> Sil
-              </button>
+            {/* Admin controls */}
+            {isAdmin && (
+              <div className="yz-detail-admin-bar-minimal">
+                <button onClick={() => {
+                  if (LOCAL_ARTICLES.some(a => a.id === id)) {
+                    toast.error('Bu yazı yerel bir dosyadır ve buradan düzenlenemez.');
+                  } else {
+                    setEditing(true);
+                  }
+                }} className="yz-admin-edit-btn-min">
+                  <Edit3 size={14} /> Düzenle
+                </button>
+                <button onClick={handleDelete} className="yz-admin-delete-btn-min">
+                  <Trash2 size={14} /> Sil
+                </button>
+              </div>
+            )}
+          </header>
+
+          {/* ── COVER IMAGE ── */}
+          {getArticleCoverImage(article) && (
+            <div className="yz-detail-cover-minimal">
+              <img src={getArticleCoverImage(article)!} alt={article.title} />
             </div>
           )}
-        </header>
 
-        {/* ── COVER IMAGE ── */}
-        {getArticleCoverImage(article) && (
-          <div className="yz-detail-cover-minimal">
-            <img src={getArticleCoverImage(article)!} alt={article.title} />
+          {/* ── CONTENT ── */}
+          <div className="yz-detail-content-wrapper">
+            <div
+              className="yz-detail-content ql-editor-view"
+              dangerouslySetInnerHTML={{ __html: safeHtml(article.content || '') }}
+            />
           </div>
-        )}
+        </article>
 
-        {/* ── CONTENT ── */}
-        <div className="yz-detail-content-wrapper">
-          <div
-            className="yz-detail-content ql-editor-view"
-            dangerouslySetInnerHTML={{ __html: safeHtml(article.content || '') }}
+        {/* ── YAZAR / E-E-A-T BİLGİ KARTI ── */}
+        <aside className="seo-author-card" aria-label="Yazar Bilgisi">
+          <img
+            src="/pskfurkanmanav.jpeg"
+            alt="Psikolog Furkan Manav"
+            className="seo-author-avatar"
           />
-        </div>
+          <div className="seo-author-body">
+            <span className="seo-author-eyebrow">Yazar</span>
+            <h2 className="seo-author-name">
+              <Link href="/ben-kimim">Psikolog Furkan Manav</Link>
+            </h2>
+            <p className="seo-author-bio">
+              Varoluşçu ve psikanalitik yaklaşımla, Çankaya&apos;da bulunan ofisimizde yüz yüze ve tüm Türkiye ile yurt dışına online yetişkin bireysel görüşmeler yürütmektedir.
+            </p>
+          </div>
+        </aside>
 
         {/* ── SHARE BUTTONS ── */}
         <div className="yz-detail-share-bar">
@@ -328,6 +386,76 @@ export default function ArticleDetailClient({ id, initialArticle }: Props) {
             </button>
           </div>
         </div>
+
+        {/* ── DÖNÜŞÜM ODAKLI İLETİŞİM BLOĞU ── */}
+        <section className="seo-consult-cta" aria-label="Ön Görüşme ve İletişim">
+          <span className="seo-consult-eyebrow">Çankaya&apos;da Bulunan Ofisimizde Yüz Yüze ve Online</span>
+          <h2 className="seo-consult-title">Bu Konuda Bireysel Görüşme Planlamak İster misiniz?</h2>
+          <p className="seo-consult-desc">
+            Karar vermeden önce 15 dakikalık ücretsiz ön görüşmede kısaca tanışabilir, sürecin size uygun olup olmadığına birlikte bakabiliriz.
+          </p>
+          <div className="seo-consult-actions">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-source="article_detail_whatsapp"
+              className="seo-cta-wa"
+            >
+              <MessageCircle size={17} />
+              <span>WhatsApp&apos;tan Yaz — 15 Dk Ön Görüşme</span>
+            </a>
+            <a
+              href="tel:+905078751503"
+              data-track-source="article_detail_call"
+              className="seo-cta-call"
+            >
+              <Phone size={16} />
+              <span>Hemen Ara · 0507 875 15 03</span>
+            </a>
+          </div>
+        </section>
+
+        {/* ── İLGİLİ YAZILAR VE SIKÇA SORULAN SORULAR (İÇ BAĞLANTI AĞI) ── */}
+        {(relatedArticles.length > 0 || relatedFaqs.length > 0) && (
+          <section className="seo-related-section" aria-label="İlgili Kaynaklar">
+            {relatedArticles.length > 0 && (
+              <div className="seo-related-group">
+                <div className="seo-related-head">
+                  <h2>İlgili Yazılar</h2>
+                  <Link href="/yazilarim">Tüm Yazılar</Link>
+                </div>
+                <div className="seo-related-grid">
+                  {relatedArticles.map((item) => (
+                    <Link key={item.id} href={`/yazilarim/${item.id}`} className="seo-related-card">
+                      {item.category && <span className="seo-related-cat">{item.category}</span>}
+                      <span className="seo-related-title">{item.title}</span>
+                      <ArrowUpRight size={15} className="seo-related-arrow" aria-hidden="true" />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {relatedFaqs.length > 0 && (
+              <div className="seo-related-group">
+                <div className="seo-related-head">
+                  <h2>Sıkça Sorulan Sorular</h2>
+                  <Link href="/sss">Tüm Sorular</Link>
+                </div>
+                <div className="seo-related-grid">
+                  {relatedFaqs.map((item) => (
+                    <Link key={item.id} href={`/sss/${item.id}`} className="seo-related-card">
+                      {item.category && <span className="seo-related-cat">{item.category}</span>}
+                      <span className="seo-related-title">{item.title}</span>
+                      <ArrowUpRight size={15} className="seo-related-arrow" aria-hidden="true" />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+          </section>
+        )}
 
         {/* ── COMMENTS ── */}
         <section className="yz-comments-minimal">

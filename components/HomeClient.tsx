@@ -107,11 +107,15 @@ const WhatsAppIcon = () => (
   </svg>
 );
 
-export default function HomeClient() {
-  const [latestArticles, setLatestArticles] = useState<any[]>([]);
+interface HomeClientProps {
+  initialArticles?: any[];
+}
+
+export default function HomeClient({ initialArticles = [] }: HomeClientProps) {
+  const [latestArticles, setLatestArticles] = useState<any[]>(initialArticles);
   const articlesCarouselRef = useRef<HTMLDivElement>(null);
   const [dailyQuote, setDailyQuote] = useState(QUOTES[0]);
-  const [randomVideos, setRandomVideos] = useState<any[]>([]);
+  const [randomVideos, setRandomVideos] = useState<any[]>(() => YOUTUBE_SHORTS.slice(0, 4));
   const [forumPosts, setForumPosts] = useState<any[]>([]);
 
   // Kapak içeriği (yönetim panelinden düzenlenir)

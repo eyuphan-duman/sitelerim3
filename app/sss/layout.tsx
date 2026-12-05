@@ -1,26 +1,20 @@
 import { Metadata } from 'next';
-import { jsonLdString } from '@/lib/sanitizeServer';
-import { buildFaqPageSchema, CORE_FAQ_ITEMS, SITE_URL } from '@/lib/seoSchema';
-import { LOCAL_FAQ } from '@/data/local-faq';
-
-const stripHtml = (html: string) =>
-  html
-    .replace(/<[^>]*>?/gm, ' ')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+import { SITE_URL } from '@/lib/seoSchema';
 
 export const metadata: Metadata = {
   title: 'Sıkça Sorulan Sorular',
   description:
-    'Psikoterapi süreci, psikolog seçimi, seans süreleri, kaygı, depresyon, online görüşme, varoluşçu yaklaşım ve etik kurallar hakkında sıkça sorulan soruların yanıtları.',
+    'Psikoterapi süreci, psikolog seçimi, seans süreleri, kaygı, depresyon, online görüşme, varoluşçu ve psikanalitik yaklaşım hakkında sıkça sorulan soruların açık yanıtları.',
   keywords: [
     'psikolog sıkça sorulan sorular',
     'terapi hakkında sorular',
+    'terapi bağımlılık yapar mı',
+    'psikoloğa ne zaman gidilmeli',
     'online psikolog',
     'psikoterapi süresi',
     'varoluşçu psikoterapi',
     'ankara psikolog',
+    'çankaya psikolog',
     'psikolog furkan manav sss',
   ],
   alternates: {
@@ -31,6 +25,7 @@ export const metadata: Metadata = {
     description: 'Psikolojik destek ve görüşme süreci hakkında en çok merak edilen sorular ve net yanıtları.',
     url: `${SITE_URL}/sss`,
     type: 'website',
+    locale: 'tr_TR',
     images: [
       {
         url: `${SITE_URL}/pskfurkanmanav.jpeg`,
@@ -49,19 +44,5 @@ export const metadata: Metadata = {
 };
 
 export default function SssLayout({ children }: { children: React.ReactNode }) {
-  const extraFaqItems = LOCAL_FAQ.slice(0, 15).map((item) => ({
-    question: item.title,
-    answer: item.excerpt || stripHtml(item.content || '').slice(0, 400),
-  }));
-  const faqSchema = buildFaqPageSchema([...CORE_FAQ_ITEMS, ...extraFaqItems]);
-
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdString(faqSchema) }}
-      />
-      {children}
-    </>
-  );
+  return <>{children}</>;
 }

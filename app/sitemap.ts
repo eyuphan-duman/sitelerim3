@@ -4,6 +4,8 @@ import { db } from '@/lib/firebase';
 import { LOCAL_ARTICLES } from '@/data/local-articles';
 import { LOCAL_FAQ } from '@/data/local-faq';
 
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://pskfurkanmanav.com';
 

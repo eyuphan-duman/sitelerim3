@@ -4,20 +4,26 @@ import { ArrowUpRight } from 'lucide-react';
 import HomeClient from '@/components/HomeClient';
 import { jsonLdString } from '@/lib/sanitizeServer';
 import { buildFaqPageSchema, CORE_FAQ_ITEMS, SITE_URL } from '@/lib/seoSchema';
+import { getAllArticlesServer } from '@/lib/contentServer';
+
+export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: 'Psikolog Furkan Manav | Ankara Çankaya ve Online Psikolojik Destek',
+  title: {
+    absolute: 'Psikolog Furkan Manav | Ankara Çankaya ve Online Psikolojik Destek',
+  },
   description:
-    "Psikolog Furkan Manav ile Ankara Çankaya'da yüz yüze ve tüm Türkiye'ye online yetişkin bireysel psikolojik destek. Varoluşçu ve psikanalitik yaklaşım, 15 dakikalık ücretsiz ön görüşme.",
+    "Psikolog Furkan Manav ile Ankara Çankaya'da bulunan ofisimizde yüz yüze ve tüm Türkiye'ye online yetişkin bireysel psikolojik destek. Varoluşçu ve psikanalitik yaklaşım, 15 dakikalık ücretsiz ön görüşme.",
   alternates: {
     canonical: SITE_URL,
   },
   openGraph: {
     title: 'Psikolog Furkan Manav | Ankara Çankaya ve Online Psikolojik Destek',
     description:
-      "Ankara Çankaya'da yüz yüze ve online yetişkin bireysel psikolojik destek. 15 dakikalık ücretsiz ön görüşme planlayın.",
+      "Çankaya'da bulunan ofisimizde yüz yüze ve online yetişkin bireysel psikolojik destek. 15 dakikalık ücretsiz ön görüşme planlayın.",
     url: SITE_URL,
     type: 'website',
+    locale: 'tr_TR',
     images: [
       {
         url: `${SITE_URL}/pskfurkanmanav.jpeg`,
@@ -29,8 +35,21 @@ export const metadata: Metadata = {
   },
 };
 
-export default function HomePage() {
+const FEATURED_FAQ_GUIDES = [
+  { id: 'terapi-bagimlilik-yapar-mi', label: 'Terapi Bağımlılık Yapar mı?' },
+  { id: 'psikologa-ne-zaman-gidilmeli', label: 'Psikoloğa Ne Zaman Gidilmeli?' },
+  { id: 'ilk-psikolog-gorusmesinde-ne-konusulur', label: 'İlk Görüşmede Ne Konuşulur?' },
+  { id: 'ankara-cankaya-psikolog-secimi', label: "Ankara Çankaya'da Psikolog Seçimi" },
+  { id: 'online-psikolog-gorusmesi-nasil-yapilir', label: 'Online Psikolog Görüşmesi Etkili midir?' },
+  { id: 'psikolog-seans-suresi-ve-planlama', label: 'Seans Süresi ve Planlama' },
+  { id: 'varoluscu-psikoterapi-nedir', label: 'Varoluşçu Psikoterapi Nedir?' },
+  { id: 'psikanalitik-psikoterapi-nasil-uygulanir', label: 'Psikanalitik Psikoterapi Nasıl Uygulanır?' },
+];
+
+export default async function HomePage() {
   const faqSchema = buildFaqPageSchema(CORE_FAQ_ITEMS);
+  const allArticles = await getAllArticlesServer();
+  const initialArticles = allArticles.slice(0, 8);
 
   return (
     <>
@@ -39,9 +58,9 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: jsonLdString(faqSchema) }}
       />
 
-      <HomeClient />
+      <HomeClient initialArticles={initialArticles} />
 
-      {/* ══════════════════ SSR SIKÇA SORULAN SORULAR (GEO / AI SEO) ══════════════════ */}
+      {/* ══════════════════ SSR SIKÇA SORULAN SORULAR (GEO / ORGANİK SEO) ══════════════════ */}
       <section className="hm-section hm-faq" aria-labelledby="home-faq-title">
         <div className="hm-wrap">
           <div className="hm-sec-bar">
@@ -72,6 +91,19 @@ export default function HomePage() {
                 <p className="hm-faq-a">{item.answer}</p>
               </article>
             ))}
+          </div>
+
+          {/* Öne Çıkan Detaylı SSS Rehberleri (Güçlü İç Bağlantı Ağı) */}
+          <div className="hm-faq-guides">
+            <span className="hm-faq-guides-label">En Çok Merak Edilen Konular</span>
+            <div className="hm-faq-guides-list">
+              {FEATURED_FAQ_GUIDES.map((guide) => (
+                <Link key={guide.id} href={`/sss/${guide.id}`} className="hm-faq-guide-link">
+                  <span>{guide.label}</span>
+                  <ArrowUpRight size={14} strokeWidth={1.7} aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
