@@ -5,7 +5,6 @@
 ## Temel Bilgiler
 
 - **İsim ve Unvan:** Psikolog Furkan Manav
-- **Eğitim:** Bülent Ecevit Üniversitesi Psikoloji Bölümü (Onur Derecesi)
 - **Yaklaşım:** Varoluşçu ve Psikanalitik Yaklaşım
 - **Konum:** Çankaya, Ankara, Türkiye
 - **Görüşme Biçimleri:** Yüz yüze görüşmeler Ankara Çankaya'da, online görüşmeler tüm Türkiye ve yurt dışından görüntülü olarak yapılır.

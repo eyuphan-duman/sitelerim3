@@ -53,10 +53,6 @@ export function buildPersonAndBusinessGraph() {
         image: `${SITE_URL}/pskfurkanmanav.jpeg`,
         telephone: '+905078751503',
         email: 'pskfurkan.manav@gmail.com',
-        alumniOf: {
-          '@type': 'CollegeOrUniversity',
-          name: 'Bülent Ecevit Üniversitesi',
-        },
         knowsAbout: [
           'Bireysel Psikolojik Destek',
           'Online Psikolog Görüşmesi',

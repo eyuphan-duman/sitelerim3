@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import Link from 'next/link';
-import { GraduationCap, Heart, Clock, Shield, ArrowRight, ArrowUpRight, MapPin } from 'lucide-react';
+import { Heart, Clock, Shield, ArrowRight, ArrowUpRight, MapPin } from 'lucide-react';
 
 const chapters = [
   {
@@ -37,7 +37,7 @@ const chapters = [
     eyebrow: 'Akademik ve Klinik Geçmiş',
     title: 'Eğitim ve Deneyim',
     paragraphs: [
-      'Lisans eğitimimi Bülent Ecevit Üniversitesi Psikoloji Bölümü’nde onur derecesiyle tamamladım. Akademik temelimi, insanın derindeki anlam arayışına ve ruhsal yapısına temas eden Varoluşçu-Psikanalitik Psikoterapi alanındaki uzmanlaşma eğitimleriyle derinleştirdim.',
+      'Psikoloji lisans eğitimimi tamamladıktan sonra akademik temelimi, insanın derindeki anlam arayışına ve ruhsal yapısına temas eden Varoluşçu-Psikanalitik Psikoterapi alanındaki eğitimlerle derinleştirdim.',
       'Klinik deneyimimi pratiğimde edindiğim tecrübelerle zenginleştirirken; etik ilkeler gereği ve mesleki derinliğimi korumak adına süpervizyon süreçlerime düzenli olarak devam etmekteyim. Benim için terapi, sadece bir teknik uygulama değil, sürekli devam eden bir öğrenme ve karşılaşma halidir.',
     ],
   },
@@ -129,10 +129,6 @@ export default function BenKimimClient() {
                 </div>
 
                 <dl className="bk-credentials">
-                  <div>
-                    <dt><GraduationCap size={14} /> Eğitim</dt>
-                    <dd>Bülent Ecevit Üniversitesi Psikoloji (Onur Derecesi)</dd>
-                  </div>
                   <div>
                     <dt><Heart size={14} /> Yönelim</dt>
                     <dd>Varoluşçu-Psikanalitik Psikoterapi</dd>

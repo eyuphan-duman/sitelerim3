@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Heart, MessageCircle, ChevronLeft, ChevronRight, CheckCircle2, Phone, MapPin, Volume2, VolumeX, GraduationCap, Lock, Clock, Calendar, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Heart, MessageCircle, ChevronLeft, ChevronRight, CheckCircle2, Phone, MapPin, Volume2, VolumeX, Lock, Clock, Calendar, ShieldCheck } from 'lucide-react';
 import { collection, query, orderBy, limit, getDocs, getDoc, doc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { format } from 'date-fns';
@@ -319,8 +319,8 @@ export default function HomeClient() {
 
                 <ul className="hx-trust-badges" aria-label="Temel Bilgiler">
                   <li>
-                    <GraduationCap size={15} strokeWidth={1.8} />
-                    <span>Bülent Ecevit Üniversitesi Psikoloji Lisans (Onur Derecesi) · Varoluşçu ve Psikanalitik Yaklaşım</span>
+                    <Heart size={15} strokeWidth={1.8} />
+                    <span>Varoluşçu ve Psikanalitik Yaklaşım</span>
                   </li>
                   <li>
                     <MapPin size={15} strokeWidth={1.8} />
