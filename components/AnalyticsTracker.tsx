@@ -1,25 +1,13 @@
 'use client';
 
 import { useEffect, Suspense } from 'react';
-import { usePathname, useSearchParams } from 'next/navigation';
+
+// Sayfa görüntüleme burada GÖNDERİLMEZ: ilk açılışta gtag('config') otomatik
+// page_view gönderir, site içi geçişlerde ise GA4 Geliştirilmiş Ölçüm'ün
+// "tarama geçmişine göre sayfa değişiklikleri" ayarı gönderir. Buradan ayrıca
+// göndermek her sayfayı iki kez saydırıyordu.
 
 function AnalyticsTrackerInner() {
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-
-  // Route change tracking (Virtual Pageview for Next.js App Router)
-  useEffect(() => {
-    if (typeof window === 'undefined' || !(window as any).gtag) return;
-
-    const url = pathname + (searchParams?.toString() ? `?${searchParams.toString()}` : '');
-
-    (window as any).gtag('event', 'page_view', {
-      page_path: url,
-      page_location: window.location.href,
-      page_title: document.title,
-    });
-  }, [pathname, searchParams]);
-
   // Global, de-duplicated GA4 + Google Ads click tracking for Phone, WhatsApp, and Email
   useEffect(() => {
     if (typeof window === 'undefined') return;
