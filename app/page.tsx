@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import HomeClient from '@/components/HomeClient';
+import './home.css';
 import { jsonLdString } from '@/lib/sanitizeServer';
 import { buildFaqPageSchema, buildHeroVideoSchema, CORE_FAQ_ITEMS, SITE_URL } from '@/lib/seoSchema';
 import { getAllArticlesServer } from '@/lib/contentServer';
@@ -75,46 +76,43 @@ export default async function HomePage() {
       <HomeClient initialArticles={initialArticles} />
 
       {/* ══════════════════ SSR SIKÇA SORULAN SORULAR (GEO / ORGANİK SEO) ══════════════════ */}
-      <section className="hm-section hm-faq" aria-labelledby="home-faq-title">
-        <div className="hm-wrap">
-          <div className="hm-sec-bar">
-            <span className="hm-sec-label">Görüşme Süreci ve Bilgiler</span>
-            <span className="hm-sec-rule" aria-hidden="true" />
-            <span className="hm-sec-meta">Çankaya, Ankara · Online</span>
-          </div>
-
-          <div className="hm-header-row">
+      <section className="fm-band fm-faq" aria-labelledby="home-faq-title">
+        <div className="fm-wrap">
+          <header className="fm-band-head">
             <div>
-              <h2 id="home-faq-title" className="hm-sec-title">
+              <span className="fm-kicker">Görüşme Süreci ve Bilgiler · Çankaya, Ankara · Online</span>
+              <h2 id="home-faq-title" className="fm-band-title">
                 Sıkça Sorulan Sorular
               </h2>
-              <p className="hm-sec-sub">
+              <p className="fm-band-sub">
                 Çankaya&apos;da bulunan ofisimizde yüz yüze görüşmeler, online psikolojik destek ve 15 dakikalık ücretsiz ön görüşme süreci hakkında temel bilgiler.
               </p>
             </div>
-            <Link href="/sss" className="hm-all-link">
-              <span>Tüm Soruları İncele</span>
-              <ArrowUpRight size={15} strokeWidth={1.6} />
-            </Link>
-          </div>
+            <div className="fm-band-ctrl">
+              <Link href="/sss" className="fm-link">
+                <span>Tüm Soruları İncele</span>
+                <ArrowUpRight size={14} />
+              </Link>
+            </div>
+          </header>
 
-          <div className="hm-faq-grid">
+          <div className="fm-faq-grid">
             {CORE_FAQ_ITEMS.map((item) => (
-              <article key={item.question} className="hm-faq-item">
-                <h3 className="hm-faq-q">{item.question}</h3>
-                <p className="hm-faq-a">{item.answer}</p>
+              <article key={item.question} className="fm-faq-item">
+                <h3 className="fm-faq-q">{item.question}</h3>
+                <p className="fm-faq-a">{item.answer}</p>
               </article>
             ))}
           </div>
 
           {/* Öne Çıkan Detaylı SSS Rehberleri (Güçlü İç Bağlantı Ağı) */}
-          <div className="hm-faq-guides">
-            <span className="hm-faq-guides-label">En Çok Merak Edilen Konular</span>
-            <div className="hm-faq-guides-list">
+          <div className="fm-guides">
+            <span className="fm-group-label">En çok merak edilen konular</span>
+            <div className="fm-chips">
               {FEATURED_FAQ_GUIDES.map((guide) => (
-                <Link key={guide.id} href={`/sss/${guide.id}`} className="hm-faq-guide-link">
+                <Link key={guide.id} href={`/sss/${guide.id}`} className="fm-chip">
                   <span>{guide.label}</span>
-                  <ArrowUpRight size={14} strokeWidth={1.7} aria-hidden="true" />
+                  <ArrowUpRight size={14} strokeWidth={1.8} aria-hidden="true" />
                 </Link>
               ))}
             </div>
