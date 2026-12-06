@@ -19,7 +19,7 @@ export default async function Page({ params }: Props) {
   const resolvedParams = await params;
   const username = decodeURIComponent(resolvedParams.username || '');
   return (
-    <Suspense fallback={<div style={{ minHeight: '100vh', background: '#f8fafc', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#64748b' }}>Yükleniyor...</div>}>
+    <Suspense fallback={<div aria-busy="true" style={{ minHeight: '100vh', background: '#f8fafc' }} />}>
       <ProfilClient username={username} />
     </Suspense>
   );
