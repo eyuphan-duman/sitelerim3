@@ -5,6 +5,15 @@
    fotoğrafının kobalt mavisinden gelir.
    ══════════════════════════════════════════════════════════════ */
 
+/* Ana sayfa açık zeminli: üst menü her durumda opak koyu lacivert.
+   Sınıfa (navbar-transparent / navbar-scrolled) bağlı değil, böylece
+   sunucu-istemci sınıf farkından etkilenmez. */
+body:has(.fm-home) .navbar {
+  background: #0d1522;
+  border-bottom: 1px solid rgba(184, 208, 235, 0.14);
+  box-shadow: 0 2px 18px rgba(9, 18, 34, 0.18);
+}
+
 .fm-home,
 .fm-faq {
   --fm-ink: #0b1530;
@@ -530,6 +539,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 44px;
   padding: 9px 13px;
   border: 1px solid var(--fm-line-2);
   border-radius: 999px;
@@ -610,7 +620,7 @@
 .fm-fee strong { font-size: 0.95rem; color: var(--fm-ink); }
 .fm-fee p { margin-top: 2px; color: var(--fm-muted); font-size: 0.86rem; line-height: 1.5; }
 .fm-fee-actions { display: flex; gap: 8px; flex-shrink: 0; }
-.fm-fee-actions .fm-btn { min-height: 42px; padding: 0 14px; font-size: 0.88rem; }
+.fm-fee-actions .fm-btn { min-height: 44px; padding: 0 14px; font-size: 0.88rem; }
 
 .fm-process { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
 .fm-process li {

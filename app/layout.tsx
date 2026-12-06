@@ -12,7 +12,6 @@ import AppToaster from "@/components/AppToaster";
 import Script from "next/script";
 import SwipeBackNavigation from "@/components/SwipeBackNavigation";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
-import SiteIntroLoader from "@/components/SiteIntroLoader";
 import { Inter, Playfair_Display, Crimson_Text, Montserrat } from "next/font/google";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -120,7 +119,6 @@ export default function RootLayout({
     <html lang="tr" className={`${inter.variable} ${playfair.variable} ${crimson.variable} ${montserrat.variable}`}>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-        <link rel="preload" as="image" href="/hero-bg.jpg" fetchPriority="high" />
         <link rel="preconnect" href="https://firestore.googleapis.com" />
         <link rel="dns-prefetch" href="https://firestore.googleapis.com" />
         <link rel="preconnect" href="https://img.youtube.com" />
@@ -154,7 +152,6 @@ export default function RootLayout({
         </Script>
         <AuthProvider>
           <SearchProvider>
-            <SiteIntroLoader />
             <AnalyticsTracker />
             <GlobalSearchModal />
 
