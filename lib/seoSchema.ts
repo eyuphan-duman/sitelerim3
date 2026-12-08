@@ -1,3 +1,5 @@
+import { OFFICE_MAPS_URL } from './office';
+
 export const SITE_URL = 'https://pskfurkanmanav.com';
 
 export const SAME_AS_LINKS = [
@@ -198,9 +200,12 @@ export function buildServiceSchema(params: {
         '@type': 'ServiceChannel',
         serviceLocation: {
           '@type': 'Place',
-          name: "Çankaya'da bulunan ofisimiz, Ankara",
+          name: 'Kiron Psikolojik Danışmanlık Merkezi, Çankaya/Ankara',
+          hasMap: OFFICE_MAPS_URL,
           address: {
             '@type': 'PostalAddress',
+            streetAddress: 'Çukurambar, Öğretmenler Cd. Kardelen Apartmanı D:5/5',
+            postalCode: '06530',
             addressLocality: 'Çankaya',
             addressRegion: 'Ankara',
             addressCountry: 'TR',
@@ -262,10 +267,13 @@ export function buildPersonAndBusinessGraph() {
         email: 'pskfurkan.manav@gmail.com',
         address: {
           '@type': 'PostalAddress',
+          streetAddress: 'Çukurambar, Öğretmenler Cd. Kardelen Apartmanı D:5/5',
+          postalCode: '06530',
           addressLocality: 'Çankaya',
           addressRegion: 'Ankara',
           addressCountry: 'TR',
         },
+        hasMap: OFFICE_MAPS_URL,
         areaServed: [
           { '@type': 'AdministrativeArea', name: 'Çankaya' },
           { '@type': 'City', name: 'Ankara' },

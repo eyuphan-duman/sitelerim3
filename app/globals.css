@@ -3718,6 +3718,34 @@ body {
   color: var(--ed-brass);
 }
 
+.il-map {
+  margin-top: 16px;
+  background: #ffffff;
+  border: 1px solid var(--ed-line);
+}
+.il-map iframe {
+  display: block;
+  width: 100%;
+  height: 260px;
+  border: 0;
+}
+.il-map-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-top: 1px solid var(--ed-line);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ed-ink);
+  text-decoration: none;
+}
+.il-map-link:hover {
+  color: var(--ed-brass);
+}
+
 .il-social-box {
   padding: 22px 24px;
   background: #ffffff;

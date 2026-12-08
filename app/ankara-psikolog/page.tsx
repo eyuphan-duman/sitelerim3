@@ -104,7 +104,7 @@ export default function AnkaraPsikologPage() {
         {
           question: "Ankara'da yüz yüze görüşmeler nerede yapılmaktadır?",
           answer:
-            "Yüz yüze yetişkin bireysel görüşmeleri Ankara Çankaya'da bulunan ofisimizde, önceden randevu oluşturularak gerçekleştirilir. Randevu planlaması sırasında ulaşım ve konum ayrıntıları doğrudan paylaşılır.",
+            "Yüz yüze yetişkin bireysel görüşmeleri Ankara Çankaya'da bulunan ofisimizde, önceden randevu oluşturularak gerçekleştirilir. Ofis adresi: Kiron Psikolojik Danışmanlık Merkezi, Çukurambar, Öğretmenler Cd. Kardelen Apartmanı D:5/5, 06530 Çankaya/Ankara.",
         },
         {
           question: "Ankara'nın diğer ilçelerinden online görüşmeye katılabilir miyim?",

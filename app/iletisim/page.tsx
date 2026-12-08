@@ -5,6 +5,7 @@ import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle, ArrowUpRight, ChevronRight, Video } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { OFFICE_NAME, OFFICE_ADDRESS, OFFICE_MAPS_URL, OFFICE_MAPS_EMBED_URL } from '@/lib/office';
 
 const InstagramIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -122,7 +123,8 @@ export default function IletisimPage() {
   const infos = [
     { no: '01', icon: <Phone size={16} />, label: 'Telefon ve Doğrudan Arama', val: '+90 507 875 15 03', href: 'tel:+905078751503', source: 'contact_ledger_call' },
     { no: '02', icon: <Mail size={16} />, label: 'E-posta Adresi', val: 'pskfurkan.manav@gmail.com', href: 'mailto:pskfurkan.manav@gmail.com', source: 'contact_ledger_email' },
-    { no: '03', icon: <MapPin size={16} />, label: 'Yüz Yüze Görüşme Lokasyonu', val: "Çankaya'da bulunan ofisimiz (Ankara)", href: undefined, source: undefined },
+    { no: '03', icon: <MapPin size={16} />, label: 'Yüz Yüze Görüşme Lokasyonu', val: `${OFFICE_NAME}
+${OFFICE_ADDRESS}`, href: OFFICE_MAPS_URL, source: 'contact_ledger_map' },
     { no: '04', icon: <Clock size={16} />, label: 'Çalışma Saatleri', val: 'Pazartesi – Cuma: 09:00 – 18:00\nCumartesi: 10:00 – 14:00', href: undefined, source: undefined },
   ];
 
@@ -226,6 +228,7 @@ export default function IletisimPage() {
                     {item.href ? (
                       <a
                         href={item.href}
+                        {...(item.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                         data-track-source={item.source}
                         className="il-ledger-val is-link"
                       >
@@ -237,6 +240,19 @@ export default function IletisimPage() {
                   </div>
                 </div>
               ))}
+            </div>
+
+            <div className="il-map">
+              <iframe
+                src={OFFICE_MAPS_EMBED_URL}
+                title={`${OFFICE_NAME} konumu`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+              <a href={OFFICE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="il-map-link" data-track-source="contact_map_directions">
+                <MapPin size={15} /> Google Haritalar&apos;da aç / Yol tarifi al
+              </a>
             </div>
 
             <div className="il-social-box">

@@ -15,6 +15,7 @@ import { getArticleCoverImage } from '@/lib/articleCovers';
 import { QUOTES } from '@/data/quotes';
 import { DEFAULT_HERO_SETTINGS, DEFAULT_HERO_WHATSAPP_URL, HeroSettings } from '@/lib/heroSettings';
 import { DEFAULT_ABOUT_SETTINGS, AboutSettings } from '@/lib/aboutSettings';
+import { OFFICE_NAME, OFFICE_ADDRESS, OFFICE_MAPS_URL } from '@/lib/office';
 
 const YOUTUBE_SHORTS = [
   { id: 'ueOW9XED0DA', title: "İNSAN FARK EDEMEDİĞİ TEKRARI KADERİ ZANNEDER.", youtubeId: 'ueOW9XED0DA' },
@@ -482,8 +483,10 @@ export default function HomeClient({ initialArticles = [] }: HomeClientProps) {
                         <span className="fm-step-label">{sessionMode === 'face' ? 'Adres' : 'Bağlantı'}</span>
                         {sessionMode === 'face' ? (
                           <>
-                            <strong>Çankaya, Ankara</strong>
-                            <small>Ofis adresi randevu planlanırken paylaşılır</small>
+                            <strong>Çukurambar, Çankaya</strong>
+                            <small>
+                              <a href={OFFICE_MAPS_URL} target="_blank" rel="noopener noreferrer" data-track-source="home_hero_map">Kiron Psikolojik Danışmanlık Merkezi · Haritada aç</a>
+                            </small>
                           </>
                         ) : (
                           <>
@@ -721,17 +724,27 @@ export default function HomeClient({ initialArticles = [] }: HomeClientProps) {
                     <div className="fm-mode-body">
                       <h3>Çankaya&apos;da Bulunan Ofisimizde Yüz Yüze Görüşme</h3>
                       <p>
-                        Ankara Çankaya&apos;da bulunan ofisimizde, tam gizlilik ve mesleki etik ilkeler çerçevesinde 45 dakikalık bireysel görüşmeler gerçekleştirilir. Randevu planlaması sırasında konum bilgileri doğrudan paylaşılır.
+                        Ankara Çankaya&apos;da bulunan ofisimizde, tam gizlilik ve mesleki etik ilkeler çerçevesinde 45 dakikalık bireysel görüşmeler gerçekleştirilir. Görüşmeler {OFFICE_NAME} bünyesinde yapılır.
                       </p>
+                      <address className="fm-address">
+                        <strong>{OFFICE_NAME}</strong>
+                        <span>{OFFICE_ADDRESS}</span>
+                      </address>
                       <div className="fm-tags">
-                        <span>Çankaya, Ankara</span>
+                        <span>Çukurambar, Çankaya</span>
                         <span>45 dakikalık seans</span>
                         <span>Tam gizlilik</span>
                       </div>
-                      <Link href="/cankaya-psikolog" className="fm-link">
-                        <span>Çankaya görüşme detayları</span>
-                        <ArrowUpRight size={14} />
-                      </Link>
+                      <div className="fm-mode-links">
+                        <a href={OFFICE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="fm-link" data-track-source="home_address_map">
+                          <span>Haritada aç / Yol tarifi al</span>
+                          <ArrowUpRight size={14} />
+                        </a>
+                        <Link href="/cankaya-psikolog" className="fm-link">
+                          <span>Çankaya görüşme detayları</span>
+                          <ArrowUpRight size={14} />
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 ) : (
