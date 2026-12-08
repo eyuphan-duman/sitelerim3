@@ -15,7 +15,7 @@ import { getArticleCoverImage } from '@/lib/articleCovers';
 import { QUOTES } from '@/data/quotes';
 import { DEFAULT_HERO_SETTINGS, DEFAULT_HERO_WHATSAPP_URL, HeroSettings } from '@/lib/heroSettings';
 import { DEFAULT_ABOUT_SETTINGS, AboutSettings } from '@/lib/aboutSettings';
-import { OFFICE_NAME, OFFICE_ADDRESS, OFFICE_MAPS_URL } from '@/lib/office';
+import { OFFICE_NAME, OFFICE_ADDRESS, OFFICE_MAPS_URL, OFFICE_MAPS_EMBED_URL } from '@/lib/office';
 
 const YOUTUBE_SHORTS = [
   { id: 'ueOW9XED0DA', title: "İNSAN FARK EDEMEDİĞİ TEKRARI KADERİ ZANNEDER.", youtubeId: 'ueOW9XED0DA' },
@@ -719,32 +719,29 @@ export default function HomeClient({ initialArticles = [] }: HomeClientProps) {
                 </div>
 
                 {sessionMode === 'face' ? (
-                  <div className="fm-mode">
-                    <div className="fm-mode-icon" aria-hidden="true"><MapPin size={22} strokeWidth={1.7} /></div>
-                    <div className="fm-mode-body">
-                      <h3>Çankaya&apos;da Bulunan Ofisimizde Yüz Yüze Görüşme</h3>
-                      <p>
-                        Ankara Çankaya&apos;da bulunan ofisimizde, tam gizlilik ve mesleki etik ilkeler çerçevesinde 45 dakikalık bireysel görüşmeler gerçekleştirilir. Görüşmeler {OFFICE_NAME} bünyesinde yapılır.
-                      </p>
-                      <address className="fm-address">
-                        <strong>{OFFICE_NAME}</strong>
-                        <span>{OFFICE_ADDRESS}</span>
-                      </address>
-                      <div className="fm-tags">
-                        <span>Çukurambar, Çankaya</span>
-                        <span>45 dakikalık seans</span>
-                        <span>Tam gizlilik</span>
-                      </div>
-                      <div className="fm-mode-links">
-                        <a href={OFFICE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="fm-link" data-track-source="home_address_map">
-                          <span>Haritada aç / Yol tarifi al</span>
-                          <ArrowUpRight size={14} />
-                        </a>
-                        <Link href="/cankaya-psikolog" className="fm-link">
-                          <span>Çankaya görüşme detayları</span>
-                          <ArrowUpRight size={14} />
-                        </Link>
-                      </div>
+                  <div className="fm-place">
+                    <address className="fm-place-addr">
+                      <strong>{OFFICE_NAME}</strong>
+                      <span>{OFFICE_ADDRESS}</span>
+                    </address>
+                    <div className="fm-place-map">
+                      <iframe
+                        src={OFFICE_MAPS_EMBED_URL}
+                        title={`${OFFICE_NAME} konumu`}
+                        loading="lazy"
+                        referrerPolicy="no-referrer-when-downgrade"
+                        allowFullScreen
+                      />
+                    </div>
+                    <div className="fm-mode-links">
+                      <a href={OFFICE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="fm-link" data-track-source="home_address_map">
+                        <span>Yol tarifi al</span>
+                        <ArrowUpRight size={14} />
+                      </a>
+                      <Link href="/cankaya-psikolog" className="fm-link">
+                        <span>Çankaya görüşme detayları</span>
+                        <ArrowUpRight size={14} />
+                      </Link>
                     </div>
                   </div>
                 ) : (

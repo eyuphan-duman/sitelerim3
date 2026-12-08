@@ -585,8 +585,12 @@ body:has(.fm-home) .navbar {
 .fm-mode-body p { margin-top: 8px; color: var(--fm-ink-2); font-size: 0.94rem; line-height: 1.65; }
 .fm-mode-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 12px; }
 .fm-mode-links .fm-link { min-height: 44px; }
-.fm-address { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--fm-line, #e3e8f0); border-radius: 10px; font-style: normal; font-size: 0.9rem; line-height: 1.5; color: var(--fm-ink-2); }
-.fm-address strong { display: block; color: var(--fm-ink); font-weight: 700; }
+.fm-place { margin-top: 16px; }
+.fm-place-addr { font-style: normal; font-size: 0.92rem; line-height: 1.5; color: var(--fm-ink-2); }
+.fm-place-addr strong { display: block; color: var(--fm-ink); font-size: 1rem; font-weight: 700; margin-bottom: 2px; }
+.fm-place-map { margin-top: 12px; border: 1px solid var(--fm-line); border-radius: 12px; overflow: hidden; background: #eef1f6; }
+.fm-place-map iframe { display: block; width: 100%; height: 240px; border: 0; }
+@media (max-width: 640px) { .fm-place-map iframe { height: 200px; } }
 .fm-steps small a { color: var(--fm-cobalt); font-weight: 600; text-decoration: none; }
 .fm-steps small a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .fm-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
